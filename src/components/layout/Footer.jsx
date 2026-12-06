@@ -14,6 +14,7 @@ import {
   Phone
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import logoBlack from '../../assets/logo/kg-logo-black.png';
 
 const Footer = () => {
   const revealRef = useRef(null);
@@ -85,7 +86,7 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="lg:col-span-4 flex flex-col gap-5 lg:pr-12">
               <div>
-                <span className="text-[22px] font-black tracking-tight text-black">KareerGrowth</span>
+                <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-8 w-auto" />
                 <p className="mt-2 text-[13px] leading-relaxed text-black max-w-xs">
                   AI-powered hiring, assessment, and career growth platform for recruiters, colleges, and candidates.
                 </p>
@@ -160,7 +161,7 @@ const Footer = () => {
             {/* Logo & Copyright */}
             <div className="flex flex-col gap-4 mt-2">
               <div className="flex items-center gap-1">
-                <span className="text-[28px] font-black tracking-tighter text-black">KareerGrowth</span>
+                <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-8 w-auto" />
               </div>
               <p className="text-[13px] font-medium text-black/50 italic">© 2026 KareerGrowth</p>
             </div>

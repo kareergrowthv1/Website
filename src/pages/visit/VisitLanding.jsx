@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import logoBlack from '../../assets/logo/kg-logo-black.png';
 import {
   MessageCircle,
   Sparkles,
@@ -267,7 +268,7 @@ export default function VisitLanding() {
       </motion.button>
 
       <footer className="py-6 text-center border-t border-slate-200/80 bg-white/50">
-        <p className="text-sm font-semibold text-perk-black mb-1">KareerGrowth</p>
+        <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-8 w-auto mx-auto mb-1" />
         <p className="text-xs text-slate-400">
           © {new Date().getFullYear()} · Marketing campaign {visitCode} · AI career & placement platform
         </p>

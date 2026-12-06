@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, User, ChevronDown, Sparkles, MoveRight } from 'lucide-react';
 import Button from '../ui/Button';
+import logoBlack from '../../assets/logo/kg-logo-black.png';
 import { useModalStore } from '../../data/useModalStore';
 
 const Navbar = () => {
@@ -74,9 +75,7 @@ const Navbar = () => {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between px-2 md:px-4">
 
           <Link to="/" className="flex items-center gap-2">
-            <span className="text-2xl font-black tracking-tighter text-perk-black flex items-center">
-              KareerGrowth
-            </span>
+            <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-9 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
