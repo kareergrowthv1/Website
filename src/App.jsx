@@ -37,6 +37,8 @@ import PressReleases from './pages/media/PressReleases';
 
 import LegalTerms from './pages/legal/LegalTerms';
 import PrivacyPolicy from './pages/legal/PrivacyPolicy';
+import PrivacyPage from './pages/legal/PrivacyPage';
+import TermsPage from './pages/legal/TermsPage';
 
 import FeatureDetail from './pages/features/FeatureDetail';
 import MockInterviewDetail from './pages/features/MockInterviewDetail';
@@ -80,6 +82,8 @@ function MainSite() {
         <Route path="/media/news" element={<News />} />
         <Route path="/media/press-releases" element={<PressReleases />} />
 
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/legal/terms" element={<LegalTerms />} />
         <Route path="/legal/privacy" element={<PrivacyPolicy />} />
 

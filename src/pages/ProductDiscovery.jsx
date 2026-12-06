@@ -120,7 +120,7 @@ const ProductDiscovery = () => {
           <TrustedBanner />
         </div>
 
-        {/* Connected Platform Statement + Video */}
+        {/* Connected Platform Statement */}
         <div className="max-w-5xl mx-auto mb-20 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -139,24 +139,6 @@ const ProductDiscovery = () => {
           >
             Real-time visibility. Tighter controls. Zero tool-juggling. KareerGrowth gives you the flexibility to decide — start with the modules that fit your needs best, or unlock the connected power of the full recruiting, assessment, and career platform.
           </motion.p>
-
-          {/* Video Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="relative w-full aspect-video bg-perk-black rounded-[28px] overflow-hidden shadow-2xl border border-black/10 group pointer-events-none"
-          >
-            <iframe
-              key={activeFilter}
-              src={`https://www.youtube.com/embed/${activeFilter === 'Recruiters' || activeFilter === 'Institutes' ? 'Y0BXaQ85PLc' : 'UWMjSEzrME0'}?autoplay=1&mute=1&loop=1&playlist=${activeFilter === 'Recruiters' || activeFilter === 'Institutes' ? 'Y0BXaQ85PLc' : 'UWMjSEzrME0'}&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1&fs=0&playsinline=1`}
-              title="KareerGrowth Overview"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              className="w-full h-full object-cover pointer-events-none"
-            ></iframe>
-          </motion.div>
         </div>
 
         <div className="flex justify-center mb-16">

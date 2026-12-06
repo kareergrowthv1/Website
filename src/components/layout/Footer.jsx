@@ -130,8 +130,8 @@ const Footer = () => {
               <div>
                 <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-black/40 mb-5">Legal</h4>
                 <ul className="flex flex-col gap-3">
-                  <li><a href="#" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Privacy Policy</a></li>
-                  <li><a href="#" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Terms of Service</a></li>
+                  <li><a href="/privacy" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Privacy Policy</a></li>
+                  <li><a href="/terms" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Terms of Service</a></li>
                   <li><a href="#" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Cookie Policy</a></li>
                   <li><a href="#" className="text-[13px] font-bold text-black/70 hover:text-black transition-colors">Compliance</a></li>
                 </ul>
@@ -173,12 +173,12 @@ const Footer = () => {
                 <a href="#" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Legal</a>
               </div>
               <div className="flex flex-col gap-3">
-                <a href="#" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Terms of service</a>
+                <a href="/terms" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Terms of service</a>
                 <a href="#" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Trust center</a>
               </div>
               <div className="flex flex-col gap-3">
                 <a href="#" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Imprint</a>
-                <a href="#" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Privacy policy</a>
+                <a href="/privacy" className="text-[13px] font-bold text-black hover:opacity-60 transition-opacity">Privacy policy</a>
               </div>
             </div>
           </div>
