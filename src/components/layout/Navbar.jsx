@@ -70,12 +70,12 @@ const Navbar = () => {
           boxShadow: isScrolled ? '0 10px 30px -10px rgba(0,0,0,0.1)' : '0 0 0 0 rgba(0,0,0,0)',
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className={`bg-cream/95 backdrop-blur-md border border-perk-black/5 px-6 py-3 transition-colors duration-300 ${isScrolled ? 'bg-cream/80' : 'bg-cream'}`}
+        className={`bg-cream/95 backdrop-blur-md border border-perk-black/5 px-6 py-2.5 transition-colors duration-300 ${isScrolled ? 'bg-cream/80' : 'bg-cream'}`}
       >
         <div className="max-w-[1440px] mx-auto flex items-center justify-between px-2 md:px-4">
 
           <Link to="/" className="flex items-center gap-2">
-            <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-9 w-auto" />
+            <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-10 md:h-12 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

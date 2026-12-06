@@ -86,7 +86,7 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="lg:col-span-4 flex flex-col gap-5 lg:pr-12">
               <div>
-                <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-8 w-auto" />
+                <img src={logoBlack} alt="KareerGrowth" width="800" height="264" className="h-10 w-auto" />
                 <p className="mt-2 text-[13px] leading-relaxed text-black max-w-xs">
                   AI-powered hiring, assessment, and career growth platform for recruiters, colleges, and candidates.
                 </p>
