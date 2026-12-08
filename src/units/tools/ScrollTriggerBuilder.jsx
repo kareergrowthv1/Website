@@ -172,7 +172,7 @@ ${scrub ? `    scrub: ${smoothing || 'true'},\n` : `    toggleActions: "${toggle
           </div>
         </div>
         <div className="mt-8">
-          <Code filename="scrolltrigger.js" code={code} className="lg:h-full" />
+          <Code filename="scroll-motion.txt" code={code} className="lg:h-full" />
           <p className="mt-8 text-body-sm text-foreground-muted">The copied config targets your page scroll. The preview adds a scroller option internally because the frame above is its own scroll container.</p>
         </div>
       </ToolLayout>
