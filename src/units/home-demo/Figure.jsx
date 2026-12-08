@@ -10,16 +10,6 @@ const range = (n, f) => Array.from({ length: n }, (_, i) => f(i))
 // box: top vertex (x, y), edge a (down-left), edge b (down-right), height h; lift = hover travel
 const box = (x, y, a, b, h, accent, lift = 0) => ({ x, y, a, b, h, accent, lift })
 const FIGURES = {
-  towers: { width: 421, boxes: [box(-120, 91, 57.5, 57.5, 69, false, 12), box(0, 50, 57.5, 57.5, 111), box(119.5, 116, 57.5, 57.5, 44, false, 20), box(0, 33, 29, 29, 33, true, 22)] },
-  grid: {
-    width: 392,
-    boxes: [[0, 33.2], [-57.5, 66.4], [57.5, 66.4], [-115, 99.6], [0, 49.8], [115, 99.6], [-57.5, 132.8], [57.5, 132.8], [0, 166]].flatMap(([x, y], i) =>
-      i === 4
-        ? [box(0, 105.1, 47.9, 47.9, 0), box(x, y, 47.9, 47.9, 55.3, true, 24)] // dashed footprint, then the cube resting on it
-        : [box(x, y, 47.9, 47.9, 5.5, false, 8)],
-    ),
-  },
-  trio: { width: 263, boxes: [-73, 0, 73].map((x, i) => box(x, 85, 39.2, 39.2, 45, i === 1, i === 1 ? 22 : 11)) },
   // back to front
   slabs: { width: 252, boxes: [17, 81, 108, 117, 125, 130, 131, 128, 127].map((h, j) => box(93.5 - 16 * (8 - j), 193 - 9.24 * (8 - j) - h, 64, 5, h, j === 8, 14)) },
   stack: { width: 270, boxes: range(4, (i) => box(0, 95 - 21.4 * i, 103.5, 103.5, 13.5, i === 3, 9 * i)) },
