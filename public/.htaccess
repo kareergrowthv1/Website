@@ -1,5 +1,8 @@
 # Single page app: unknown paths are handled by index.html
 RewriteEngine On
+# A missing file must be a 404, not index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule \.(js|css|woff2?|png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|json|php)$ - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]

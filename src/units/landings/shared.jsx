@@ -16,7 +16,7 @@ const GROUNDS = { violet: '#7584af', dusk: '#b98e86', blue: '#6f9abb' }
 
 export function Ground({ tone }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-cover bg-center" style={{ backgroundColor: GROUNDS[tone], backgroundImage: `url(/media/img/imgs_v3_ground-${tone}.avif)` }}>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-cover bg-center" style={{ backgroundColor: GROUNDS[tone], backgroundImage: 'radial-gradient(120% 90% at 50% 0%, #ffffff40, #0000 60%), linear-gradient(#0000 55%, #14131433)' }}>
       <div className="noise" />
     </div>
   )

@@ -64,5 +64,5 @@ screenshots/
 /public/media/img/imgs_alternatives_sera-ui.svg
 /public/media/img/imgs_alternatives_skiper-ui.svg
 /public/media/img/imgs_alternatives_uiverse.png
-# Deepgram key for the voice orb (upload to public_html/api/ by hand, never commit)
+# Deepgram key for the voice orb (place above public_html on the server by hand, never commit)
 deepgram-config.php
