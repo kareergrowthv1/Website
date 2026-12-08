@@ -1,0 +1,5 @@
+export { FreePackPage } from './FreePackPage'
+export { ContactPage } from './ContactPage'
+export { ChangelogPage } from './ChangelogPage'
+export { RoadmapPage } from './RoadmapPage'
+export { NotFoundPage } from './NotFoundPage'

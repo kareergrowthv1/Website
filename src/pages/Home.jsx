@@ -1,20 +1,31 @@
-import React from 'react';
-import Hero from '../components/home/Hero';
-import LandingFeatureCards from '../components/home/LandingFeatureCards';
-import BusinessStories from '../components/home/BusinessStories';
-import LatestNews from '../components/home/LatestNews';
-import PostCTA from '../components/home/PostCTA';
+// Home composition (foundation-owned). Each section comes from its unit; do not reorder.
+import { lazy } from 'react'
+import { ErrorBoundary } from '../components/ErrorBoundary'
 
-const Home = () => {
-  return (
-    <main className="flex-grow">
-      <Hero />
-      <LandingFeatureCards />
-      <BusinessStories />
-      <LatestNews />
-      <PostCTA />
-    </main>
-  );
-};
+const pick = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+const demo = () => import('../units/home-demo')
+const agentic = () => import('../units/home-agentic')
+const stacks = () => import('../units/stacks')
+const closers = () => import('../units/closers')
 
-export default Home;
+const SECTIONS = [
+  ['HomeHero', pick(() => import('../units/home-hero'), 'HomeHero')],
+  ['TryItSection', pick(demo, 'TryItSection')],
+  ['ClientReadySection', pick(demo, 'ClientReadySection')],
+  ['AgenticSection', pick(agentic, 'AgenticSection')],
+  ['JustShippedSection', pick(stacks, 'JustShippedSection')],
+  ['SitesSection', pick(stacks, 'SitesSection')],
+  ['TestimonialsSection', pick(agentic, 'TestimonialsSection')],
+  ['PricingSection', pick(() => import('../units/pricing'), 'PricingSection')],
+  ['FreePackSection', pick(closers, 'FreePackSection')],
+  ['FaqSection', pick(closers, 'FaqSection')],
+  ['EndCta', pick(closers, 'EndCta')],
+]
+
+export default function Home() {
+  return SECTIONS.map(([name, C]) => (
+    <ErrorBoundary key={name} name={name}>
+      <C />
+    </ErrorBoundary>
+  ))
+}

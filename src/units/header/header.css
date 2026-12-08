@@ -1,0 +1,36 @@
+/* geometry per state: --pt header gap, --inset bar side inset, --pad bar padding; --oi/--op are the "open" values */
+.hd { --pt: 0px; --inset: 0px; --pad: 16px; --oi: 16px; --op: 16px; }
+.hd[data-pad-state='scrolled'] { --pt: 16px; --inset: 16px; }
+.hd[data-pad-state='open'] { --pt: 16px; --inset: var(--oi); --pad: var(--op); }
+@media (width >= 640px) {
+  .hd { --pad: 24px; --oi: 24px; --op: 20px; }
+  .hd[data-pad-state='scrolled'] { --inset: 24px; --pad: 20px; }
+}
+@media (width >= 1024px) {
+  .hd { --pad: 32px; --oi: 48px; --op: 56px; }
+  .hd[data-pad-state='scrolled'] { --inset: 32px; --pad: 24px; }
+}
+
+.hd {
+  background: transparent; pointer-events: none; padding-top: var(--pt);
+  transition: translate 0.4s var(--ease-back-out), padding-top 0.3s var(--ease-power3-out);
+}
+.hd.is-hidden { translate: 0 -200%; transition: translate 0.4s var(--ease-quart-in-out), padding-top 0.3s var(--ease-power3-out); }
+@media (width >= 1024px) { .hd.is-hidden { translate: 0 calc(-100% - 2px); } }
+
+.hd-bar {
+  margin-inline: auto; width: calc(100% - 2 * var(--inset)); max-width: calc(1600px - 2 * var(--inset)); padding-inline: var(--pad);
+  pointer-events: auto; height: 72px;
+  transition: width 0.3s var(--ease-power3-out), max-width 0.3s var(--ease-power3-out), padding-inline 0.3s var(--ease-power3-out), background-color 0.3s var(--ease-power3-out);
+}
+.hd[data-pad-state='open'] .hd-bar {
+  transition: width 0.45s var(--ease-expo-out), max-width 0.45s var(--ease-expo-out), padding-inline 0.45s var(--ease-expo-out), background-color 0.3s var(--ease-power3-out);
+}
+/* dropdown panels always use the "open" geometry */
+.hd-open { margin-inline: auto; width: calc(100% - 2 * var(--oi)); max-width: calc(1600px - 2 * var(--oi)); }
+.hd.no-trans, .hd.no-trans .hd-bar { transition: none; }
+
+/* 0fr -> 1fr collapse, mobile menu and its groups */
+.hd-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-quart-in-out); }
+.hd-collapse[data-open='true'] { grid-template-rows: 1fr; }
+.hd-collapse > div { min-height: 0; overflow: hidden; }

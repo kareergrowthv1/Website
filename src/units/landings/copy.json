@@ -1,0 +1,647 @@
+{
+ "frameworks": {
+  "common": {
+   "cta": "Book a demo",
+   "secondary": "Explore features",
+   "start": {
+    "headline": "Four steps from sign-in to a ready workspace.",
+    "docs": "Explore the help",
+    "steps": [
+     "Sign in",
+     "Set up profile",
+     "Pick your tools",
+     "Track progress"
+    ]
+   },
+   "handled": {
+    "body": "Each row is a task you would otherwise handle by hand, and what KareerGrowth already does about it."
+   },
+   "endCta": {
+    "subtext": "AI-powered hiring, assessment and career growth for candidates, recruiters and colleges."
+   }
+  },
+  "nextjs": {
+   "name": "Candidates",
+   "hero": {
+    "headline": "AI-powered career growth for candidates.",
+    "body": "KareerGrowth is an all-in-one career platform that makes job hunting, resume work and interview practice smooth. Build ATS-optimized resumes, run AI mock interviews and track every application in one workspace."
+   },
+   "start": {
+    "bodies": [
+     "Open `candidate.kareergrowth.com` and sign in to your workspace.",
+     "Add your skills, work experience, education and career preferences.",
+     "Use Resume Studio, Mock Interview, Tracker or Practice Hub.",
+     "See scores, reports and application status change as you work on each goal."
+    ]
+   },
+   "handled": {
+    "headline": "What slows a job hunt down is already handled.",
+    "rows": [
+     {
+      "title": "Resume filters",
+      "body": "A resume that misses the right keywords can be filtered out unseen.",
+      "aside": "Resume Studio shows an ATS score as you write and suggests how to close each gap.",
+      "href": "/learn/react/use-gsap",
+      "figure": "use-gsap"
+     },
+     {
+      "title": "Lost follow-ups",
+      "body": "Applications, interview dates and offers end up scattered across tabs, mail and notes.",
+      "aside": "The Tracker keeps every application, interview, follow-up and offer in one place.",
+      "href": "/learn/react/gsap-context",
+      "figure": "gsap-context"
+     },
+     {
+      "title": "Interview nerves",
+      "body": "Without practice it is hard to know how your answers sound.",
+      "aside": "AI mock interviews score your answers, tone and delivery after each round.",
+      "href": "/learn/frameworks/ssr-gsap",
+      "figure": "ssr-gsap"
+     },
+     {
+      "title": "Fake offers",
+      "body": "Some job offers look genuine but follow known scam patterns.",
+      "aside": "Fake Offer Detection checks company details and offer patterns for you.",
+      "href": "/docs/guides/production",
+      "figure": "doc-production"
+     }
+    ]
+   },
+   "components": {
+    "headline": "Tools for every stage of your job hunt.",
+    "line": "Resume, interview, tracking and practice tools in one workspace. Click one to take a closer look."
+   },
+   "faq": {
+    "headline": "Questions, answered.",
+    "subtext": "What candidates ask before they open their workspace.",
+    "items": [
+     {
+      "q": "How does the ATS optimization score work?",
+      "a": "Our AI scans your resume against industry-standard ATS models to check keyword density, formatting and layout compatibility, so you can pass initial screening filters."
+     },
+     {
+      "q": "Is my data shared with employers automatically?",
+      "a": "No. You control your profile visibility. Your details are only visible to verified recruiters once you toggle profile boosting or apply to a role."
+     },
+     {
+      "q": "Can I track applications sent elsewhere?",
+      "a": "Yes. The Application Tracker lets you add external openings, schedule interviews and organize documents for any company."
+     },
+     {
+      "q": "How accurate is the Skill Gap analyzer?",
+      "a": "It matches your profile against live job listings for your target title and gives you a readiness checklist of skills and certifications."
+     }
+    ]
+   },
+   "endCta": {
+    "headline": "Your next role, without the guesswork."
+   }
+  },
+  "nuxt": {
+   "name": "Colleges",
+   "hero": {
+    "headline": "Placement tools built for colleges.",
+    "body": "KareerGrowth gives placement cell officers and students predictive campus metrics, readiness tracking and direct channels to top employers. Registrations, invitations and outcomes sit in one connected workspace."
+   },
+   "start": {
+    "bodies": [
+     "Open `admin.kareergrowth.com` and sign in. No setup by hand.",
+     "Add student cohorts, branches and your placement season details.",
+     "Use assessments, mock interviews and the corporate placement portal.",
+     "Follow readiness scores and placement outcomes in real time as the season runs."
+    ]
+   },
+   "handled": {
+    "headline": "What slows placements down is already handled.",
+    "rows": [
+     {
+      "title": "Scattered tracking",
+      "body": "Registrations, invitations and outcomes live in separate sheets.",
+      "aside": "The Placement Command Center tracks them together in real time.",
+      "href": "/learn/frameworks/ssr-gsap",
+      "figure": "ssr-gsap"
+     },
+     {
+      "title": "Skill readiness",
+      "body": "It is hard to tell which students need more support before drives begin.",
+      "aside": "Predictive readiness scores use grades, assessment scores and mock interviews.",
+      "href": "/learn/frameworks/vue-gsap",
+      "figure": "vue-gsap"
+     },
+     {
+      "title": "Recruiter access",
+      "body": "Coordinating talks, hackathons and drives takes long mail chains.",
+      "aside": "The Corporate Placement Portal connects coordinators and partners.",
+      "href": "/learn/scroll/scrolltrigger",
+      "figure": "scrolltrigger"
+     },
+     {
+      "title": "Audit reports",
+      "body": "Placement ratios and feedback are collected by hand for accreditation.",
+      "aside": "Automated Placement Audits generate audit-ready, visual reports.",
+      "href": "/docs/guides/production",
+      "figure": "doc-production"
+     }
+    ]
+   },
+   "components": {
+    "headline": "Features for every placement cell.",
+    "line": "Benchmarking, analytics and campus drive tools. Click one to take a closer look."
+   },
+   "faq": {
+    "headline": "Questions, answered.",
+    "subtext": "What placement officers ask before they start a season.",
+    "items": [
+     {
+      "q": "Is the Practice Hub suitable for campus placements?",
+      "a": "Yes. The content is curated for campus hiring at product companies and service firms, with coding, aptitude and reasoning practice in one place."
+     },
+     {
+      "q": "Can students practice timed mock tests?",
+      "a": "Yes. Every section has an untimed practice mode and a timed mock test mode that closely simulates the real test."
+     },
+     {
+      "q": "Can students practice for a specific company?",
+      "a": "Yes. They can set the role, industry and target company, and the AI tailors the question set and difficulty."
+     },
+     {
+      "q": "How are the practice problems updated?",
+      "a": "The editorial team reviews and updates the problem bank monthly, adding questions reported from recent assessments."
+     }
+    ]
+   },
+   "endCta": {
+    "headline": "Campus drives, without the chaos."
+   }
+  },
+  "vue": {
+   "name": "Recruiters",
+   "hero": {
+    "headline": "Smart screening built for recruiters.",
+    "body": "Optimize your hiring funnel with KareerGrowth: smart candidate screening, resume ranking, secure skill tests and video-based behavioral analysis, all connected in one recruiting platform."
+   },
+   "start": {
+    "bodies": [
+     "Open `admin.kareergrowth.com` and sign in to your account.",
+     "Create a role and set the skills and experience you need.",
+     "Screen resumes, send assessments and schedule interviews.",
+     "Follow applicant flow, scores and hiring analytics in real time on one dashboard."
+    ]
+   },
+   "handled": {
+    "headline": "What slows hiring down is already handled.",
+    "rows": [
+     {
+      "title": "Manual sorting",
+      "body": "Reading every applicant resume by hand takes most of the week.",
+      "aside": "Smart ranking scores each resume against your technical requirements.",
+      "href": "/learn/frameworks/vue-gsap",
+      "figure": "vue-gsap"
+     },
+     {
+      "title": "Unverified skills",
+      "body": "A resume alone does not show what a candidate can actually do.",
+      "aside": "Skill assessments verify competencies objectively before the interview.",
+      "href": "/learn/frameworks/ssr-gsap",
+      "figure": "ssr-gsap"
+     },
+     {
+      "title": "Scheduling",
+      "body": "Finding a slot that suits every interviewer means long threads.",
+      "aside": "The interview scheduler automates booking and keeps scorecards aligned.",
+      "href": "/learn/scroll/scrolltrigger",
+      "figure": "scrolltrigger"
+     },
+     {
+      "title": "Slow offers",
+      "body": "Checks, signing and approvals stall between teams for days.",
+      "aside": "Workflow automation moves background checks and approvals along.",
+      "href": "/docs/guides/production",
+      "figure": "doc-production"
+     }
+    ]
+   },
+   "components": {
+    "headline": "Features for every hiring team.",
+    "line": "Screening, assessment and interview tools. Click one to take a closer look."
+   },
+   "faq": {
+    "headline": "Questions, answered.",
+    "subtext": "What recruiters ask before they open a new role.",
+    "items": [
+     {
+      "q": "Can I post multiple roles at once?",
+      "a": "Yes. You can bulk-select open requisitions in KareerGrowth and push them all to LinkedIn in a single action."
+     },
+     {
+      "q": "Can I control which roles go to Indeed?",
+      "a": "Yes. Each job requisition has a toggle to include or exclude it from Indeed publishing, so you decide what goes out."
+     },
+     {
+      "q": "Can candidates reply to messages?",
+      "a": "Yes. Two-way messaging is supported. Replies appear in the candidate conversation feed in KareerGrowth."
+     },
+     {
+      "q": "Does it work for campus hiring?",
+      "a": "Yes. The same platform covers campus drives. The Colleges page has the details."
+     }
+    ]
+   },
+   "endCta": {
+    "headline": "Better hires, without the busywork."
+   }
+  }
+ },
+ "transitions": {
+  "name": "Integrations",
+  "hero": {
+   "headline": "Integrations for jobs, chat and calendars.",
+   "body": "AI-powered integrations that sync and streamline your hiring. Connect job boards, your ATS, calendars and chat to KareerGrowth, then work from one dashboard without tab switching.",
+   "cta": "Book a demo",
+   "browse": "Browse integrations"
+  },
+  "slider": {
+   "headline": "Features that keep in sync.",
+   "line": "Job boards, ATS, chat and calendar features. Click one to see what it does."
+  },
+  "handled": {
+   "headline": "What breaks a hiring stack is already handled.",
+   "body": "Each row is something you would otherwise fix by hand, and what KareerGrowth integrations already do about it.",
+   "rows": [
+    {
+     "title": "Double data entry",
+     "body": "Candidates are typed into one system and then copied into another, and the two records slowly drift apart.",
+     "aside": "Zoho Recruit sync keeps candidate records, stages and notes aligned.",
+     "href": "/learn/performance/overwrite",
+     "figure": "overwrite"
+    },
+    {
+     "title": "Manual posting",
+     "body": "Each open role is pasted and reformatted on every job board, one board at a time.",
+     "aside": "Publish roles to LinkedIn, Indeed, Naukri and Shine from one place.",
+     "href": "/docs/guides/production",
+     "figure": "doc-production"
+    },
+    {
+     "title": "Stale statuses",
+     "body": "A candidate is rejected here but still shows as active elsewhere.",
+     "aside": "Status updates flow back to the source board to close the loop.",
+     "href": "/learn/plugins/match-media",
+     "figure": "match-media"
+    },
+    {
+     "title": "Missed updates",
+     "body": "Teams only learn about a finished assessment when someone remembers to open the page.",
+     "aside": "Slack alerts post to your channels when candidates complete assessments.",
+     "href": "/learn/scroll/scrolltrigger",
+     "figure": "scrolltrigger"
+    },
+    {
+     "title": "Interview slots",
+     "body": "Interviewer calendars clash and invites are sent by hand.",
+     "aside": "Google Calendar blocks schedules and sends the invites for you.",
+     "href": "/learn/text/split-text-reveal",
+     "figure": "split-text-reveal"
+    },
+    {
+     "title": "Candidate silence",
+     "body": "Candidates wait for news and drop off before the next stage.",
+     "aside": "WhatsApp and Gmail send invitations, links and follow-ups.",
+     "href": "/learn/plugins/flip",
+     "figure": "flip"
+    }
+   ]
+  },
+  "faq": {
+   "headline": "Questions, answered.",
+   "subtext": "What teams ask before they connect their tools.",
+   "items": [
+    {
+     "q": "Do I need a LinkedIn Recruiter seat?",
+     "a": "No. Basic job posting and applicant sync works with any LinkedIn Company Page. LinkedIn Recruiter unlocks passive talent browsing."
+    },
+    {
+     "q": "Do I need an Indeed employer account?",
+     "a": "Yes. You connect your existing Indeed Employer account via OAuth in KareerGrowth settings. Free accounts are supported. Each job requisition has a toggle to include or exclude it from publishing."
+    },
+    {
+     "q": "Do I need a paid Naukri account?",
+     "a": "A Naukri Recruiter subscription is required for database access. Free employer accounts can still receive applications from posted jobs."
+    },
+    {
+     "q": "Which Zoho Recruit plans are supported?",
+     "a": "All Zoho Recruit plans including Free, Standard, Enterprise and the Staffing Agency edition are supported. On setup you can bulk import existing candidates with a field-mapping wizard."
+    },
+    {
+     "q": "Do I need a paid Slack plan?",
+     "a": "No. Slack's free plan supports incoming webhooks. Slash command features require Slack Pro or higher. You can toggle each event type on or off in KareerGrowth settings."
+    },
+    {
+     "q": "Do candidates need a Google account?",
+     "a": "No. Candidates can join Google Meet as guests from any browser without a Google account, as long as the host admits them."
+    }
+   ]
+  },
+  "endCta": {
+   "headline": "Every tool you use, connected."
+  }
+ },
+ "affiliate": {
+  "hero": {
+   "headline": "Partner with KareerGrowth, and grow hiring together.",
+   "body": "Introduce a college, a company or a candidate to KareerGrowth. Partner Program rates, rules and payouts are not published yet, so every term shown here is a placeholder.",
+   "cta": "Talk to us"
+  },
+  "why": {
+   "headline": "Why it's an easy recommendation.",
+   "paid": {
+    "title": "One connected platform.",
+    "line": "Candidates, recruiters and institutions are set up once, and assessments and placements connect."
+   },
+   "clip": {
+    "title": "Easy to show.",
+    "line": "Mock interviews, Resume Studio and the Tracker each have a page you can point people to."
+   },
+   "payout": {
+    "title": "Rewards to be confirmed.",
+    "line": "Partner rates and payout terms are to be confirmed. Ask our team for the current details."
+   }
+  },
+  "how": {
+   "headline": "Four steps. One link.",
+   "steps": [
+    {
+     "title": "Get in touch",
+     "body": "Write to hello@kareergrowth.co about the Partner Program."
+    },
+    {
+     "title": "Share it",
+     "body": "Point people to any KareerGrowth page. Link terms to be confirmed."
+    },
+    {
+     "title": "Track it",
+     "body": "How referrals are tracked is to be confirmed."
+    },
+    {
+     "title": "Get paid",
+     "body": "Payout method and schedule are to be confirmed."
+    }
+   ]
+  },
+  "faq": {
+   "headline": "Questions.",
+   "subtext": "What people ask before they sign up.",
+   "items": [
+    {
+     "q": "Do I need a KareerGrowth account to be a partner?",
+     "a": "This is to be confirmed. Partner Program terms are not published yet, so please write to hello@kareergrowth.co and our team will share the current details."
+    },
+    {
+     "q": "What is the commission rate?",
+     "a": "The Partner Program commission rate is to be confirmed. No rate is published yet, and nothing on this page should be read as an offer until our team shares the terms in writing."
+    },
+    {
+     "q": "How long after a click do I get credit?",
+     "a": "The referral window is to be confirmed. How a referral is attributed, what counts as a qualifying sign-up and what happens when two partners refer the same person will be set out in the partner terms."
+    },
+    {
+     "q": "What if the buyer pays a different price?",
+     "a": "Commission rules for discounted or custom pricing are to be confirmed. KareerGrowth prices are not published yet."
+    },
+    {
+     "q": "When is a commission confirmed?",
+     "a": "Confirmation timing is to be confirmed. It will be described in the partner terms along with how refunds and cancellations are handled."
+    },
+    {
+     "q": "How and when am I paid?",
+     "a": "Payout method and schedule are to be confirmed. Please ask our team before you rely on any timing."
+    },
+    {
+     "q": "Which page should I link to, and can I use your media?",
+     "a": "Link to the page that fits what you are talking about, such as Mock Interview, Resume Studio, Tracker or Integrations. Use of KareerGrowth media in promotion is to be confirmed, so please ask our team before you republish any screenshots or recordings."
+    },
+    {
+     "q": "What isn't allowed?",
+     "a": "Programme rules are to be confirmed. They will be listed in the partner terms, together with what can end a partnership, before any referral is counted."
+    }
+   ]
+  },
+  "endCta": {
+   "headline": "A recommendation you'd make anyway.",
+   "subtext": "Partner Program terms are to be confirmed. Ask our team in Bangalore for the details.",
+   "primary": "Talk to us",
+   "secondary": "See plans"
+  },
+  "earnings": {
+   "headline": "See how your link works.",
+   "big": "Your first year, at {referrals} referrals a month",
+   "referrals": "Referrals per month",
+   "soloYearly": "Candidates",
+   "soloQuarterly": "Recruiters",
+   "studio": "Colleges",
+   "kit": "Integrations",
+   "then": "Then {recurring} a year. Rates to be confirmed.",
+   "once": "One-time terms are to be confirmed."
+  }
+ },
+ "students": {
+  "hero": "Studying and getting ready for placements? Practice coding and aptitude, run AI mock interviews and build an ATS-optimised resume in one candidate workspace.",
+  "title": "Practice for students.",
+  "steps": [
+   {
+    "title": "Sign in",
+    "body": "Open your candidate workspace and set up your profile."
+   },
+   {
+    "title": "Practice",
+    "body": "Work through the Practice Hub and AI mock interview rounds."
+   },
+   {
+    "title": "Apply",
+    "body": "Tailor your resume in Resume Studio and track applications."
+   }
+  ],
+  "covers": {
+   "headline": "What students get here.",
+   "solo": {
+    "title": "Practice Hub",
+    "line": "DSA, coding and aptitude practice with courses and a knowledge base in an in-browser IDE."
+   },
+   "kit": {
+    "title": "AI Mock Interview",
+    "line": "Communication, Technical, Aptitude and HR rounds with feedback."
+   },
+   "formats": {
+    "title": "Resume Studio",
+    "line": "An ATS-optimised resume with AI suggestions and real-time scoring."
+   }
+  },
+  "request": {
+   "headline": "Get started today",
+   "subtext": "Takes a minute. Tell us where you study."
+  },
+  "form": {
+   "nameLabel": "Your name",
+   "namePlaceholder": "First and last name",
+   "universityLabel": "College",
+   "universityPlaceholder": "Your college name",
+   "emailLabel": "College email",
+   "emailPlaceholder": "you@college.edu",
+   "emailHint": "The one your college gave you. We reply to it.",
+   "proofLabel": "Profile link",
+   "proofPlaceholder": "https://",
+   "proofHint": "Only if you want to share one: a link to your portfolio or professional profile.",
+   "noteLabel": "Anything else",
+   "submit": "Get started",
+   "errors": {
+    "required": "Required",
+    "email": "Enter an email like you@college.edu",
+    "url": "Enter a full link like https://..."
+   },
+   "failed": "Could not send your request. Try again.",
+   "doneHeadline": "Request sent",
+   "doneBody": "Thank you. Our team will be in touch. Keep an eye on {email}."
+  },
+  "faq": [
+   {
+    "q": "Is there a student price?",
+    "a": "Student pricing is to be confirmed. No student discount is published, so please write to hello@kareergrowth.co if you have a question about it."
+   },
+   {
+    "q": "Is the Practice Hub suitable for campus placements?",
+    "a": "Yes. The content is curated for campus hiring at product companies and service firms, with coding, aptitude and reasoning practice."
+   },
+   {
+    "q": "How many mock interview attempts do I get?",
+    "a": "You can practice as many times as you need. Each attempt is scored independently so you can track progress."
+   },
+   {
+    "q": "Is this useful for freshers?",
+    "a": "Yes. Freshers use the Career Platform to discover which entry paths to target, and experienced professionals use it to plan transitions."
+   },
+   {
+    "q": "Can I upload my existing resume?",
+    "a": "Yes. Upload any existing resume and the AI will analyse it, score it against a role and suggest improvements."
+   },
+   {
+    "q": "Can I save more than one resume?",
+    "a": "Yes. You can save versions tailored to different roles or companies and switch between them."
+   },
+   {
+    "q": "Is my resume data private?",
+    "a": "Your resume data is encrypted, never sold to recruiters without your permission, and can be deleted from our servers at any time."
+   }
+  ],
+  "faqLead": "What students ask before they start.",
+  "endCta": {
+   "headline": "Explore the features first",
+   "subtext": "Each feature has its own page, so you know what you get before you sign in."
+  }
+ },
+ "pack": {
+  "hero": {
+   "headline": "Your career, mapped and accelerated.",
+   "body": "KareerGrowth Career Platform: Overview, Roadmap, Jobs, Resume, Portfolio, Auto Apply and My Profile, with an AI roadmap, portfolio builder and growth analytics.",
+   "cta": "Book a demo"
+  },
+  "grid": {
+   "headline": "Seven sections. One platform."
+  },
+  "why": {
+   "headline": "A platform that grows.",
+   "formats": {
+    "title": "AI career roadmap",
+    "line": "A step-by-step path based on your skills, target role and industry."
+   },
+   "values": {
+    "title": "Portfolio & profile builder",
+    "line": "Showcase projects, skills and achievements in a portfolio you can share with a single link."
+   },
+   "forever": {
+    "title": "Growth analytics",
+    "line": "Track how your skills, profile views and application success rate change over time."
+   }
+  },
+  "packOrLibrary": {
+   "headline": "Career, or the whole platform.",
+   "sub": "Career Platform brings seven connected sections together. The wider KareerGrowth platform also covers hiring, assessments and campus placements.",
+   "pack": {
+    "title": "Career Platform",
+    "line": "Your end-to-end career launchpad, with everything in one connected place.",
+    "facts": [
+     {
+      "label": "Sections",
+      "value": "7, from roadmap to apply"
+     },
+     {
+      "label": "Price",
+      "value": "-- to be confirmed"
+     },
+     {
+      "label": "Built for",
+      "value": "Candidates"
+     }
+    ]
+   },
+   "library": {
+    "title": "The platform",
+    "line": "Hiring, placements and careers, Career Platform included.",
+    "facts": [
+     {
+      "label": "Workspaces",
+      "value": "Three, connected"
+     },
+     {
+      "label": "Price",
+      "value": "-- to be confirmed"
+     },
+     {
+      "label": "Built for",
+      "value": "All three roles"
+     }
+    ],
+    "cta": "See plan details"
+   }
+  },
+  "faq": {
+   "headline": "Questions.",
+   "subtext": "What people ask before they start.",
+   "items": [
+    {
+     "q": "How does the AI career roadmap work?",
+     "a": "You enter your current role, skills and target. The AI generates a path with milestones, skills to acquire and timeframes."
+    },
+    {
+     "q": "Can I use the portfolio as my personal website?",
+     "a": "Yes. Every portfolio gets a custom KareerGrowth URL for your resume or email signature. Custom domains are on paid plans."
+    },
+    {
+     "q": "Does it suggest certifications and courses?",
+     "a": "Yes. The roadmap identifies skill gaps and recommends specific certifications, online courses and projects to build your target profile."
+    },
+    {
+     "q": "How often is career path data updated?",
+     "a": "The career graph data is updated monthly using job posting trends, recruiter signals and salary benchmarks from across the market."
+    },
+    {
+     "q": "What does Auto Apply do?",
+     "a": "Auto Apply uses your saved profile, resume and job preferences to submit targeted applications to matched roles, so your search keeps running while you are away."
+    },
+    {
+     "q": "Is it useful for freshers or only experienced people?",
+     "a": "It is built for both. Freshers use it to find which entry paths to target; experienced professionals use it to plan transitions and negotiate raises."
+    },
+    {
+     "q": "How much does it cost?",
+     "a": "Price to be confirmed. Please book a demo or write to hello@kareergrowth.co and our team will share the details."
+    }
+   ]
+  },
+  "endCta": {
+   "headline": "Your career, mapped and accelerated.",
+   "subtext": "Seven connected sections. Price to be confirmed.",
+   "primary": "Book a demo",
+   "secondary": "Explore the features"
+  }
+ }
+}
