@@ -1,6 +1,9 @@
 // Domain-warped paint sphere, with a CSS gradient underneath when WebGL is unavailable.
+// There is one ball: it waits bottom-right as a chat button and flies into its slot on scroll.
 import { useEffect, useRef } from 'react'
+import { gsap } from '../../lib/gsap'
 import { reducedMotion } from '../../lib/motion'
+import { startVoice } from './voice'
 
 const VERT = 'attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position = vec4(p, 0.0, 1.0); }'
 
@@ -97,31 +100,50 @@ export function Orb({ tab }) {
   const api = useRef(null)
 
   useEffect(() => {
+    const slot = host.current
+    // built by hand, not by React: it moves between the slot and <body>
+    const ball = document.createElement('button')
+    ball.type = 'button'
+    // the paint sits in its own layer so it can zoom without disturbing the button's flight; then three echo rings
+    ball.innerHTML =
+      '<span aria-hidden="true" class="absolute inset-0"><span class="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff4ec_0%,#ff9e6b_22%,#fd551d_50%,#3a0f05_100%)] group-data-[gl=true]:hidden"></span></span>' +
+      '<span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full border border-brand-muted opacity-0"></span>'.repeat(3)
+    const [paint, ...rings] = ball.children
     // a fresh canvas per mount, so the context can be released on cleanup
     const canvas = document.createElement('canvas')
     canvas.className = 'pointer-events-none absolute inset-0 block size-full'
     canvas.setAttribute('aria-hidden', 'true')
     const gl = canvas.getContext('webgl', { antialias: false })
     const u = gl && setup(gl)
-    if (!u) return
-    host.current.append(canvas)
-    host.current.dataset.gl = 'true'
 
     const still = reducedMotion()
-    const state = { time: 4, stir: 0, stirAt: -10, pan: [0, 0], target: [0, 0], ripples: [], now: 0 }
+    const state = { time: 4, stir: 0, stirAt: -10, voice: 0, pan: [0, 0], target: [0, 0], ripples: [], now: 0 }
+    let call = null // the open voice conversation
     const ripples = new Float32Array(9)
     let raf = 0
     let last = 0
-    let visible = false
+    let mode = '' // 'parked' (corner), 'flying' or 'docked' (in the slot)
 
     const draw = () => {
+      if (!u) return
       ripples.fill(-1)
       state.ripples.forEach((r, i) => ripples.set([r.x, r.y, state.now - r.at], i * 3))
       gl.uniform1f(u.time, state.time)
-      gl.uniform1f(u.stir, state.stir)
+      gl.uniform1f(u.stir, state.stir + 0.5 * state.voice)
       gl.uniform2fv(u.pan, state.pan)
       gl.uniform3fv(u.ripples, ripples)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    // while her voice plays the ball zooms gently and thin rings echo outwards
+    const echo = () => {
+      const v = state.voice
+      paint.style.scale = v ? 1 + v * (0.07 + 0.04 * Math.sin(state.now * 5)) : ''
+      const reach = mode === 'flying' ? 0.3 : 0.55 // in the corner this stays inside the screen edge
+      rings.forEach((ring, i) => {
+        const age = (state.now * 0.7 + i / 3) % 1
+        ring.style.inset = v ? `${-50 * reach * age}%` : ''
+        ring.style.opacity = v ? Math.min(1, v * 1.5) * (1 - age) : ''
+      })
     }
     const frame = (t) => {
       raf = requestAnimationFrame(frame)
@@ -129,7 +151,12 @@ export function Orb({ tab }) {
       const dt = last ? Math.min((t - last) / 1000, 0.1) : 0.03
       last = t
       state.now += dt
-      state.time += dt * 0.12
+      // while her voice plays the paint churns with its loudness, then settles
+      const heard = call?.level() ?? 0
+      state.voice += (heard - state.voice) * (1 - Math.exp(-dt / (heard > state.voice ? 0.08 : 0.45)))
+      if (!heard && state.voice < 0.01) state.voice = 0
+      echo()
+      state.time += dt * (0.12 + 1.1 * state.voice)
       const k = 1 - Math.exp(-dt / 0.35)
       state.pan = state.pan.map((v, i) => v + (state.target[i] - v) * k)
       // stir: quick attack, slower release
@@ -159,34 +186,94 @@ export function Orb({ tab }) {
       ripple,
     }
 
+    // full resolution in flight and docked, a tiny buffer while parked
     const resize = () => {
-      const size = Math.round(host.current.offsetWidth * Math.min(window.devicePixelRatio, 1.5))
-      canvas.width = canvas.height = size
-      gl.viewport(0, 0, size, size)
-      gl.uniform1f(u.px, 2 / size)
+      if (!u) return
+      const size = Math.round(mode === 'parked' ? ball.offsetWidth * Math.min(window.devicePixelRatio, 2) : slot.offsetWidth * Math.min(window.devicePixelRatio, 1.5))
+      if (canvas.width !== size) {
+        canvas.width = canvas.height = size
+        gl.viewport(0, 0, size, size)
+        gl.uniform1f(u.px, 2 / size)
+      }
       draw()
     }
+
+    const setMode = (next) => {
+      if (next === mode) return
+      mode = next
+      const docked = next === 'docked'
+      ball.className = `group cursor-pointer rounded-full ${docked ? 'absolute inset-0 size-full' : 'fixed top-0 left-0 z-[280] transition-opacity duration-300'}`
+      ball.style.cssText = ''
+      ball.tabIndex = next === 'parked' ? 0 : -1
+      if (next === 'parked') ball.setAttribute('aria-label', 'Voice assistant')
+      else ball.removeAttribute('aria-label')
+      ball.setAttribute('aria-hidden', next !== 'parked')
+      const parent = docked ? slot : document.body
+      if (ball.parentNode !== parent) parent.append(ball)
+    }
+
+    // how docked the ball is follows the slot's height on screen: in from below, out over the top
+    const place = () => {
+      const box = slot.getBoundingClientRect()
+      const vh = window.innerHeight
+      const c = (box.top + box.height / 2) / vh
+      const p = still ? 1 : gsap.utils.clamp(0, 1, Math.min((1.05 - c) / 0.45, (c + 0.05) / 0.45))
+      const was = mode
+      setMode(p === 0 ? 'parked' : p === 1 ? 'docked' : 'flying')
+      if (mode !== 'docked') {
+        const wide = window.innerWidth >= 1024
+        const small = wide ? 60 : 52
+        const gap = wide ? 20 : 16
+        const x = document.documentElement.clientWidth - gap - small
+        const y = vh - gap - small
+        const e = p * p * (3 - 2 * p)
+        const mix = gsap.utils.interpolate
+        ball.style.width = ball.style.height = `${mix(small, box.width, e)}px`
+        ball.style.transform = `translate3d(${mix(x, box.left, e)}px, ${mix(y, box.top, e)}px, 0)`
+        ball.style.boxShadow = `0 8px 24px rgb(0 0 0 / ${0.35 * (1 - e)})`
+        // phones: step aside for the footer's links
+        const footer = !wide && mode === 'parked' && document.querySelector('[data-transition-content] > footer')
+        const covered = footer && footer.getBoundingClientRect().top < y + small
+        ball.style.opacity = covered ? 0 : 1
+        ball.style.visibility = covered ? 'hidden' : 'visible'
+      }
+      if (mode !== was) resize()
+    }
+
+    const onClick = (e) => {
+      if (mode !== 'parked') {
+        const b = ball.getBoundingClientRect()
+        ripple(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2)
+      }
+      if (call) return call.stop()
+      call = startVoice(() => (call = null))
+    }
+    ball.addEventListener('click', onClick)
+
+    if (u) {
+      paint.append(canvas)
+      ball.dataset.gl = 'true'
+    }
+    place()
+    if (!still) gsap.ticker.add(place) // reduced motion: no flying, it just stays in the slot
+    run(true)
     const ro = new ResizeObserver(resize)
-    ro.observe(host.current)
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting
-      run(visible)
-    })
-    io.observe(host.current)
+    ro.observe(slot)
     const lost = () => {
       run(false)
       canvas.hidden = true
-      delete host.current?.dataset.gl
+      delete ball.dataset.gl
     }
     canvas.addEventListener('webglcontextlost', lost)
 
     return () => {
+      call?.stop() // leaving the page releases the microphone
       run(false)
+      gsap.ticker.remove(place)
       ro.disconnect()
-      io.disconnect()
       canvas.removeEventListener('webglcontextlost', lost)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
-      canvas.remove()
+      gl?.getExtension('WEBGL_lose_context')?.loseContext()
+      ball.remove()
       api.current = null
     }
   }, [])
@@ -197,14 +284,5 @@ export function Orb({ tab }) {
     mounted.current = tab
   }, [tab])
 
-  const onClick = (e) => {
-    const b = e.currentTarget.getBoundingClientRect()
-    api.current?.ripple(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2)
-  }
-
-  return (
-    <div ref={host} onClick={onClick} className="group absolute inset-[12%] cursor-pointer rounded-full">
-      <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff4ec_0%,#ff9e6b_22%,#fd551d_50%,#3a0f05_100%)] group-data-[gl=true]:hidden" />
-    </div>
-  )
+  return <div ref={host} className="absolute inset-[12%] rounded-full" />
 }
