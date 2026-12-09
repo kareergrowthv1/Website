@@ -220,3 +220,54 @@ html.header-hidden { --sticky-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
 }
+
+@keyframes ats-sheen { from { transform: translateX(0); } to { transform: translateX(400%); } }
+
+/* footer hover gradient. Tweak the palette here (deep orange > orange > peach/yellow, magenta hint) */
+@property --kg-m { syntax: '<number>'; inherits: true; initial-value: 0; }
+.kg-hover { --kg-1: #ff3b1d; --kg-2: #ff7a1a; --kg-3: #ffb454; --kg-4: #ff4d8d; }
+.kg-glow {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity;
+  --kg-x: 50%; --kg-y: 50%; --kg-a: 105deg; --kg-px: 50%; --kg-py: 50%; --kg-r: clamp(48px, 5vw, 72px);
+  transition: opacity 0.45s ease-out;
+}
+/* the colour lives only in a feathered spotlight at the cursor (the glow itself is clipped to the logo silhouette) */
+.kg-glow > i {
+  position: absolute; inset: 0;
+  background: linear-gradient(var(--kg-a), var(--kg-4) 0%, var(--kg-1) 22%, var(--kg-2) 50%, var(--kg-3) 78%, var(--kg-2) 100%);
+  background-size: 260% 260%; background-position: var(--kg-x) var(--kg-y);
+  --kg-spot: radial-gradient(circle var(--kg-r) at var(--kg-px) var(--kg-py), #000 0%, rgb(0 0 0 / 0.75) 35%, transparent 100%);
+  mask-image: var(--kg-spot); -webkit-mask-image: var(--kg-spot);
+}
+.kg-glow[data-on] { opacity: 1; transition-duration: 0.3s; }
+
+
+/* links: gradient text (colour mixes in from the base ink), ~250ms */
+.kg-hover .roll-host .roll > span, .kg-text {
+  --kg-m: 0; transition: --kg-m 0.25s ease, translate 0.5s var(--ease-expo-out), background-position 0.4s ease;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-size: 220% 100%; background-position: 0% 0;
+  background-image: linear-gradient(100deg,
+    color-mix(in srgb, var(--kg-1) calc(var(--kg-m) * 100%), var(--ink)) 0%,
+    color-mix(in srgb, var(--kg-1) calc(var(--kg-m) * 100%), var(--ink)) 35%,
+    color-mix(in srgb, var(--kg-2) calc(var(--kg-m) * 100%), var(--ink)) 65%,
+    color-mix(in srgb, var(--kg-4) calc(var(--kg-m) * 100%), var(--ink)) 100%);
+}
+.kg-hover .roll-host { --ink: var(--foreground); }
+.kg-hover .text-foreground-muted.roll-host, .kg-text { --ink: var(--foreground-muted); }
+.kg-hover .roll-host:is(:hover, :focus-visible) .roll > span, .kg-text:is(:hover, :focus-visible) { --kg-m: 1; background-position: 100% 0; }
+.kg-hover :is(.roll-host, .kg-text, .kg-icon):focus-visible { outline: 2px solid var(--kg-2); outline-offset: 2px; }
+
+/* social icons: gradient-filled twin fades in over the plain one */
+.kg-icon-fill { position: absolute; inset: 0; margin: auto; fill: url(#kg-grad); opacity: 0; transition: opacity 0.25s ease, scale 0.25s ease; }
+.kg-icon > svg:first-child { transition: opacity 0.25s ease; }
+.kg-icon:is(:hover, :focus-visible) .kg-icon-fill { opacity: 1; scale: 1.08; }
+.kg-icon:is(:hover, :focus-visible) > svg:first-child { opacity: 0; }
+
+/* footer legal row: brand orange at rest, gradient on hover */
+.kg-hover .kg-legal, .kg-hover .roll-host.kg-legal { --ink: var(--kg-2); }
+.kg-hover .kg-legal .nav-chip { padding-inline: 0; }
+
+/* footer watermark: --kg-mark-drop = fraction of the logo height pushed below the page bottom (cropped); the copyright sits over it */
+.kg-mark { --kg-mark-drop: 0.2; position: relative; overflow: hidden; line-height: 0; aspect-ratio: calc(4.0144 / (1 - var(--kg-mark-drop))); }
+.kg-mark > span:last-child { line-height: 1.4; }

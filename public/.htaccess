@@ -1,4 +1,11 @@
 # Single page app: unknown paths are handled by index.html
+# State/lead files belong outside public_html; this is a safety net if one ever lands here
+<FilesMatch "\.(csv|lock|state)$">
+  Require all denied
+</FilesMatch>
+<Files "_resume_common.php">
+  Require all denied
+</Files>
 RewriteEngine On
 # A missing file must be a 404, not index.html
 RewriteCond %{REQUEST_FILENAME} !-f

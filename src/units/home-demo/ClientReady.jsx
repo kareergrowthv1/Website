@@ -30,6 +30,15 @@ const GROUPS = {
     figures: [...figuresR1, ...figuresR2],
   },
 }
+// Which boxes each tab shows: the first two are the big top cards, the next three the row below.
+// Swap titles here (exact title from data.js, or the featured title) to change the picks.
+const MAIN_IDS = {
+  students: ['AI interviews done right', 'Resume Studio', 'Multi-board job search', 'Application Tracker', 'Fake offer detection'],
+  recruiters: ['Shortlists that win time', 'ATS platform', 'AI interview', 'Google Calendar and Teams', 'Bulk candidate email'],
+}
+// true = restore the previous full grid (every box + the closing wide card)
+const SHOW_ALL = false
+
 const AUDIENCES = Object.entries(GROUPS).map(([value, { label }]) => ({ value, label }))
 
 const GRID = 'grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2'
@@ -48,15 +57,15 @@ function closing(count) {
   return { card: `${md.card} ${lg.card}`, figure: `${md.figure} ${lg.figure}`, text: `${md.text} ${lg.text}` }
 }
 
-function Cell({ title, text, figure: Figure, span }) {
+function Cell({ title, text, figure: Figure, span, big }) {
   return (
     <div data-iso-host className={`flex flex-col gap-32 bg-background p-24 xl:p-40 ${span?.card ?? ''}`}>
-      <div className={`h-160 ${span?.figure ?? 'lg:h-200'}`}>
+      <div className={big ? 'h-220 lg:h-300' : `h-160 ${span?.figure ?? 'lg:h-200'}`}>
         <Figure />
       </div>
       <div className={`flex flex-col gap-12 ${span?.text ?? ''}`}>
-        <h3 className="text-[16px] leading-[1.3] font-bold tracking-[-0.3px]">{title}</h3>
-        <p className="max-w-[44ch] text-body-sm text-foreground-muted">{text}</p>
+        <h3 className={big ? 'text-[20px] leading-[1.25] font-bold tracking-[-0.4px] lg:text-[24px]' : 'text-[16px] leading-[1.3] font-bold tracking-[-0.3px]'}>{title}</h3>
+        <p className={big ? 'max-w-[52ch] text-body text-foreground-muted' : 'max-w-[44ch] text-body-sm text-foreground-muted'}>{text}</p>
       </div>
     </div>
   )
@@ -66,6 +75,8 @@ export function ClientReadySection() {
   const [audience, setAudience] = useState('students')
   const { label, featured, items, figures } = GROUPS[audience]
   const [wideTitle, wideText, WideFigure] = featured
+  const all = [...items.map(([t, x], i) => ({ title: t, text: x, figure: figures[i] })), { title: wideTitle, text: wideText, figure: WideFigure }]
+  const main = MAIN_IDS[audience].map((id) => all.find((c) => c.title === id))
 
   return (
     <Section className="section-y">
@@ -74,12 +85,26 @@ export function ClientReadySection() {
         <div className="flex flex-col items-center gap-24">
           <Segmented variant="invert" label="Features for" options={AUDIENCES} value={audience} onChange={setAudience} />
           {/* keyed so each side mounts fresh and its hover loops are set up again */}
-          <div key={audience} role="tabpanel" aria-label={label} className={`${GRID} w-full lg:grid-cols-3`}>
-            {items.map(([title, text], i) => (
-              <Cell key={title} title={title} text={text} figure={figures[i]} />
-            ))}
-            <Cell title={wideTitle} text={wideText} figure={WideFigure} span={closing(items.length)} />
-          </div>
+          {SHOW_ALL ? (
+            <div key={audience} role="tabpanel" aria-label={label} className={`${GRID} w-full lg:grid-cols-3`}>
+              {items.map(([title, text], i) => (
+                <Cell key={title} title={title} text={text} figure={figures[i]} />
+              ))}
+              <Cell title={wideTitle} text={wideText} figure={WideFigure} span={closing(items.length)} />
+            </div>
+          ) : (
+            // phone 1 col; tablet 2 cols (last card spans both); desktop 6 cols: 2 big (3 each) + 3 (2 each)
+            <div key={audience} role="tabpanel" aria-label={label} className={`${GRID} w-full lg:grid-cols-6`}>
+              {main.map((c, i) => (
+                <Cell
+                  key={c.title}
+                  {...c}
+                  big={i < 2}
+                  span={{ card: `${i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'} ${i === 4 ? 'md:col-span-2' : ''} ${i === 4 ? 'lg:col-span-2' : ''}`, figure: '', text: '' }}
+                />
+              ))}
+            </div>
+          )}
         </div>
         <FadeUp className="flex justify-center">
           <Button href="/animations">Explore the product</Button>

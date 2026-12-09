@@ -5,6 +5,8 @@
   "scripts": {
     "assets": "python3 -I scripts/sync-assets.py",
     "dev": "vite",
+    "dev:api": "php -d upload_max_filesize=8M -d post_max_size=12M -S 127.0.0.1:8787 -t public",
+    "test:resume": "php tests/resume-api.test.php",
     "build": "vite build",
     "preview": "vite preview"
   },

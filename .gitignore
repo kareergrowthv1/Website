@@ -66,3 +66,9 @@ screenshots/
 /public/media/img/imgs_alternatives_uiverse.png
 # Deepgram key for the voice orb (place above public_html on the server by hand, never commit)
 deepgram-config.php
+
+# Claude key for the free resume score (place above public_html on the server by hand, never commit)
+anthropic-config.php
+# lead CSV and rate-limit state written by public/api/resume-*.php when run locally
+/leads/
+/resume-state/

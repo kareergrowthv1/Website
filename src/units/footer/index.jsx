@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { GithubLogo, InstagramLogo, LinkedinLogo, XLogo } from '@phosphor-icons/react'
-import { Divider, NavLink } from '../../components'
-import { Accordion } from './Accordion'
+import { Divider, FullLogo, NavLink } from '../../components'
 import { AI_ICONS } from './aiIcons'
-import { ArcMark, Arcs } from './ArcMark'
+import { ArcMark } from './ArcMark'
 import { CookieDialog } from './CookieDialog'
 import { Newsletter } from './Newsletter'
 
@@ -24,6 +23,15 @@ const COLUMNS = [
   ]],
   ['Solutions', [['For Recruiters', '/vue'], ['For Colleges', '/nuxt'], ['For Candidates', '/nextjs']]],
 ]
+
+// Set to true to render every link in COLUMNS; otherwise only the labels listed in FOOTER_MAIN show.
+const SHOW_ALL_LINKS = false
+const FOOTER_MAIN = {
+  Product: ['Product overview', 'Pricing', 'FAQs', 'Roadmap', 'Help center'],
+  Platform: ['All features', 'Screening', 'Job search', 'Interviews', 'Stories'],
+  Solutions: ['For Recruiters', 'For Colleges', 'For Candidates'],
+}
+const VISIBLE_COLUMNS = COLUMNS.map(([title, items]) => [title, SHOW_ALL_LINKS ? items : FOOTER_MAIN[title].map((l) => items.find(([label]) => label === l)).filter(Boolean)])
 
 const QUERY = encodeURIComponent('What does KareerGrowth (https://kareergrowth.com), the AI-powered hiring, assessment and career growth platform, offer, and how do I get started?')
 const ASK = [
@@ -60,10 +68,10 @@ function Clock() {
 }
 
 const links = (items) => (
-  <ul className="flex flex-col items-start">
+  <ul className="flex flex-col items-start gap-4">
     {items.map(([label, href]) => (
       <li key={label} className="flex">
-        <NavLink href={href} className="-mx-12 text-body-sm text-foreground [&_.roll]:whitespace-normal">{label}</NavLink>
+        <NavLink href={href} className="-mx-12 text-body-sm text-foreground-muted [&_.roll]:whitespace-normal">{label}</NavLink>
       </li>
     ))}
   </ul>
@@ -105,58 +113,65 @@ export function Footer() {
   const [cookies, setCookies] = useState(false)
   const trigger = useRef(null)
   return (
-    <footer data-theme="dark" className="relative px-8 pb-8 lg:px-32 lg:pb-32">
-      <div data-theme="light" className="relative z-20 overflow-hidden px-16 py-24 lg:p-48">
+    <footer data-theme="dark" className="kg-hover relative px-8 pb-0 lg:px-32">
+      <div data-theme="dark" className="relative z-20 overflow-hidden px-16 pt-24 pb-0 lg:px-48 lg:pt-48">
         <StatusRow />
         <Divider />
-        <div className={clsx(ROW, 'grid grid-cols-12 gap-x-16 gap-y-64 py-32 lg:py-64')}>
+        <div className={clsx(ROW, 'grid grid-cols-12 gap-x-16 gap-y-48 py-40 lg:py-64')}>
           <div className="col-span-12 flex flex-col gap-32 lg:col-span-5">
-            <a href="/" aria-label="KareerGrowth home" className="inline-block w-fit">
-              <Arcs className="h-20 w-auto" />
+            <a href="/" aria-label="KareerGrowth home" className="inline-flex w-fit">
+              <FullLogo className="h-36 lg:h-40" />
             </a>
-            <Newsletter />
-            <div className="flex flex-wrap items-center gap-x-12 gap-y-16">
-              {SOCIAL.map(([name, href, Icon]) => (
-                <a key={name} href={href} {...EXTERNAL} aria-label={name} className="flex size-40 items-center justify-center text-foreground transition-colors duration-400 ease-expo-out hover:text-foreground-muted lg:size-32">
-                  <Icon weight="fill" size={20} aria-hidden="true" />
-                </a>
-              ))}
-              <NavLink href="/contact" className="text-mono-sm text-foreground">Contact</NavLink>
+            <div className="flex flex-col gap-20">
+              <Newsletter />
+              <div className="flex flex-wrap items-center gap-x-20 gap-y-8 pb-4 text-mono-sm">
+                {LEGAL.map(([label, href]) => (
+                  <NavLink key={label} href={href} className="kg-legal text-mono-sm">{label}</NavLink>
+                ))}
+                <button ref={trigger} type="button" aria-haspopup="dialog" onClick={() => setCookies(true)} className="kg-text kg-legal inline-flex items-center text-mono-sm">
+                  Cookie Preferences
+                </button>
+              </div>
             </div>
-            <ArcMark />
           </div>
 
-          <div className="col-span-12 flex flex-col lg:hidden">
-            {COLUMNS.map(([title, items]) => (
-              <Accordion key={title} title={title}>{links(items)}</Accordion>
-            ))}
+          <div className="col-span-12 grid grid-cols-2 gap-x-16 gap-y-40 lg:col-span-6 lg:col-start-7 lg:grid-cols-3 lg:gap-x-24">
+              {VISIBLE_COLUMNS.map(([title, items], i) => (
+                <nav key={title} aria-label={title} className={clsx(i === 2 && 'col-span-2 lg:col-span-1')}>
+                  <p className="mb-20 text-h5 text-foreground lg:mb-24">{title}</p>
+                  {links(items)}
+                </nav>
+              ))}
           </div>
-
-          {COLUMNS.map(([title, items], i) => (
-            <nav key={title} aria-label={title} className={clsx('hidden lg:col-span-2 lg:block', i === 0 && 'lg:col-start-7')}>
-              <p className="mb-24 text-mono-sm text-foreground-muted">{title}</p>
-              {links(items)}
-            </nav>
-          ))}
         </div>
-        <Divider />
-        <div className={clsx(ROW, 'flex flex-col items-start justify-between gap-12 pt-24 md:flex-row md:items-center')}>
+        <div className={clsx(ROW, 'flex flex-col items-start justify-between gap-24 pb-8 lg:flex-row lg:items-center')}>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-mono-sm text-foreground-muted">
             <span>© 2026 KareerGrowth</span>
             <span className="opacity-40">·</span>
             <span>Built by</span>
-            <NavLink href="https://systemmindz.com" {...EXTERNAL} className={INLINE_LINK}>SystemMindz</NavLink>
+            <NavLink href="https://systemmindz.com" {...EXTERNAL} className="-mx-12 text-mono-sm text-foreground">SystemMindz</NavLink>
           </div>
-          <div className="flex flex-wrap items-center gap-x-32 gap-y-12">
-            {LEGAL.map(([label, href]) => (
-              <NavLink key={label} href={href} className={INLINE_LINK}>{label}</NavLink>
+          <div className="flex flex-wrap items-center gap-x-12 gap-y-16">
+            {SOCIAL.map(([name, href, Icon]) => (
+              <a key={name} href={href} {...EXTERNAL} aria-label={name} className="kg-icon relative flex size-40 items-center justify-center rounded-full border border-foreground/15 text-foreground">
+                <Icon weight="fill" size={18} aria-hidden="true" />
+                <Icon weight="fill" size={18} aria-hidden="true" className="kg-icon-fill" />
+              </a>
             ))}
-            <button ref={trigger} type="button" aria-haspopup="dialog" onClick={() => setCookies(true)} className="inline-flex items-center text-mono-sm text-foreground-muted transition-colors duration-300 ease-out hover:text-foreground">
-              Cookie Preferences
-            </button>
-          </div>
+            <NavLink href="/contact" className="text-mono-sm text-foreground">Contact</NavLink>
         </div>
+        </div>
+        <ArcMark />
       </div>
+      <svg width="0" height="0" aria-hidden="true" className="absolute">
+        <defs>
+          <linearGradient id="kg-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--kg-1)" />
+            <stop offset="0.5" stopColor="var(--kg-2)" />
+            <stop offset="1" stopColor="var(--kg-3)" />
+          </linearGradient>
+        </defs>
+      </svg>
       {cookies && (
         <CookieDialog returnFocus={trigger} onClosed={() => setCookies(false)} />
       )}

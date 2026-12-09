@@ -1,8 +1,27 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CaretDown } from '@phosphor-icons/react'
 import { ArrowLink, BrandLogo, Button, Container, HeadingWipe, LineReveal, Section, Select, SliderRow } from '../../components'
 import { gsap } from '../../lib/gsap'
 import { ArcSlider } from './ArcSlider'
+import { ResumeScore } from './ResumeScore'
+import { AtsPreview } from './AtsPreview'
+import { ResumeUpload } from './ResumeUpload'
+import { CenteredAts } from './CenteredAts'
+import { PathChooser } from './PathChooser'
+import { PipelineBoard } from './PipelineBoard'
+import { AboutUs } from './AboutUs'
+import { AboutUsCards } from './AboutUsCards'
+
+// 'paths' = "Choose your path" (PathChooser.jsx); 'centered' = single-column ATS score (CenteredAts.jsx);
+// 'classic' = the original "See it before you sign up." carousel section (current). Nothing is deleted; flip to switch.
+// 'board' = interactive "Try the pipeline" kanban (PipelineBoard.jsx).
+// 'about' = "About us" story section (AboutUs.jsx), the default.
+const LAYOUT = 'about' // 'about' | 'about-cards' | 'board' | 'paths' | 'centered' | 'classic'
+
+// the original Customize controls are kept but hidden; the carousel keeps their default values
+const SHOW_CONTROLS = true
+const SHOW_ATS_PREVIEW = false // resume-scan animation, kept but hidden
+const SHOW_CAROUSEL = true // the card carousel is kept below, replaced by the ATS-check animation
 
 const EASES = [
   { value: 'elastic.out(1, 0.5)', label: 'Elastic out(1, 0' },
@@ -44,14 +63,40 @@ function PickRow({ label, icon, className, ...props }) {
 
 export function TryItSection() {
   const [s, set] = useState({ movement: 'snap', duration: 0.6, ease: EASES[0].value, curve: 5, autoplay: 0, mobileCurve: 9 })
+  const [ats, setAts] = useState({ phase: 'idle' })
+  const resumeApi = useRef({})
   const on = (key) => (v) => set((prev) => ({ ...prev, [key]: v }))
   const fixed1 = (v) => v.toFixed(1)
+
+  if (LAYOUT === 'about') return <AboutUs />
+  if (LAYOUT === 'about-cards') return <AboutUsCards />
+  if (LAYOUT === 'board') return <PipelineBoard />
+
+  if (LAYOUT === 'paths') {
+    return (
+      <Section className="overflow-x-clip px-0 py-64 lg:flex lg:h-svh lg:items-stretch lg:py-0">
+        <Container className="flex flex-col justify-center lg:h-full lg:pt-[calc(var(--header-h)+var(--banner-h)+16px)] lg:pb-24">
+          <PathChooser />
+        </Container>
+      </Section>
+    )
+  }
+
+  if (LAYOUT === 'centered') {
+    return (
+      <Section className="overflow-x-clip px-0 py-64 lg:flex lg:h-svh lg:items-stretch lg:py-0">
+        <Container className="flex flex-col items-center lg:h-full lg:pt-[calc(var(--header-h)+var(--banner-h)+16px)] lg:pb-24">
+          <CenteredAts />
+        </Container>
+      </Section>
+    )
+  }
 
   return (
     <Section className="overflow-x-clip py-64 lg:pt-192 lg:pb-96">
       <Container className="grid grid-cols-12 gap-x-24 gap-y-32 lg:gap-y-24">
         <div className="relative col-span-12 aspect-square sm:aspect-[16/10] lg:col-span-8 lg:row-span-3 lg:aspect-auto">
-          <ArcSlider {...s} className="absolute inset-0" />
+          {SHOW_CAROUSEL && <ArcSlider {...s} className="absolute inset-0" />}
         </div>
 
         <div className="col-span-12 flex flex-col items-start gap-12 lg:col-span-4 lg:p-32">
@@ -60,7 +105,7 @@ export function TryItSection() {
           <ArrowLink inline href="/animations/circular-slider" className="text-body-sm">Open the feature</ArrowLink>
         </div>
 
-        <div className="col-span-12 flex flex-col gap-12 lg:col-span-4 lg:p-32">
+        {SHOW_CONTROLS && <div className="col-span-12 flex flex-col gap-12 lg:col-span-4 lg:p-32">
           <p className="text-h5">Customize</p>
           <div className="flex flex-col gap-8 text-foreground/80">
             <PickRow label="Movement" value={s.movement} options={['snap', 'free']} onChange={on('movement')} className="w-71 pr-28" />
@@ -70,7 +115,7 @@ export function TryItSection() {
             <SliderRow label="Autoplay" value={s.autoplay} min={0} max={12000} step={500} format={(v) => v / 1000} onChange={on('autoplay')} />
             <SliderRow label="Curve on mobile" value={s.mobileCurve} min={3} max={12} step={0.5} format={fixed1} onChange={on('mobileCurve')} />
           </div>
-        </div>
+        </div>}
 
         <div className="col-span-12 flex flex-col items-start justify-between gap-16 sm:flex-row sm:items-center lg:col-span-4 lg:p-32">
           <div className="flex items-center gap-12">

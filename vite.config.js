@@ -24,6 +24,8 @@ export default defineConfig({
     port,
     strictPort: true,
     host: '127.0.0.1',
+    // Resume score endpoints: run `npm run dev:api` (php -S) alongside the dev server, then restart vite once.
+    proxy: { '/api/resume-': { target: 'http://127.0.0.1:8787', changeOrigin: false } },
     watch: { ignored: ['**/_reference/**', '**/.build/**', '**/dist/**'] },
   },
   preview: { port, strictPort: true, host: '127.0.0.1' },
