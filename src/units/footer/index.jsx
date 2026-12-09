@@ -117,14 +117,14 @@ export function Footer() {
       <div data-theme="dark" className="relative z-20 overflow-hidden px-16 pt-24 pb-0 lg:px-48 lg:pt-48">
         <StatusRow />
         <Divider />
-        <div className={clsx(ROW, 'grid grid-cols-12 gap-x-16 gap-y-48 py-40 lg:py-64')}>
+        <div className={clsx(ROW, 'grid grid-cols-12 gap-x-16 gap-y-48 pt-32 pb-0 lg:pt-48')}>
           <div className="col-span-12 flex flex-col gap-32 lg:col-span-5">
             <a href="/" aria-label="KareerGrowth home" className="inline-flex w-fit">
               <FullLogo className="h-36 lg:h-40" />
             </a>
             <div className="flex flex-col gap-20">
               <Newsletter />
-              <div className="flex flex-wrap items-center gap-x-20 gap-y-8 pb-4 text-mono-sm">
+              <div className="flex flex-wrap items-center gap-x-20 gap-y-8 text-mono-sm">
                 {LEGAL.map(([label, href]) => (
                   <NavLink key={label} href={href} className="kg-legal text-mono-sm">{label}</NavLink>
                 ))}
@@ -144,7 +144,7 @@ export function Footer() {
               ))}
           </div>
         </div>
-        <div className={clsx(ROW, 'flex flex-col items-start justify-between gap-24 pb-8 lg:flex-row lg:items-center')}>
+        <div className={clsx(ROW, 'flex flex-col items-start justify-between gap-20 pt-24 pb-8 lg:flex-row lg:items-center')}>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-mono-sm text-foreground-muted">
             <span>© 2026 KareerGrowth</span>
             <span className="opacity-40">·</span>
