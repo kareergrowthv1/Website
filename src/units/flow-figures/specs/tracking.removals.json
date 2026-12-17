@@ -1,0 +1,4 @@
+{"category":"Tracking","categorySlug":"menu","keep":["preview-menu","multi-level-drawer-menu","fullscreen-slide-menu"],"remove":[
+{"slug":"floating-navbar","title":"Job Tracker","into":"preview-menu","reason":"Same central application/interview/follow-up tracker under another name"},
+{"slug":"morphing-pill-menu","title":"Tracker","into":"preview-menu","reason":"Same tracker; text is a subset of Application Tracker"},
+{"slug":"mega-menu","title":"Dynamic Application Tracker","into":"preview-menu","reason":"Same tracker hub (applications, interviews, offers, follow-ups)"}]}

@@ -1,10 +1,11 @@
 import { useEffect, useMemo } from 'react'
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import clsx from 'clsx'
 import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, LockSimpleIcon } from '@phosphor-icons/react'
 import { Button, Section } from '../../components'
 import { categories, getItem, items } from '../../data/items'
 import { MediaCard } from '../library'
+import { REDIRECTS } from '../flow-figures/specs'
 import { NotFoundPage } from '../utility-pages'
 import { parsePage, useBlocks } from './data'
 import { Guides, MailBox, PackStrip } from './parts'
@@ -16,6 +17,7 @@ export function ComponentPage(props) {
   const params = useParams()
   const slug = props.slug ?? params.slug
   const item = getItem(slug)
+  if (!item && REDIRECTS[slug]) return <Navigate to={`/animations/${REDIRECTS[slug]}`} replace />
   return item ? <Detail key={slug} item={item} /> : <NotFoundPage />
 }
 

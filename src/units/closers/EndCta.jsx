@@ -8,7 +8,7 @@ import { getItem } from '../../data/items'
 const words = (s) => s.split(' ')
 const HOME_SLUGS = words('card-fan project-wheel circular-slider scroll-mesh-bend photo-stack-gallery crossover-text step-wipe scatter-cluster stacking-cards torn-paper-transition process-list')
 const PAGE_SLUGS = words(
-  'gooey-preloader shape-reveal bubble-tabs card-transition word-stream edge-carousel split-reveal preview-menu jiggly-button wipe-transition bend-slider section-stack color-shift mask-slider focus-tiles ' +
+  'paragraph-indent shape-reveal bubble-tabs card-transition word-stream crossover-text split-reveal preview-menu jiggly-button wipe-transition bend-slider section-stack color-shift mask-slider focus-tiles ' +
     'depth-stack image-handoff shape-stretch morph-gap horizon-gradient condensation card-expand pixel-wipe word-split-expand arc-carousel alternating-timeline dappled-light image-tabs hover-image-headline photo-pile',
 )
 

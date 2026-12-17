@@ -3,6 +3,8 @@ import clsx from 'clsx'
 import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { reducedMotion } from '../../lib/motion'
 import { categories } from '../../data/items'
+import { FlowFigure } from '../flow-figures'
+import { hasSpec } from '../flow-figures/specs'
 
 export const badgeClass = (label) =>
   clsx('inline-flex items-center px-8 text-accent-xs font-medium text-ink', label === 'Updated' ? 'bg-paper' : 'bg-brand')
@@ -25,11 +27,13 @@ export function MediaCard({
   const [mounted, setMounted] = useState(false)
   const [shown, setShown] = useState(false)
   const Tag = href ? 'a' : 'div'
+  // features with a flow-figure spec show that animated figure instead of the cover / preview clip
+  const figure = !!item && cover === item.cover && hasSpec(item.slug)
 
   const play = () => hovering.current && videoRef.current?.play().catch(() => {})
   // mouse only: touch keeps the poster and the tap navigates
   const enter = (e) => {
-    if (!video || e.pointerType !== 'mouse' || reducedMotion()) return
+    if (figure || !video || e.pointerType !== 'mouse' || reducedMotion()) return
     hovering.current = true
     setMounted(true)
     setShown(true)
@@ -47,6 +51,7 @@ export function MediaCard({
   return (
     <Tag
       href={href || undefined}
+      data-flow-host=""
       onPointerEnter={enter}
       onPointerLeave={leave}
       className={clsx(
@@ -56,7 +61,11 @@ export function MediaCard({
       )}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-foreground/6">
-        {cover && <img src={cover} alt={typeof title === 'string' ? title : ''} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
+        {figure ? (
+          <FlowFigure slug={item.slug} fill />
+        ) : (
+          cover && <img src={cover} alt={typeof title === 'string' ? title : ''} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+        )}
         {mounted && (
           <video
             ref={videoRef}

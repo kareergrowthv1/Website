@@ -1,0 +1,59 @@
+{
+ "category": "Candidate tools",
+ "categorySlug": "ui-component",
+ "keep": [
+  "bubble-tabs",
+  "bend-slider",
+  "mask-slider",
+  "depth-stack",
+  "linked-panels",
+  "morphing-list",
+  "magnetic-tag-cloud",
+  "video-player",
+  "gooey-toast",
+  "pill-stepper",
+  "split-flap-board",
+  "bento-focus",
+  "morphing-tooltip",
+  "gooey-filter-chips",
+  "morphing-island",
+  "photo-stack-gallery",
+  "spiral-gallery",
+  "lens-rail",
+  "feature-dialog",
+  "multi-step-form",
+  "curtain-slider",
+  "morphing-tabs",
+  "morphing-accordion",
+  "scale-slider",
+  "morphing-select",
+  "expanding-strip",
+  "index-wipe",
+  "card-fan",
+  "radial-gallery",
+  "detail-drawer",
+  "dual-scramble",
+  "circular-slider",
+  "tooltip",
+  "text-morph",
+  "morphing-dialog",
+  "infinite-parallax-slider",
+  "image-follow-list",
+  "hoverable-list",
+  "accordion"
+ ],
+ "remove": [
+  {
+   "slug": "match-cut-slider",
+   "title": "Portfolio",
+   "into": "bubble-tabs",
+   "reason": "Same portfolio builder with a shareable link as 'Portfolio & profile builder'; near-identical text"
+  },
+  {
+   "slug": "typewriter",
+   "title": "Speech analysis",
+   "into": "multi-step-form",
+   "reason": "Subset of 'Speech & performance analysis' (pace, filler words, presentation)"
+  }
+ ]
+}

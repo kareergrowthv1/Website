@@ -1,0 +1,72 @@
+{
+  "category": "Job search",
+  "categorySlug": "scroll",
+  "keep": [
+    "shape-reveal",
+    "morph-gap",
+    "focus-text",
+    "project-wheel",
+    "crossover-text",
+    "echo-headline",
+    "word-roller",
+    "zoom-through-text",
+    "paragraph-indent",
+    "scribble-highlighter",
+    "scatter-cluster",
+    "noise-image-reveal",
+    "text-on-path",
+    "text-fill-wave",
+    "velocity-type",
+    "character-appear",
+    "multi-flip",
+    "velocity-clip",
+    "text-scramble",
+    "text-reveal",
+    "svg-draw-path",
+    "rectangle-text-reveal",
+    "progress",
+    "parallax",
+    "mask-reveal",
+    "infinite-draggable-grid",
+    "hide-header",
+    "folding-text",
+    "flip-zone",
+    "element-reveal",
+    "counter",
+    "cinematic-text",
+    "background-color",
+    "animated-grid"
+  ],
+  "remove": [
+    {
+      "slug": "rotating-words",
+      "title": "Instant job alerts",
+      "into": "paragraph-indent",
+      "reason": "Identical text to Real-time job alerts"
+    },
+    {
+      "slug": "text-split-zoom",
+      "title": "Assessment trigger",
+      "into": "text-reveal",
+      "reason": "Same auto-invite-after-applying feature as Assessment auto-invite (only the job board differs)"
+    },
+    {
+      "slug": "popping-text",
+      "title": "Assessment auto-trigger",
+      "into": "text-reveal",
+      "reason": "Same auto-invite-after-applying feature as Assessment auto-invite (only the job board differs)"
+    },
+    {
+      "slug": "process-rail",
+      "title": "LinkedIn Influencer",
+      "into": "crossover-text",
+      "reason": "Same LinkedIn Influencer post-crafting feature as LinkedIn Influencer Post"
+    },
+    {
+      "slug": "inline-image-headline",
+      "title": "Jobs",
+      "into": "scatter-cluster",
+      "reason": "Role recommendations matched to profile, same as AI Job Recommendations"
+    }
+  ]
+}

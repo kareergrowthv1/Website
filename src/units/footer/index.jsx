@@ -86,7 +86,7 @@ function StatusRow() {
           <span className="relative block size-full bg-brand" />
         </span>
         <span>Just shipped:</span>
-        <NavLink href="/animations/gooey-preloader" className={INLINE_LINK}>Mock Interview</NavLink>
+        <NavLink href="/animations/dappled-light" className={INLINE_LINK}>Mock Interview</NavLink>
         <span className="opacity-40">·</span>
         <span>Date TBC</span>
       </div>

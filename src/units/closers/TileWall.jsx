@@ -6,7 +6,7 @@ import { reducedMotion, useInView } from '../../lib/motion'
 import { getItem } from '../../data/items'
 
 const POOL = (
-  'gooey-preloader hover-index diagonal-gallery floating-navbar stacking-cards echo-headline rotating-words magnetic-tag-cloud elastic-divider process-rail split-flap-board ' +
+  'dappled-light hover-index diagonal-gallery preview-menu stacking-cards echo-headline paragraph-indent magnetic-tag-cloud focus-tiles crossover-text split-flap-board ' +
   'pricing ascii-overlay feature-dialog curtain-slider scale-slider image-fly-in multi-level-drawer-menu dual-scramble accordion text-reveal'
 ).split(' ')
 const SPEED = [25, 18, 26, 14, 30, 20, 24, 16, 28, 22, 17] // px per second

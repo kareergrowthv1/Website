@@ -1,0 +1,7 @@
+{"category":"Interviews","categorySlug":"experimental",
+"keep":["dappled-light","text-shimmer-wave","image-fly-in","gooey-menu","random-rotate","marquee","image-trail","custom-cursor"],
+"remove":[
+{"slug":"gooey-preloader","title":"Mock Interview","into":"dappled-light","reason":"Same 4-round (Communication, Technical, HR, Aptitude) AI mock interview with feedback as AI Mock Interview"},
+{"slug":"elastic-divider","title":"AI Mock Interviews","into":"dappled-light","reason":"Same AI mock interview rounds with instant feedback"},
+{"slug":"3d-card-flip","title":"AI-Powered Mock Interviews","into":"dappled-light","reason":"Same AI mock interview simulations with instant evaluation (student wording)"},
+{"slug":"image-vignette","title":"Coding Practice","into":"text-shimmer-wave","reason":"Same DSA coding practice by topic and difficulty as DSA & coding practice"}]}

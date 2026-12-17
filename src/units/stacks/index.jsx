@@ -11,8 +11,8 @@ export { StackSlider, SitesStack }
 
 // front card first, then to the right; the last ones wrap round to the left
 const SHIPPED = [
-  'gooey-preloader', 'shape-reveal', 'bubble-tabs', 'card-transition', 'word-stream',
-  'wipe-transition', 'bend-slider', 'edge-carousel', 'split-reveal', 'section-stack',
+  'dappled-light', 'shape-reveal', 'bubble-tabs', 'card-transition', 'word-stream',
+  'wipe-transition', 'bend-slider', 'preview-menu', 'split-reveal', 'section-stack',
   'color-shift', 'mask-slider', 'focus-tiles', 'depth-stack', 'image-handoff',
   'shape-stretch', 'morph-gap', 'horizon-gradient', 'condensation', 'card-expand',
 ].map(getItem).filter(Boolean)

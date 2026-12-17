@@ -4,6 +4,8 @@ import clsx from 'clsx'
 import { ArrowClockwiseIcon, CaretDownIcon, CornersOutIcon, DownloadSimpleIcon, MonitorIcon } from '@phosphor-icons/react'
 import { LazyVideo } from '../../components'
 import { useMediaQuery } from '../../lib/motion'
+import { FlowFigure } from '../flow-figures'
+import { hasSpec } from '../flow-figures/specs'
 
 const DEVICES = [
   { id: 'Full', w: null },
@@ -18,6 +20,8 @@ export function PreviewFrame({ item }) {
   const stage = useRef(null)
   const [width, setWidth] = useState(0)
   const [device, setDevice] = useState('Desktop')
+  const [run, setRun] = useState(0) // bumps to replay a flow figure
+  const figure = hasSpec(item.slug)
   const desktop = useMediaQuery('(min-width: 1024px)')
   // the device switch only exists on desktop
   const preset = DEVICES.find((d) => d.id === (desktop ? device : 'Desktop')).w
@@ -30,6 +34,7 @@ export function PreviewFrame({ item }) {
   }, [])
 
   const replay = () => {
+    if (figure) return setRun((n) => n + 1)
     const v = stage.current.querySelector('video')
     if (!v) return
     v.currentTime = 0
@@ -52,7 +57,13 @@ export function PreviewFrame({ item }) {
     <div className="flex flex-col gap-12">
       <div className="bg-foreground/4 p-12">
         <div ref={stage} className="flex h-360 justify-center bg-background sm:aspect-[16/10] sm:h-auto">
-          <LazyVideo src={item.video} poster={item.cover} aria-label={`${item.title} preview`} className="h-full object-contain" style={{ width: preset && preset < width ? preset : '100%' }} />
+          {figure ? (
+            <div className="relative h-full" style={{ width: preset && preset < width ? preset : '100%' }}>
+              <FlowFigure key={run} slug={item.slug} fill />
+            </div>
+          ) : (
+            <LazyVideo src={item.video} poster={item.cover} aria-label={`${item.title} preview`} className="h-full object-contain" style={{ width: preset && preset < width ? preset : '100%' }} />
+          )}
         </div>
       </div>
       <div className="flex items-center justify-between gap-8">

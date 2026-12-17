@@ -1,0 +1,6 @@
+{"category":"Trust & safety","categorySlug":"shader",
+"keep":["focus-tiles","condensation","torn-paper-transition","ascii-image","scroll-mesh-bend","dither-cursor-trail","ascii-overlay","image-glitch","dithering","gooey-hover-reveal","mesh-gradient","image-dissolve-scroll"],
+"remove":[
+{"slug":"edge-carousel","title":"Instant offer verification","into":"focus-tiles","reason":"Same feature as Fake Offer Detection: verify an offer and flag fraud"},
+{"slug":"fog-reveal","title":"Real-time fraud alerts","into":"focus-tiles","reason":"Same feature as Fake Offer Detection: fraud alerts on postings/offers"},
+{"slug":"ink-bloom","title":"DPDP compliant","into":"torn-paper-transition","reason":"Same DPDP Act 2023 compliance claim as Indian data compliance"}]}

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import clsx from 'clsx'
 import { CaretRightIcon, CopyIcon } from '@phosphor-icons/react'
 import { BrandLogo, Button, CodeBlock, HeadingWipe, LazyVideo, LineReveal, Section } from '../../components'
 import { getItem } from '../../data/items'
 import { EndCta } from '../closers'
+import { FlowFigure } from '../flow-figures'
+import { REDIRECTS, hasSpec } from '../flow-figures/specs'
 import { NotFoundPage } from '../utility-pages'
 import { FRAMEWORKS } from './data'
 import { GUIDES } from './guideCopy'
@@ -14,6 +16,7 @@ export function GuidePage(props) {
   const slug = props.slug ?? params.slug
   const framework = FRAMEWORKS.find((f) => f.id === (props.framework ?? params.framework))
   const item = getItem(slug)
+  if (!item && REDIRECTS[slug]) return <Navigate to={`/animations/${REDIRECTS[slug]}/${params.framework ?? props.framework ?? ''}`.replace(/\/$/, '')} replace />
   return item && framework ? <Guide key={`${slug}/${framework.id}`} item={item} fw={framework} /> : <NotFoundPage />
 }
 
@@ -93,7 +96,13 @@ function Guide({ item, fw }) {
             <HeadingWipe as="h1" mode="enter" text={heading} className="mt-20 text-h2" />
             <LineReveal mode="enter" delay={0.2} className="mt-16 text-body text-foreground-muted">{item.description}</LineReveal>
             <div className="mt-32 aspect-video border border-foreground/12 bg-foreground/3">
-              <LazyVideo src={item.video} poster={item.cover} aria-label={`${t} preview`} className="size-full object-cover" />
+              {hasSpec(item.slug) ? (
+                <div className="relative size-full">
+                  <FlowFigure slug={item.slug} fill />
+                </div>
+              ) : (
+                <LazyVideo src={item.video} poster={item.cover} aria-label={`${t} preview`} className="size-full object-cover" />
+              )}
             </div>
           </div>
         </Section>
