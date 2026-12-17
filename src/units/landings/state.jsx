@@ -112,7 +112,7 @@ function Bars({ title, rows, source, hi = 0 }) {
 
 const pct = (label, v) => [label, '--%', v]
 // [category, placeholder bar length]
-const CATEGORIES = [['Candidate tools', 41], ['Placements', 41], ['Job search', 39], ['Trust & safety', 15], ['Integrations', 15], ['Interviews', 12], ['Analytics', 9], ['Screening', 8], ['Tracking', 6]]
+const CATEGORIES = [['Candidate tools', 41], ['Placements', 41], ['Job search', 39], ['Trust & safety', 15], ['Integrations', 15], ['Interviews', 12], ['Analytics', 9], ['Screening', 8], ['AI calling', 12], ['Tracking', 6]]
 
 function Part({ title, children }) {
   return (

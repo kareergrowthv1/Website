@@ -1,94 +1,94 @@
 // Analytics (category slug "section-transition"). One figure per kept box; nothing merged.
 export const specs = {
-  // Predictive Hiring Analytics
+  // Predictive Hiring Analytics (ATS ANALYTICS > Summary)
   'split-reveal': {
     layout: 'chart',
     kind: 'bars',
-    alt: 'Hiring metrics such as applicant flow and cost-per-hire are tracked and shown as growing bars with a headline stat.',
-    title: 'Hiring funnel',
-    values: [40, 55, 48, 70, 86],
-    labels: ['Apply', 'Screen', 'Test', 'Interview', 'Hire'],
-    stat: '-32% cost',
+    alt: 'The ATS Analytics summary counts candidates added, assessments invited and completed, interviews and selected for a date range.',
+    title: 'Analytics summary',
+    values: [90, 64, 48, 30, 12],
+    labels: ['Added', 'Invited', 'Completed', 'Interviews', 'Selected'],
+    stat: '12 selected',
   },
   // Employability Skill Benchmarking
   'section-stack': {
     layout: 'score',
-    alt: 'A student cohort is assessed and its employability score fills up, with domain, coding and aptitude bars.',
-    input: { icon: 'cap', label: 'Cohort' },
-    label: 'Employability',
-    score: 78,
+    alt: 'A student cohort takes the 4-round assessment and its total out of 100 fills up, with position, coding and aptitude bars.',
+    input: { icon: 'cap', label: 'Students' },
+    label: 'Out of 100',
+    score: 72,
     bars: [
-      { label: 'Domain', value: 82 },
-      { label: 'Coding', value: 74 },
-      { label: 'Aptitude', value: 70 },
+      { label: 'Position /40', value: 76 },
+      { label: 'Coding /40', value: 68 },
+      { label: 'Aptitude /10', value: 70 },
     ],
   },
   // Scorecard sharing
   'color-shift': {
     layout: 'chain',
-    alt: 'An assessment scorecard is formatted and posted into Slack so the team can decide together.',
+    alt: 'A finished assessment gets its recommendation, the Slack bot posts it to the default channel and the panel reviews it.',
     steps: [
-      { icon: 'document', label: 'Scorecard' },
-      { icon: 'send', label: 'Post to Slack' },
-      { icon: 'users', label: 'Team review', accent: true },
+      { icon: 'check', label: 'Test done' },
+      { icon: 'star', label: 'Recommended', sub: 'score 70+' },
+      { icon: 'send', label: 'Slack bot' },
+      { icon: 'users', label: 'Channel', sub: 'panel decides', accent: true },
     ],
   },
   // Placement Metrics
   'image-handoff': {
-    layout: 'fan-in',
-    alt: 'Public repositories, commits and design decisions are analyzed and combined into verified skill badges.',
-    sources: [
-      { icon: 'code', label: 'Repos' },
-      { icon: 'layers', label: 'Commits' },
-      { icon: 'target', label: 'Design' },
+    layout: 'chat',
+    alt: 'A college admin asks Shree for placement stats and gets department-wise students, assessed and recommended counts.',
+    messages: [
+      { from: 'a', text: 'Placement stats by dept?' },
+      { from: 'b', text: 'CSE: 120 students, 84 assessed', icon: 'ai' },
+      { from: 'b', text: '51 Recommended for drives', icon: 'trophy' },
     ],
-    result: { icon: 'trophy', label: 'Skill badge', sub: 'verified', accent: true },
   },
   // Growth analytics
   'horizon-gradient': {
     layout: 'chart',
     kind: 'line',
-    alt: 'Skills, profile views and application success are plotted over time and the line climbs upward.',
-    title: 'Your progress',
-    values: [20, 28, 35, 33, 48, 60, 74],
-    stat: '+54%',
+    alt: 'The candidate Career Score is plotted over time and climbs as resume, coding, mock interview and applications improve.',
+    title: 'Career Score',
+    values: [32, 38, 45, 44, 56, 64, 74],
+    stat: '74 / 100',
   },
   // Predictive Placement Analytics
   'card-expand': {
     layout: 'columns',
-    alt: 'Placement records are grouped by branch, company and package band, and a card moves into the selected column.',
-    columns: [{ label: 'Branch' }, { label: 'Company' }, { label: 'Package' }],
+    alt: 'The college dashboard sorts student results into Good, Average and Poor buckets for a chosen date range.',
+    columns: [{ label: 'Good' }, { label: 'Average' }, { label: 'Poor' }],
   },
   // Source analytics
   'pixel-wipe': {
     layout: 'rank',
-    alt: 'Hiring sources are compared on offer acceptance, time-to-hire and pass rate, and ranked best first.',
-    input: { icon: 'filter', label: 'Sources' },
+    alt: 'Candidates are grouped by their source and the sources are ranked by assessment pass rate, best first.',
+    input: { icon: 'filter', label: 'Source' },
     rows: [
-      { label: 'Indeed', score: 91 },
-      { label: 'LinkedIn', score: 84 },
-      { label: 'Referrals', score: 77 },
-      { label: 'Job fairs', score: 60 },
+      { label: 'Indeed', score: 82 },
+      { label: 'LinkedIn', score: 74 },
+      { label: 'Naukri', score: 66 },
+      { label: 'Vendor', score: 51 },
     ],
   },
   // Real-time analytics
   'word-split-expand': {
     layout: 'loop',
-    alt: 'Each practice session is scored, shown on a dashboard, and the progress feeds the next session.',
+    alt: 'Each mock interview ends in a report, the scores update the Career Score and guide the next practice round.',
     steps: [
-      { icon: 'play', label: 'Session' },
-      { icon: 'star', label: 'Score' },
-      { icon: 'chart', label: 'Dashboard' },
-      { icon: 'trending', label: 'Improve', accent: true },
+      { icon: 'mic', label: 'Mock round' },
+      { icon: 'document', label: 'Report' },
+      { icon: 'chart', label: 'Career Score' },
+      { icon: 'trending', label: 'Practise', accent: true },
     ],
   },
   // Full performance report
   'gradient-reveal': {
     layout: 'checklist',
-    alt: 'Each interview round is broken down, improvement areas are listed and a report with ideal answers is produced.',
-    title: 'Performance report',
-    items: [{ label: 'Round 1 scored' }, { label: 'Round 2 scored' }, { label: 'Improvement areas' }],
-    result: { label: 'Ideal answers' },
+    alt: 'The mock interview report lists communication, aptitude and coding scores, then strengths and improvements.',
+    title: 'Interview report',
+    items: [{ label: 'Communication' }, { label: 'Aptitude' }, { label: 'Coding' }],
+    result: { label: 'Strengths + fixes' },
   },
 }
 

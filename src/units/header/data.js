@@ -18,7 +18,7 @@ export const NAV = [
     cta: ['Explore the product', '/animations'],
     slots: [0, 3], // nav items the link columns line up under
     cols: [
-      ['By category', [cat('Screening', 'button'), cat('Job search', 'scroll'), cat('Candidate tools', 'ui-component'), cat('Interviews', 'experimental'), cat('Trust & safety', 'shader'), cat('Tracking', 'menu'), cat('Placements', 'section'), cat('Integrations', 'transition'), cat('Analytics', 'section-transition')]],
+      ['By category', [cat('Screening', 'button'), cat('AI calling', 'ai-calling'), cat('Job search', 'scroll'), cat('Candidate tools', 'ui-component'), cat('Interviews', 'experimental'), cat('Trust & safety', 'shader'), cat('Tracking', 'menu'), cat('Placements', 'section'), cat('Integrations', 'transition'), cat('Analytics', 'section-transition')]],
       ['Collections', [['All features', '/animations'], ['Featured', '/animations?sort=hot'], ['Stories', '/showcase']]],
     ],
     featured: latest,

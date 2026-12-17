@@ -3,29 +3,27 @@ export const specs = {
   // Application Tracker (merged: Job Tracker, Tracker, Dynamic Application Tracker)
   'preview-menu': {
     layout: 'columns',
-    alt: 'Applications are logged automatically and move across Applied, Interview and Offer columns on one tracker board.',
-    columns: [{ label: 'Applied', cards: 2 }, { label: 'Interview', cards: 2 }, { label: 'Offer', cards: 1 }],
+    alt: 'Jobs saved or applied through the extension land in the Application Tracker and are dragged across Saved, Applied, Preparing and Active stages.',
+    columns: [{ label: 'Saved', cards: 2 }, { label: 'Applied', cards: 2 }, { label: 'Preparing', cards: 1 }, { label: 'Active', cards: 1 }],
   },
   // Stage mapping
   'multi-level-drawer-menu': {
     layout: 'chain',
-    alt: 'Zoho pipeline stages are mapped to KareerGrowth milestones so reporting stays consistent.',
+    alt: 'Stages from your Zoho pipeline are mapped one to one onto KareerGrowth milestones such as Invited, Assessment and Shortlisted, so reports match across tools.',
     steps: [
-      { icon: 'plug', label: 'Zoho stages' },
-      { icon: 'layers', label: 'Map stages' },
-      { icon: 'flag', label: 'Milestones' },
-      { icon: 'chart', label: 'Reports', accent: true },
+      { icon: 'plug', label: 'Zoho stage', sub: 'Interview 1' },
+      { icon: 'sliders', label: 'Map', sub: 'Application Flow' },
+      { icon: 'flag', label: 'Milestone', sub: 'Schedule Interview' },
+      { icon: 'chart', label: 'Same report', sub: 'one stage count', accent: true },
     ],
   },
   // Company-specific tracks
   'fullscreen-slide-menu': {
-    layout: 'fan-in',
-    alt: 'Placement patterns and past assessment data for TCS, Infosys, Amazon and Google build a company-specific practice track.',
-    sources: [
-      { icon: 'building', label: 'TCS' }, { icon: 'building', label: 'Infosys' },
-      { icon: 'building', label: 'Amazon' }, { icon: 'building', label: 'Google' },
-    ],
-    result: { icon: 'target', label: 'Your track', sub: 'tailored practice', accent: true },
+    layout: 'checklist',
+    alt: 'You enter a company such as TCS or Amazon, a job description and skills, and a tailored practice track is prepared from placement patterns and past assessments.',
+    title: 'Company track',
+    items: [{ label: 'Company: TCS' }, { label: 'Paste the JD' }, { label: 'Skills chips' }],
+    result: { label: 'Practice track' },
   },
 }
 

@@ -2,60 +2,63 @@
 const specs = {
   // Resume Studio
   'text-underline': {
-    layout: 'chain',
-    alt: 'A resume is edited, AI keyword suggestions are applied, a template is chosen and it is exported as a PDF.',
+    layout: 'loop',
+    alt: 'A resume PDF is uploaded and parsed, edited inline on an ATS Friendly template, improved with AI Enhance per section and exported as a PDF.',
+    center: 'Resume',
     steps: [
-      { icon: 'edit', label: 'Edit resume' },
-      { icon: 'ai', label: 'AI keywords' },
-      { icon: 'layers', label: 'Template' },
-      { icon: 'pdf', label: 'PDF', accent: true },
+      { icon: 'upload', label: 'Upload' },
+      { icon: 'edit', label: 'Edit' },
+      { icon: 'ai', label: 'AI Enhance' },
+      { icon: 'pdf', label: 'Export PDF', accent: true },
     ],
   },
   // ATS score in real time
   'rainbow-button': {
     layout: 'score',
-    alt: 'A resume is checked by the ATS and its score fills up to 92, with keyword, format and skills bars.',
-    input: { icon: 'document', label: 'Resume' },
+    alt: 'A resume and job description are checked by AI, the ATS score fills up to 92 out of 100 with keyword, strengths and summary bars.',
+    input: { icon: 'document', label: 'Resume + JD' },
     label: 'ATS score',
     score: 92,
     bars: [
       { label: 'Keywords', value: 94 },
-      { label: 'Format', value: 90 },
-      { label: 'Skills', value: 86 },
+      { label: 'Strengths', value: 88 },
+      { label: 'Summary', value: 80 },
     ],
   },
   // AI Candidate Screening
   'magnetic-button': {
     layout: 'chain',
-    alt: 'Applicants are parsed and scored by AI against the job criteria, and the top ones become a shortlist.',
+    alt: 'An applicant resume is scored 0 to 100 against the job, below 50 it is Resume Rejected, otherwise the candidate is Active and moves on to Recommended.',
     steps: [
-      { icon: 'users', label: 'Applicants' },
-      { icon: 'ai', label: 'Parse and score' },
-      { icon: 'star', label: 'Shortlist', sub: 'Top matches', accent: true },
+      { icon: 'document', label: 'Resume', sub: 'parsed' },
+      { icon: 'ai', label: 'ATS score', sub: 'Skills 30% Exp 25%' },
+      { icon: 'filter', label: 'Active', sub: 'score 50 or more' },
+      { icon: 'star', label: 'Recommended', sub: 'assessment over 70', accent: true },
     ],
   },
   // Smart Resume Match & Ranking
   'jiggly-button': {
     layout: 'rank',
-    alt: 'A job description and a pile of resumes go in, and the resumes come out ranked by match score, best first.',
-    input: { icon: 'document', label: 'JD + resumes' },
+    alt: 'A job description with weighted criteria is matched against applicant resumes, which are sorted by match score, best first.',
+    input: { icon: 'target', label: 'JD + weights' },
     rows: [
-      { label: 'Candidate A', score: 94 },
-      { label: 'Candidate B', score: 87 },
-      { label: 'Candidate C', score: 71 },
-      { label: 'Candidate D', score: 58 },
+      { label: 'Candidate A', score: 91 },
+      { label: 'Candidate B', score: 78 },
+      { label: 'Candidate C', score: 64 },
+      { label: 'Candidate D', score: 42 },
     ],
   },
   // Recruiters Platform
   'background-fill-button': {
-    layout: 'chain',
-    alt: 'A recruiter posts a job, screens candidates, runs interviews and sends an offer, all in one pipeline.',
-    steps: [
-      { icon: 'briefcase', label: 'Post job' },
-      { icon: 'search', label: 'Screen' },
+    layout: 'fan-in',
+    alt: 'AI calling agents, proctored coding tests, ATS resume ranking and interviews all feed one hiring decision for top talent.',
+    sources: [
+      { icon: 'mic', label: 'AI calling' },
+      { icon: 'code', label: 'Coding test' },
+      { icon: 'chart', label: 'ATS rank' },
       { icon: 'video', label: 'Interview' },
-      { icon: 'check', label: 'Offer', accent: true },
     ],
+    result: { icon: 'trophy', label: 'Top talent', sub: 'hire', accent: true },
   },
 }
 

@@ -2,94 +2,98 @@
 export const specs = {
   // Indeed Jobs
   'shape-reveal': {
-    layout: 'chain',
-    alt: 'Indeed listings are searched and filtered inside Hunt, then applied to from the same screen.',
-    steps: [
-      { icon: 'search', label: 'Search' },
-      { icon: 'filter', label: 'Filter' },
-      { icon: 'send', label: 'Apply', accent: true },
-    ],
+    layout: 'checklist',
+    alt: 'Job preferences (work mode, job type, post date, resume skills) are set, then Search Jobs returns Indeed listings with a match percentage.',
+    title: 'Indeed search',
+    items: [{ label: 'Work mode' }, { label: 'Job type' }, { label: 'Post date' }, { label: 'Resume skills' }],
+    result: { label: 'Match %' },
   },
   // Naukri Jobs
   'morph-gap': {
     layout: 'fan-in',
-    alt: 'Naukri, LinkedIn and Indeed listings appear together in one unified view on the dashboard.',
+    alt: 'Resume skills and job preferences drive a Naukri search that needs no Naukri account and returns public listings.',
     sources: [
-      { icon: 'globe', label: 'Naukri' },
-      { icon: 'globe', label: 'LinkedIn' },
-      { icon: 'globe', label: 'Indeed' },
+      { icon: 'document', label: 'Resume skills' },
+      { icon: 'sliders', label: 'Work mode' },
+      { icon: 'calendar', label: 'Post date' },
     ],
-    result: { icon: 'list', label: 'One view', sub: 'all listings' },
+    result: { icon: 'search', label: 'Naukri', sub: 'no account needed', accent: true },
   },
   // KareerGrowth Hunt
   'focus-text': {
     layout: 'fan-in',
-    alt: 'LinkedIn, Indeed and Naukri jobs are pulled into one smart job-hunt dashboard.',
+    alt: 'After Activate workspace, the Hunt hub opens job boards, Connections, Application Tracker and Cover Letter from one place.',
     sources: [
-      { icon: 'globe', label: 'LinkedIn' },
-      { icon: 'globe', label: 'Indeed' },
-      { icon: 'globe', label: 'Naukri' },
+      { icon: 'search', label: 'Job boards' },
+      { icon: 'users', label: 'Connections' },
+      { icon: 'list', label: 'Tracker' },
+      { icon: 'mail', label: 'Cover Letter' },
+      { icon: 'edit', label: 'Influencer' },
     ],
-    result: { icon: 'briefcase', label: 'Hunt', sub: 'one dashboard', accent: true },
+    result: { icon: 'briefcase', label: 'Hunt', sub: 'Activate workspace', accent: true },
   },
   // LinkedIn Connections & Jobs
   'project-wheel': {
     layout: 'loop',
-    alt: 'Search LinkedIn jobs, apply with your profile, connect with recruiters and keep growing the network.',
+    alt: 'Find people at target companies, send an AI-written note, move from invited to connected, within the daily invite cap.',
     steps: [
-      { icon: 'search', label: 'Find jobs' },
-      { icon: 'send', label: 'Apply' },
-      { icon: 'users', label: 'Connect' },
-      { icon: 'link', label: 'Network', accent: true },
+      { icon: 'search', label: 'Find leads' },
+      { icon: 'ai', label: 'AI note' },
+      { icon: 'send', label: 'Invited' },
+      { icon: 'users', label: 'Connected', accent: true },
     ],
+    center: '20 / day',
   },
   // LinkedIn Influencer Post
   'crossover-text': {
-    layout: 'chain',
-    alt: 'Your industry and goals feed an AI that drafts a LinkedIn post, which is published to raise recruiter visibility.',
-    steps: [
-      { icon: 'target', label: 'Your goals' },
-      { icon: 'ai', label: 'AI drafts' },
-      { icon: 'edit', label: 'Post' },
-      { icon: 'eye', label: 'Visibility', accent: true },
+    layout: 'chat',
+    alt: 'You pick a topic preset such as Career Milestone and the AI returns a caption with hashtags that you save.',
+    messages: [
+      { from: 'a', text: 'Topic: Career Milestone' },
+      { from: 'b', text: 'Caption + #hashtags ready', icon: 'ai' },
+      { from: 'a', text: 'Save post' },
     ],
   },
   // LinkedIn Jobs
   'echo-headline': {
-    layout: 'chat',
-    alt: 'You find a LinkedIn job and apply instantly because your KareerGrowth profile fills in the details.',
-    messages: [
-      { from: 'a', text: 'Apply to this role' },
-      { from: 'b', text: 'Profile filled in. Sent!' },
+    layout: 'chain',
+    alt: 'After syncing LinkedIn, a search uses your resume skills, you open job details, then save to the tracker or apply.',
+    steps: [
+      { icon: 'link', label: 'Sync' },
+      { icon: 'search', label: 'Search' },
+      { icon: 'eye', label: 'Details' },
+      { icon: 'bookmark', label: 'Save / Apply', accent: true },
     ],
   },
   // Smart Job Posting Optimizer
   'word-roller': {
     layout: 'chain',
-    alt: 'A job description is optimized by AI and syndicated to job boards and networks in one click.',
+    alt: 'A job description is drafted, improved by AI and shared through a public registration link and vendors.',
     steps: [
       { icon: 'edit', label: 'Draft JD' },
-      { icon: 'ai', label: 'AI optimize' },
-      { icon: 'globe', label: 'Boards', accent: true },
+      { icon: 'ai', label: 'AI improve' },
+      { icon: 'link', label: 'Public link', sub: 'and vendors', accent: true },
     ],
   },
   // Auto Apply
   'zoom-through-text': {
     layout: 'loop',
-    alt: 'Matched roles are found, applications are submitted from your saved profile and resume, then new matches are checked.',
+    alt: 'Every 6 hours Auto Search looks for roles using your preferred role and location, saves matches to the tracker, and you review and apply.',
     steps: [
-      { icon: 'target', label: 'Match' },
-      { icon: 'document', label: 'Resume' },
-      { icon: 'send', label: 'Apply' },
+      { icon: 'clock', label: 'Every 6 hrs' },
+      { icon: 'search', label: 'Search' },
+      { icon: 'bookmark', label: 'Saved' },
+      { icon: 'check', label: 'You apply', accent: true },
     ],
     center: 'Auto',
   },
   // Real-time job alerts
   'paragraph-indent': {
     layout: 'chain',
-    alt: 'A new role matching your profile goes live and you are notified before hundreds of others apply.',
+    alt: 'A new role is checked against your minimum match percentage and you are alerted so you can apply first.',
     steps: [
       { icon: 'briefcase', label: 'New role' },
+      { icon: 'target', label: 'Match 70%+' },
       { icon: 'bell', label: 'Alert' },
       { icon: 'bolt', label: 'Apply first', accent: true },
     ],
@@ -97,85 +101,90 @@ export const specs = {
   // One-click job posting (LinkedIn)
   'scribble-highlighter': {
     layout: 'chain',
-    alt: 'A role is published from KareerGrowth straight to the LinkedIn company page in one click.',
+    alt: 'A role from KareerGrowth is published to the LinkedIn company page in one click, with no copy-paste.',
     steps: [
       { icon: 'briefcase', label: 'Role' },
       { icon: 'bolt', label: 'One click' },
-      { icon: 'building', label: 'LinkedIn', accent: true },
+      { icon: 'building', label: 'Company page', sub: 'on LinkedIn', accent: true },
     ],
   },
   // AI Job Recommendations
   'scatter-cluster': {
     layout: 'rank',
-    alt: 'Your verified skills and goals go in and daily job matches come out ranked by relevance.',
-    input: { icon: 'user', label: 'Your profile' },
+    alt: 'Your primary resume skills are compared with jobs from the boards and the best keyword matches are ranked first.',
+    input: { icon: 'document', label: 'Resume skills' },
     rows: [
-      { label: 'Product Lead', score: 95 },
-      { label: 'Data Analyst', score: 88 },
-      { label: 'Ops Manager', score: 74 },
+      { label: 'React Dev', score: 92 },
+      { label: 'Node Engineer', score: 81 },
+      { label: 'Full Stack', score: 73 },
+      { label: 'DevOps', score: 55 },
     ],
   },
   // One-click posting (Shine)
   'noise-image-reveal': {
-    layout: 'chain',
-    alt: 'A requisition is mapped to Shine.com job fields and published instantly.',
-    steps: [
-      { icon: 'document', label: 'Requisition' },
-      { icon: 'layers', label: 'Auto-map' },
-      { icon: 'upload', label: 'Shine.com', accent: true },
-    ],
+    layout: 'checklist',
+    alt: 'A requisition has its title, skills, experience and location mapped to Shine.com fields, then goes live.',
+    title: 'Map to Shine',
+    items: [{ label: 'Title' }, { label: 'Skills' }, { label: 'Experience' }, { label: 'Location' }],
+    result: { label: 'Live on Shine' },
   },
   // Auto job publishing (Indeed)
   'text-on-path': {
     layout: 'chain',
-    alt: 'Saving a role in KareerGrowth optionally pushes it to Indeed as a free or sponsored listing.',
+    alt: 'Saving a role optionally pushes it to Indeed as a free or sponsored listing.',
     steps: [
       { icon: 'check', label: 'Save role' },
-      { icon: 'plug', label: 'Auto push' },
+      { icon: 'plug', label: 'Push?' },
       { icon: 'dollar', label: 'Free / paid' },
       { icon: 'globe', label: 'Indeed', accent: true },
     ],
   },
   // Real-time alerts (recruiter events)
   'text-fill-wave': {
-    layout: 'fan-in',
-    alt: 'Candidate applies, withdraws and shortlist events all become instant notifications without refreshing.',
-    sources: [
-      { icon: 'send', label: 'Applied' },
-      { icon: 'x', label: 'Withdrew' },
-      { icon: 'star', label: 'Shortlisted' },
+    layout: 'chat',
+    alt: 'When a candidate applies, withdraws or is shortlisted, an alert appears instantly without refreshing the page.',
+    messages: [
+      { from: 'a', text: 'Candidate applies' },
+      { from: 'b', text: 'Alert: new applicant', icon: 'bell' },
+      { from: 'a', text: 'Moved to Shortlisted' },
+      { from: 'b', text: 'Alert: shortlisted', icon: 'bell' },
     ],
-    result: { icon: 'bell', label: 'Live alert', sub: 'no refresh', accent: true },
   },
   // Channel routing
   'velocity-type': {
-    layout: 'fan-in',
-    alt: 'Alerts for different job functions are routed to different Slack channels.',
-    sources: [
-      { icon: 'code', label: 'Engineering' },
-      { icon: 'dollar', label: 'Sales' },
-      { icon: 'users', label: 'HR' },
+    layout: 'chain',
+    alt: 'An interview is scheduled, the Slack bot sends a direct message to each panel member and posts to the chosen channel.',
+    steps: [
+      { icon: 'calendar', label: 'Interview' },
+      { icon: 'chat', label: 'Slack bot' },
+      { icon: 'users', label: 'Panel DMs' },
+      { icon: 'building', label: 'Channel', accent: true },
     ],
-    result: { icon: 'chat', label: 'Slack', sub: 'per channel' },
   },
   // Saved
   'character-appear': {
-    layout: 'columns',
-    alt: 'A job from Hunt or added manually is bookmarked and moves into the Saved list.',
-    columns: [{ label: 'Hunt' }, { label: 'Saved' }],
+    layout: 'fan-in',
+    alt: 'A job from Hunt, a Save click in the extension or a manual entry all land in the Saved column.',
+    sources: [
+      { icon: 'search', label: 'Hunt job' },
+      { icon: 'plug', label: 'Extension' },
+      { icon: 'edit', label: 'Manual' },
+    ],
+    result: { icon: 'bookmark', label: 'Saved', sub: 'roles to pursue', accent: true },
   },
   // Complete application history
   'multi-flip': {
     layout: 'columns',
-    alt: 'Every application is logged and moves across one board from applied to interview to offer.',
-    columns: [{ label: 'Applied' }, { label: 'Interview' }, { label: 'Offer' }],
+    alt: 'Each applied role is a card that moves across the tracker board from Saved to Applied, Active and Closed.',
+    columns: [{ label: 'Saved' }, { label: 'Applied' }, { label: 'Active' }, { label: 'Closed' }],
   },
   // Global reach
   'velocity-clip': {
     layout: 'chain',
-    alt: 'A geo-location filter on the job config targets talent in any region on LinkedIn.',
+    alt: 'A location set in the job config is applied as a LinkedIn geo filter to find talent in that region.',
     steps: [
-      { icon: 'globe', label: 'Pick region' },
+      { icon: 'settings', label: 'Job config' },
+      { icon: 'globe', label: 'Location' },
       { icon: 'filter', label: 'Geo filter' },
       { icon: 'users', label: 'Talent', accent: true },
     ],
@@ -183,152 +192,163 @@ export const specs = {
   // AI profile matching (Naukri)
   'text-scramble': {
     layout: 'score',
-    alt: 'An incoming Naukri profile is scored by AI against the job description before it reaches the inbox.',
-    input: { icon: 'user', label: 'Profile' },
-    label: 'Match',
-    score: 88,
+    alt: 'An incoming resume gets an ATS score against the job description, and a score below the rejection cut-off becomes Resume Rejected.',
+    input: { icon: 'pdf', label: 'Resume' },
+    label: 'ATS score',
+    score: 82,
     bars: [
-      { label: 'Skills', value: 91 },
-      { label: 'Experience', value: 84 },
+      { label: 'Skills', value: 88 },
+      { label: 'Experience', value: 76 },
     ],
+    caption: 'Below 50 = Resume Rejected',
   },
   // Assessment auto-invite
   'text-reveal': {
     layout: 'chain',
-    alt: 'A candidate applies on Indeed, Naukri or Shine and an assessment invite is sent within minutes.',
+    alt: 'A resume passes the ATS check, then a private assessment link and a 6-digit code are sent to the candidate by email.',
     steps: [
       { icon: 'send', label: 'Applies' },
-      { icon: 'bolt', label: 'Auto invite' },
-      { icon: 'mail', label: 'Assessment', accent: true },
+      { icon: 'chart', label: 'ATS score' },
+      { icon: 'mail', label: 'Link + code' },
+      { icon: 'list', label: '4 rounds', accent: true },
     ],
   },
   // Market intelligence feed
   'svg-draw-path': {
     layout: 'chart',
-    alt: 'Google Alerts for target talent segments stream into the sourcing dashboard as a rising feed.',
+    alt: 'Google Alerts mentions for target talent segments build up in the sourcing feed over time.',
     kind: 'line',
-    values: [12, 20, 18, 32, 44, 58],
-    title: 'Alerts feed',
+    values: [4, 7, 6, 12, 18, 26],
+    title: 'Alert mentions',
     stat: 'Live',
   },
   // Auto-pipeline creation
   'rectangle-text-reveal': {
     layout: 'chain',
-    alt: 'A relevant Google Alert mention is converted into a candidate pipeline entry in one click.',
+    alt: 'A relevant alert mention is turned into a candidate record in one click and enters the pipeline at Active.',
     steps: [
-      { icon: 'bell', label: 'Alert' },
-      { icon: 'plus', label: 'One click' },
-      { icon: 'users', label: 'Pipeline', accent: true },
+      { icon: 'bell', label: 'Mention' },
+      { icon: 'plus', label: 'Add' },
+      { icon: 'user', label: 'Candidate' },
+      { icon: 'layers', label: 'Active', accent: true },
     ],
   },
   // Real-time delivery
   progress: {
     layout: 'calendar',
-    alt: 'Alerts arrive instantly or in a daily digest, chosen per alert topic.',
-    days: ['Mon', 'Tue', 'Wed', 'Thu'],
-    busy: [[0, 1], [2, 0]],
-    pick: [3, 1],
+    alt: 'Each alert topic is set to arrive instantly or as a daily digest, shown on the week grid.',
+    days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    busy: [[0, 0], [1, 0], [2, 0]],
+    pick: [4, 2],
     label: 'Daily digest',
   },
   // My Profile
   parallax: {
     layout: 'checklist',
-    alt: 'A complete profile covers skills, experience, education and certifications in one place.',
-    title: 'My profile',
-    items: [{ label: 'Skills' }, { label: 'Experience' }, { label: 'Education' }, { label: 'Certifications' }],
+    alt: 'My Profile in the Career Platform holds skills, work experience, education, certifications and career preferences.',
+    title: 'My Profile',
+    items: [{ label: 'Skills' }, { label: 'Experience' }, { label: 'Education' }, { label: 'Certifications' }, { label: 'Preferences' }],
   },
   // Preparation
   'mask-reveal': {
     layout: 'checklist',
-    alt: 'The Preparation stage covers tailoring the resume, researching the company and planning answers.',
-    title: 'Preparation',
-    items: [{ label: 'Tailor resume' }, { label: 'Research company' }, { label: 'Plan answers' }],
-    result: { label: 'Ready' },
+    alt: 'In the Preparing column you tailor the resume, research the company and plan answers before the Active interview stage.',
+    title: 'Preparing',
+    items: [{ label: 'Tailor resume' }, { label: 'Research firm' }, { label: 'Plan answers' }],
+    result: { label: 'Interviews' },
   },
   // AI career roadmap
   'infinite-draggable-grid': {
     layout: 'chain',
-    alt: 'Current skills and a target role produce a step-by-step career path that updates with the market.',
+    alt: 'Your resume and a target role such as Java Developer give weighted course milestones and a job-ready date.',
     steps: [
-      { icon: 'user', label: 'Skills' },
-      { icon: 'target', label: 'Target role' },
-      { icon: 'trending', label: 'Roadmap', accent: true },
+      { icon: 'document', label: 'Resume' },
+      { icon: 'target', label: 'Pick role' },
+      { icon: 'list', label: 'Milestones' },
+      { icon: 'flag', label: 'Job ready', sub: '12 weeks', accent: true },
     ],
   },
   // Intelligent Talent CRM
   'hide-header': {
-    layout: 'columns',
-    alt: 'Past applicants are tagged and sorted into a searchable talent pool, with passive candidates flagged.',
-    columns: [{ label: 'Past' }, { label: 'Tagged' }, { label: 'Passive' }],
+    layout: 'fan-in',
+    alt: 'Past applied, unmapped CVs and uploaded resumes are collected into one searchable, skill-tagged talent pool.',
+    sources: [
+      { icon: 'users', label: 'Past applied' },
+      { icon: 'pdf', label: 'Unmapped CVs' },
+      { icon: 'upload', label: 'Resume upload' },
+    ],
+    result: { icon: 'database', label: 'Talent pool', sub: 'tagged skills', accent: true },
   },
   // Instant Cover Letter Writer
   'folding-text': {
     layout: 'chain',
-    alt: 'A job description and your strengths go in and a tailored cover letter is generated in seconds.',
+    alt: 'Company, job title and tone plus your primary resume go to the AI, which writes a cover letter that is saved to your list.',
     steps: [
-      { icon: 'document', label: 'Job + you' },
+      { icon: 'building', label: 'Job + tone' },
+      { icon: 'document', label: 'Resume' },
       { icon: 'ai', label: 'AI writes' },
-      { icon: 'mail', label: 'Cover letter', accent: true },
+      { icon: 'mail', label: 'Saved letter', accent: true },
     ],
   },
   // AI Skill Gap Analyzer
   'flip-zone': {
     layout: 'score',
-    alt: 'Your profile is compared with market requirements to show a skill match and the missing skills.',
-    input: { icon: 'user', label: 'Profile' },
-    label: 'Skill fit',
+    alt: 'Resume skills are compared with a job and the keyword match is shown with the skills that are missing.',
+    input: { icon: 'document', label: 'Resume skills' },
+    label: 'Keyword match',
     score: 68,
     bars: [
-      { label: 'Skills', value: 72 },
-      { label: 'Courses', value: 55 },
-      { label: 'Certs', value: 40 },
+      { label: 'Matched', value: 68 },
+      { label: 'Missing', value: 32 },
     ],
+    caption: 'Missing: shown per job',
   },
   // Profile Visibility Booster
   'element-reveal': {
     layout: 'chart',
-    alt: 'Smart profile suggestions are applied and visibility to recruiters grows.',
+    alt: 'The Recruiter Visibility Score adds up weighted parts such as resume, ATS, LinkedIn, skills, projects, certifications and activity.',
     kind: 'bars',
-    values: [20, 28, 40, 55, 78],
-    title: 'Visibility',
-    stat: '+3x',
+    values: [20, 15, 15, 15, 15, 10, 10],
+    labels: ['Resume', 'ATS', 'LinkedIn', 'Skills', 'Projects', 'Certs', 'Activity'],
+    title: 'Visibility score',
+    stat: '0-100',
+    hot: 0,
   },
   // Smart Follow-Up Assistant
   counter: {
-    layout: 'calendar',
-    alt: 'A follow-up reminder is scheduled after an interview and a drafted email is sent on the picked day.',
-    days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-    busy: [[0, 0], [1, 2]],
-    pick: [3, 1],
-    label: 'Follow-up',
+    layout: 'chain',
+    alt: 'An applied job with no outcome after some days is marked follow up due, and you record the outcome in Feedback review.',
+    steps: [
+      { icon: 'send', label: 'Applied' },
+      { icon: 'clock', label: 'No reply' },
+      { icon: 'bell', label: 'Follow up' },
+      { icon: 'check', label: 'Outcome', sub: 'No response, Offer', accent: true },
+    ],
   },
   // Frictionless Speed
   'cinematic-text': {
-    layout: 'chain',
-    alt: 'A job description becomes an active shortlist of top talent in days, not months.',
-    steps: [
-      { icon: 'edit', label: 'Job desc' },
-      { icon: 'clock', label: 'Days' },
-      { icon: 'star', label: 'Shortlist', accent: true },
-    ],
+    layout: 'columns',
+    alt: 'A candidate card moves from Active through KareerGrowth Assessment and Recommended to Shortlisted in days.',
+    columns: [{ label: 'Active' }, { label: 'Assessment' }, { label: 'Recommended' }, { label: 'Shortlisted' }],
   },
   // Resume auto-parse
   'background-color': {
     layout: 'chain',
-    alt: 'An Indeed applicant resume is parsed and enriched with AI-extracted skills, titles and seniority.',
+    alt: 'An uploaded resume is parsed, the form autofills name, experience, CTC and skills, and a duplicate check runs.',
     steps: [
       { icon: 'pdf', label: 'Resume' },
       { icon: 'ai', label: 'Parse' },
-      { icon: 'layers', label: 'Skills, level', accent: true },
+      { icon: 'edit', label: 'Autofill' },
+      { icon: 'shield', label: 'Duplicates', accent: true },
     ],
   },
   // Consent capture
   'animated-grid': {
     layout: 'checklist',
-    alt: 'Candidate consent is captured at the Indeed application stage before any data is stored.',
-    title: 'Indeed apply',
-    items: [{ label: 'Candidate applies' }, { label: 'Consent given' }],
-    result: { label: 'Data stored' },
+    alt: 'Before an assessment starts, the candidate ticks the consent checkbox for camera, microphone and screen data.',
+    title: 'Assessment start',
+    items: [{ label: 'Consent tick' }, { label: 'Terms, Privacy' }, { label: 'Camera + mic' }],
+    result: { label: 'Test begins' },
   },
 }
 

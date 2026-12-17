@@ -13,7 +13,7 @@ const { items } = JSON.parse(readFileSync(join(root, 'src/data/items.json'), 'ut
 const content = JSON.parse(readFileSync(join(root, 'src/data/content.json'), 'utf8'))
 const bySlug = new Map(items.map((i) => [i.slug, i]))
 // categories (items.json slugs) whose boxes must ALL have a spec. Add yours when you finish it.
-const CATEGORIES = ['button', 'scroll', 'ui-component', 'experimental', 'shader', 'menu', 'section', 'transition', 'section-transition'] // button = Screening
+const CATEGORIES = ['button', 'scroll', 'ui-component', 'experimental', 'shader', 'menu', 'section', 'transition', 'section-transition', 'ai-calling'] // button = Screening
 const errors = []
 
 for (const [slug, spec] of Object.entries(SPECS)) {

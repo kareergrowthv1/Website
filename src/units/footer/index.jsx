@@ -16,7 +16,7 @@ const COLUMNS = [
   ['Platform', [
     ['All features', '/animations'],
     ...[
-      ['Screening', 'button'], ['Job search', 'scroll'], ['Candidate tools', 'ui-component'], ['Interviews', 'experimental'], ['Trust & safety', 'shader'],
+      ['Screening', 'button'], ['AI calling', 'ai-calling'], ['Job search', 'scroll'], ['Candidate tools', 'ui-component'], ['Interviews', 'experimental'], ['Trust & safety', 'shader'],
       ['Tracking', 'menu'], ['Placements', 'section'], ['Integrations', 'transition'], ['Analytics', 'section-transition'],
     ].map(([label, slug]) => [label, `/animations?category=${slug}`]),
     ['Stories', '/showcase'],

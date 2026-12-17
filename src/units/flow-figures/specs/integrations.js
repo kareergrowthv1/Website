@@ -1,149 +1,155 @@
 // Integrations (category slug "transition"). One figure per kept box; no duplicates removed (see integrations.removals.json).
 const specs = {
-  // Bidirectional ATS sync
+  // Bidirectional ATS sync (Zoho Recruit <-> KareerGrowth)
   'card-transition': {
     layout: 'loop',
     alt: 'Candidate records, stages and notes sync both ways between Zoho Recruit and KareerGrowth in real time.',
     steps: [
-      { icon: 'database', label: 'Zoho Recruit' },
-      { icon: 'plug', label: 'Sync' },
+      { icon: 'database', label: 'Zoho record' },
+      { icon: 'list', label: 'Stage + notes' },
+      { icon: 'plug', label: 'Live sync' },
       { icon: 'briefcase', label: 'KareerGrowth', accent: true },
     ],
   },
-  // Bulk resume import
+  // Bulk resume import (Naukri)
   'wipe-transition': {
     layout: 'chain',
-    alt: 'Up to 500 Naukri profiles are imported at once, parsed, scored and ranked.',
+    alt: 'Up to 500 Naukri profiles are imported in one batch, resumes are parsed, ATS-scored against the job and ranked in the pipeline.',
     steps: [
-      { icon: 'download', label: '500 profiles' },
+      { icon: 'download', label: 'Naukri', sub: 'up to 500' },
       { icon: 'document', label: 'Parse' },
-      { icon: 'ai', label: 'Score' },
+      { icon: 'ai', label: 'ATS score' },
       { icon: 'list', label: 'Ranked', accent: true },
     ],
   },
   // Assessment trigger from Zoho
   'window-transition': {
     layout: 'chain',
-    alt: 'One click on a Zoho Recruit candidate profile sends a KareerGrowth skill test to the candidate.',
+    alt: 'From a Zoho Recruit candidate profile one click creates a private KareerGrowth test link with a 6-digit code and emails it to the candidate.',
     steps: [
       { icon: 'user', label: 'Zoho profile' },
       { icon: 'bolt', label: 'One click' },
-      { icon: 'send', label: 'Skill test', accent: true },
+      { icon: 'lock', label: 'Link + code', sub: '6-digit' },
+      { icon: 'mail', label: 'Skill test', accent: true },
     ],
   },
   // WhatsApp Business API compliant
   'swing-transition': {
     layout: 'checklist',
-    alt: 'Messages use approved WhatsApp Business API templates, so they pass checks and avoid spam flags.',
-    title: 'WhatsApp API',
+    alt: 'Every WhatsApp message uses an approved Business API template, so it avoids spam flags and account suspension.',
+    title: 'WhatsApp Business',
     items: [
       { label: 'Approved template' },
-      { label: 'Opt-in verified' },
+      { label: 'Number verified' },
       { label: 'No spam flag' },
+      { label: 'Account safe' },
     ],
-    result: { label: 'Compliant' },
   },
-  // Profile auto-import
+  // Profile auto-import (Shine)
   'smoke-transition': {
-    layout: 'fan-in',
-    alt: 'Shine applicants are imported automatically as KareerGrowth candidates with resume and contact details parsed.',
-    sources: [
-      { icon: 'user', label: 'Applicant' },
-      { icon: 'document', label: 'Resume' },
-      { icon: 'mail', label: 'Contact' },
-    ],
-    result: { icon: 'users', label: 'Candidate', sub: 'from Shine', accent: true },
+    layout: 'columns',
+    alt: 'Shine applicants arrive automatically and become KareerGrowth candidates with resume and contact details parsed.',
+    columns: [{ label: 'Shine apply' }, { label: 'Parsed' }, { label: 'Candidate' }],
+    card: 'Resume + phone',
   },
   // Bi-directional sync (LinkedIn)
   'slide-over-transition': {
-    layout: 'columns',
-    alt: 'Application status, notes and rejection reasons move both ways so LinkedIn and KareerGrowth stay aligned.',
-    columns: [{ label: 'LinkedIn' }, { label: 'Synced' }, { label: 'KareerGrowth' }],
+    layout: 'chat',
+    alt: 'A status change, note or rejection reason made in KareerGrowth shows on LinkedIn, and LinkedIn changes come back.',
+    messages: [
+      { from: 'a', text: 'LinkedIn: Rejected' },
+      { from: 'b', text: 'Status + reason synced' },
+      { from: 'a', text: 'KareerGrowth note added' },
+      { from: 'b', text: 'Shown on LinkedIn' },
+    ],
   },
-  // Passive talent import
+  // Passive talent import (LinkedIn)
   'rows-transition': {
-    layout: 'chain',
-    alt: 'LinkedIn profiles are browsed and a shortlisted one is added to the KareerGrowth pipeline with one click.',
-    steps: [
-      { icon: 'search', label: 'Browse' },
-      { icon: 'plus', label: 'Add' },
-      { icon: 'users', label: 'Pipeline', accent: true },
+    layout: 'rank',
+    alt: 'LinkedIn profiles are browsed, the best are shortlisted and added to the KareerGrowth pipeline with one click.',
+    input: { icon: 'search', label: 'LinkedIn' },
+    rows: [
+      { label: 'Shortlisted', score: 92 },
+      { label: 'Shortlisted', score: 85 },
+      { label: 'Browsed', score: 64 },
     ],
   },
-  // Disposition sync
+  // Disposition sync (Indeed)
   'reel-transition': {
-    layout: 'loop',
-    alt: 'Hired, rejected and withdrawn statuses post back to Indeed automatically to close the loop.',
-    steps: [
-      { icon: 'flag', label: 'Hired' },
+    layout: 'fan-in',
+    alt: 'Hired, rejected and withdrawn outcomes in KareerGrowth are posted back to Indeed automatically.',
+    sources: [
+      { icon: 'trophy', label: 'Hired' },
       { icon: 'x', label: 'Rejected' },
-      { icon: 'send', label: 'Posted' },
-      { icon: 'check', label: 'Indeed', accent: true },
+      { icon: 'flag', label: 'Withdrawn' },
     ],
+    result: { icon: 'send', label: 'Indeed', sub: 'posted back', accent: true },
   },
   // Status sync (Naukri)
   'morph-transition': {
-    layout: 'chat',
-    alt: 'A recruiter shortlists, rejects or moves a candidate to interview and Naukri reflects the update within minutes.',
-    messages: [
-      { from: 'a', text: 'Move to interview' },
-      { from: 'b', text: 'Naukri updated' },
-    ],
+    layout: 'columns',
+    alt: 'A candidate is shortlisted, rejected or moved to interview in KareerGrowth and the Naukri status updates within minutes.',
+    columns: [{ label: 'Shortlisted' }, { label: 'Interview' }, { label: 'Naukri' }],
+    card: 'Status update',
   },
   // Private event sync
   'match-cut-transition': {
     layout: 'calendar',
-    alt: 'Interviews are placed on the calendar and shared only with invited panellists, never showing candidate names.',
+    alt: 'An interview is scheduled with a Meet link, shown only to invited panellists, never with the candidate name on public calendars.',
     days: ['Mon', 'Tue', 'Wed', 'Thu'],
     busy: [[0, 1], [2, 0]],
     pick: [1, 2],
-    label: 'Private',
+    label: 'Panel only',
   },
-  // Secure token auth
+  // Secure token auth (Zoho OAuth)
   'fade-transition': {
-    layout: 'chain',
-    alt: 'Zoho OAuth 2.0 grants read and write scopes you choose, and the access can be revoked at any time.',
-    steps: [
-      { icon: 'lock', label: 'OAuth 2.0' },
-      { icon: 'sliders', label: 'Scopes' },
-      { icon: 'shield', label: 'Revocable', accent: true },
+    layout: 'checklist',
+    alt: 'Zoho OAuth 2.0 shows the read and write scopes, you grant them explicitly, and you can revoke access any time.',
+    title: 'Zoho OAuth 2.0',
+    items: [
+      { label: 'Sign in to Zoho' },
+      { label: 'Read scope: grant' },
+      { label: 'Write scope: grant' },
     ],
+    result: { label: 'Revoke anytime' },
   },
   // Multi-workspace (Slack)
   'diagonal-transition': {
     layout: 'fan-in',
-    alt: 'Several Slack workspaces for subsidiaries or regional teams connect to one KareerGrowth account.',
+    alt: 'Slack workspaces of subsidiaries and regional teams connect to one KareerGrowth account, each with its own bot.',
     sources: [
-      { icon: 'chat', label: 'Workspace 1' },
-      { icon: 'chat', label: 'Workspace 2' },
-      { icon: 'chat', label: 'Workspace 3' },
+      { icon: 'building', label: 'Subsidiary' },
+      { icon: 'globe', label: 'Region EU' },
+      { icon: 'globe', label: 'Region APAC' },
     ],
-    result: { icon: 'plug', label: 'KareerGrowth', accent: true },
+    result: { icon: 'chat', label: 'Slack bots', sub: 'one account', accent: true },
   },
-  // Unified candidate view
+  // Unified candidate view (Zoho custom field)
   'curtain-transition': {
     layout: 'score',
-    alt: 'A KareerGrowth assessment score appears as a custom field inside every Zoho Recruit candidate card.',
-    input: { icon: 'user', label: 'Zoho card' },
-    label: 'Assessment',
-    score: 88,
-    bars: [{ label: 'Skills', value: 90 }, { label: 'Aptitude', value: 84 }],
+    alt: 'The KareerGrowth assessment score is written into a custom field on every Zoho Recruit candidate card.',
+    input: { icon: 'id', label: 'Zoho card' },
+    label: 'Custom field',
+    score: 78,
+    bars: [{ label: 'Communication', value: 82 }, { label: 'Technical', value: 74 }],
   },
   // Multi-account support
   'columns-transition': {
-    layout: 'columns',
-    alt: 'An agency connects each of its Zoho accounts to a separate KareerGrowth workspace.',
-    columns: [{ label: 'Zoho A' }, { label: 'Zoho B' }, { label: 'Zoho C' }],
-    card: 'Workspace',
+    layout: 'chain',
+    alt: 'An agency connects each of its Zoho accounts to its own separate KareerGrowth workspace.',
+    steps: [
+      { icon: 'building', label: 'Agency' },
+      { icon: 'plug', label: 'Connect', sub: 'each Zoho account' },
+      { icon: 'layers', label: 'Workspaces', sub: 'one per account', accent: true },
+    ],
   },
-  // Real-time pipeline alerts
+  // Real-time pipeline alerts (Slack)
   'circle-transition': {
     layout: 'loop',
-    alt: 'Each candidate milestone, apply, assess, shortlist and offer, triggers a Slack notification.',
+    alt: 'A candidate milestone in the pipeline fires a configurable Slack alert for the recruiter.',
     steps: [
-      { icon: 'user', label: 'Apply' },
-      { icon: 'target', label: 'Assess' },
-      { icon: 'star', label: 'Shortlist' },
+      { icon: 'sliders', label: 'Pick events' },
+      { icon: 'users', label: 'Milestone' },
       { icon: 'bell', label: 'Slack alert', accent: true },
     ],
   },
