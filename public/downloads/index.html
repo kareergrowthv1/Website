@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KareerGrowth Calling</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#111827;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:32px 20px 48px;text-align:center}
+.logo{width:96px;height:96px;border-radius:22px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+h1{font-size:1.75rem;margin:16px 0 4px}
+.tag{color:#4b5563;margin:0 0 24px}
+.btn{display:block;width:100%;padding:18px;border-radius:14px;background:#111827;color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none}
+.btn:active{opacity:.85}
+.btn.off{background:#d1d5db;color:#4b5563;pointer-events:none}
+.meta{color:#6b7280;font-size:.9rem;margin:10px 0 0;min-height:1.4em}
+h2{font-size:1.1rem;margin:36px 0 12px;text-align:left}
+ol{text-align:left;padding-left:22px;margin:0}
+li{margin-bottom:8px}
+.qr{margin-top:36px;padding-top:24px;border-top:1px solid #e5e7eb}
+#qr svg{width:180px;height:180px}
+.qr p{color:#6b7280;font-size:.85rem;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon.png" alt="KareerGrowth logo">
+  <h1>KareerGrowth Calling</h1>
+  <p class="tag">Call candidates and record calls with transcripts</p>
+
+  <a id="dl" class="btn" href="KareerGrowth-Calling.apk" download>Download APK</a>
+  <p id="meta" class="meta">Android app</p>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Tap <b>Download APK</b>.</li>
+    <li>If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
+    <li>Open the downloaded file and tap <b>Install</b>.</li>
+    <li>Open the app and allow <b>Microphone</b> and <b>Notifications</b> when asked.</li>
+    <li>Turn on <b>speaker</b> during calls.</li>
+  </ol>
+
+  <div class="qr">
+    <div id="qr"></div>
+    <p>Scan to open this page on your phone</p>
+  </div>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var dl = document.getElementById('dl'), meta = document.getElementById('meta');
+  fetch('KareerGrowth-Calling.apk', {method: 'HEAD'}).then(function (r) {
+    if (!r.ok) throw 0;
+    var len = +r.headers.get('content-length'), lm = r.headers.get('last-modified');
+    var parts = ['Android'];
+    if (len) parts.push((len / 1048576).toFixed(1) + ' MB');
+    if (lm) parts.push('updated ' + new Date(lm).toLocaleDateString());
+    meta.textContent = parts.join(' · ');
+  }).catch(function () {
+    dl.classList.add('off');
+    dl.removeAttribute('href');
+    dl.textContent = 'APK coming soon';
+    meta.textContent = 'The download is not available yet.';
+  });
+  try {
+    var q = qrcode(0, 'M');
+    q.addData(window.location.href.split('#')[0]);
+    q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
+  } catch (e) { document.querySelector('.qr').style.display = 'none'; }
+})();
+</script>
+</body>
+</html>
