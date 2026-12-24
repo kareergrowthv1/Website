@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BriefcaseIcon, CaretRight, GraduationCapIcon } from '@phosphor-icons/react'
+import { BriefcaseIcon, BuildingsIcon, CaretRight, GraduationCapIcon } from '@phosphor-icons/react'
 import clsx from 'clsx'
 import { BrandLogo, Button, FadeUp, HeadingWipe, Section, Segmented } from '../../components'
 import { gsap, useGSAP } from '../../lib/gsap'
@@ -8,13 +8,14 @@ import { agentQuote } from '../../data/testimonials'
 
 // one tab per audience; the orbit spaces its labels evenly however many there are
 const AGENTS = [
-  { value: 'students', label: 'College students', Icon: GraduationCapIcon, action: 'See student tools', href: '/nextjs', text: 'Build AI resumes, practise mock interviews, analyse skill gaps and explore placement opportunities.' },
-  { value: 'recruiters', label: 'Recruiters', Icon: BriefcaseIcon, action: 'See recruiter tools', href: '/teams#recruiters', text: 'Screening, assessment and ranking, built as one system. Shortlist applicants, test skills and schedule interviews.' },
+  { value: 'college', label: 'College', Icon: BuildingsIcon, action: 'See college tools', href: '/teams#colleges', text: 'Campus drives and placements, built as one system, from student registrations to audit-ready reports.' },
+  { value: 'student', label: 'Student', Icon: GraduationCapIcon, action: 'See student tools', href: '/students', text: 'Practise coding and aptitude, run AI mock interviews and build an ATS-optimised resume in one candidate workspace.' },
+  { value: 'recruiter', label: 'Recruiter', Icon: BriefcaseIcon, action: 'See recruiter tools', href: '/teams#recruiters', text: 'Screening, assessment and ranking, built as one system. Shortlist applicants, test skills and schedule interviews.' },
 ]
 const COUNT = AGENTS.length
 const STEP = 360 / COUNT
 
-const OPTIONS = AGENTS.map(({ value, label, Icon }) => ({ value, label, icon: <Icon weight="fill" className="size-14" /> }))
+const OPTIONS = AGENTS.map(({ value, label, Icon }) => ({ value, label, icon: <Icon weight="fill" className="size-14 max-sm:hidden" /> }))
 
 export function AgenticSection() {
   const root = useRef(null)
