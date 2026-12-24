@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { CaretRight } from '@phosphor-icons/react'
+import { BriefcaseIcon, CaretRight, GraduationCapIcon } from '@phosphor-icons/react'
 import clsx from 'clsx'
-import { BrandLogo, HeadingWipe, Section, Segmented } from '../../components'
+import { BrandLogo, Button, FadeUp, HeadingWipe, Section, Segmented } from '../../components'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { reducedMotion, useInView } from '../../lib/motion'
+import { agentQuote } from '../../data/testimonials'
 
+// one tab per audience; the orbit spaces its labels evenly however many there are
 const AGENTS = [
-  { value: 'claude', label: 'LinkedIn', logo: 'claude-code', text: 'Publish roles directly from KareerGrowth to your LinkedIn company page. No copy-paste, no formatting rework.' },
-  { value: 'cursor', label: 'Slack', logo: 'cursor', text: 'Configurable Slack notifications trigger on every candidate milestone: apply, assess, shortlist, offer.' },
-  { value: 'vscode', label: 'Calendar', logo: 'vscode', text: 'Interview dates can be synced directly to Google Calendar or Outlook with one click, including joining links if the interview is virtual.' },
+  { value: 'students', label: 'College students', Icon: GraduationCapIcon, action: 'See student tools', href: '/nextjs', text: 'Build AI resumes, practise mock interviews, analyse skill gaps and explore placement opportunities.' },
+  { value: 'recruiters', label: 'Recruiters', Icon: BriefcaseIcon, action: 'See recruiter tools', href: '/teams#recruiters', text: 'Screening, assessment and ranking, built as one system. Shortlist applicants, test skills and schedule interviews.' },
 ]
-const OPTIONS = AGENTS.map((a) => ({ value: a.value, label: a.label, icon: <BrandLogo name={a.logo} title="" className="size-14" /> }))
+const COUNT = AGENTS.length
+const STEP = 360 / COUNT
+
+const OPTIONS = AGENTS.map(({ value, label, Icon }) => ({ value, label, icon: <Icon weight="fill" className="size-14" /> }))
 
 export function AgenticSection() {
   const root = useRef(null)
@@ -27,15 +31,15 @@ export function AgenticSection() {
   const select = (next) =>
     setState((s) => {
       const i = typeof next === 'function' ? next(s.active) : next
-      return i === s.active ? s : { active: i, turn: s.turn + ((i - s.active + 4) % 3) - 1 }
+      return i === s.active ? s : { active: i, turn: s.turn + ((i - s.active + COUNT + 1) % COUNT) - 1 }
     })
-  const advance = () => select((i) => (i + 1) % 3)
+  const advance = () => select((i) => (i + 1) % COUNT)
 
   // labels sit on a circle 16px outside the ring, each anchored by its inner side
   const place = () => {
     const r = orbit.current.offsetWidth / 2 + 16
     labels.current.forEach((el, i) => {
-      const a = ((i * 120 - angle.current.deg) * Math.PI) / 180
+      const a = ((i * STEP - angle.current.deg) * Math.PI) / 180
       const s = Math.sin(a)
       const c = Math.cos(a)
       el.style.transform = `translate(${r * s}px, ${-r * c}px) translate(${-50 + 50 * s}%, ${-50 - 50 * c}%)`
@@ -51,7 +55,7 @@ export function AgenticSection() {
   useGSAP(
     () => {
       const instant = reducedMotion()
-      gsap.to(angle.current, { deg: turn * 120, duration: instant ? 0 : 0.9, ease: 'expo.inOut', overwrite: true, onUpdate: place })
+      gsap.to(angle.current, { deg: turn * STEP, duration: instant ? 0 : 0.9, ease: 'expo.inOut', overwrite: true, onUpdate: place })
       labels.current.forEach((el, i) => gsap.to(el, { opacity: i === active ? 1 : 0.55, duration: instant ? 0 : 0.5, ease: 'expo.out', overwrite: true }))
       panels.current.forEach((el, i) => {
         if (i === active) gsap.fromTo(el, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: instant ? 0 : 0.5, delay: instant ? 0 : 0.125, ease: 'expo.out', overwrite: true })
@@ -83,7 +87,7 @@ export function AgenticSection() {
             <div className="flex max-w-full items-stretch gap-8">
               <div className="flex min-w-0">
                 <Segmented
-                  label="Connect your tools"
+                  label="Who it is for"
                   options={OPTIONS}
                   value={AGENTS[active].value}
                   onChange={(v) => select(AGENTS.findIndex((a) => a.value === v))}
@@ -92,7 +96,7 @@ export function AgenticSection() {
               </div>
               <button
                 type="button"
-                aria-label="Next tool"
+                aria-label="Next tab"
                 onClick={advance}
                 className="relative inline-flex w-45 shrink-0 items-center justify-center bg-surface transition-[background-color,scale] duration-200 ease-expo-out hover:bg-surface/85 active:scale-90"
               >
@@ -110,13 +114,26 @@ export function AgenticSection() {
                   ref={(el) => (panels.current[i] = el)}
                   aria-hidden={i !== active}
                   inert={i !== active}
-                  className={clsx('col-start-1 row-start-1 flex flex-col items-start', i !== 0 && 'invisible opacity-0')}
+                  className={clsx('col-start-1 row-start-1 flex flex-col items-start gap-24', i !== 0 && 'invisible opacity-0')}
                 >
                   <p className="text-body-lg text-foreground-muted">{a.text}</p>
+                  <Button href={a.href} theme="surface" size="sm">{a.action}</Button>
                 </div>
               ))}
             </div>
 
+            <FadeUp as="figure" className="mt-64 flex w-full max-w-[544px] flex-col gap-24 lg:mt-80">
+              <blockquote className="text-body-lg text-foreground-reading">{agentQuote.quote}</blockquote>
+              <figcaption className="flex items-center gap-16">
+                <a href={agentQuote.href} target="_blank" rel="noreferrer" aria-label="Customer company" className="flex size-40 shrink-0 items-center justify-center transition-opacity duration-300 ease-expo-out hover:opacity-70">
+                  <BrandLogo name={agentQuote.logo} title="" className="h-32" />
+                </a>
+                <div className="flex flex-col gap-2">
+                  <span className="text-body-sm font-medium">{agentQuote.name}</span>
+                  <span className="text-body-sm text-foreground-muted">{agentQuote.role}</span>
+                </div>
+              </figcaption>
+            </FadeUp>
           </div>
         </div>
 
@@ -137,7 +154,7 @@ export function AgenticSection() {
                 onClick={() => select(i)}
                 className="absolute top-0 left-0 flex items-center gap-8 text-body-sm whitespace-nowrap"
               >
-                <BrandLogo name={a.logo} title="" className="size-20 lg:size-14" />
+                <a.Icon weight="fill" aria-hidden="true" className="size-20 lg:size-14" />
                 <span className="max-lg:hidden">{a.label}</span>
               </button>
             ))}
