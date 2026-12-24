@@ -13,7 +13,7 @@ export const categoryLabel = (slug) => categories.find((c) => c.slug === slug)?.
 /** item supplies the defaults, explicit props override, href={null} = not a link */
 export function MediaCard({
   item,
-  href = item && `/animations/${item.slug}`,
+  href = item && `/products/${item.slug}`,
   cover = item?.cover,
   video = item?.video,
   title = item?.title,

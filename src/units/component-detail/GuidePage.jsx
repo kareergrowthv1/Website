@@ -16,7 +16,7 @@ export function GuidePage(props) {
   const slug = props.slug ?? params.slug
   const framework = FRAMEWORKS.find((f) => f.id === (props.framework ?? params.framework))
   const item = getItem(slug)
-  if (!item && REDIRECTS[slug]) return <Navigate to={`/animations/${REDIRECTS[slug]}/${params.framework ?? props.framework ?? ''}`.replace(/\/$/, '')} replace />
+  if (!item && REDIRECTS[slug]) return <Navigate to={`/products/${REDIRECTS[slug]}/${params.framework ?? props.framework ?? ''}`.replace(/\/$/, '')} replace />
   return item && framework ? <Guide key={`${slug}/${framework.id}`} item={item} fw={framework} /> : <NotFoundPage />
 }
 
@@ -44,7 +44,7 @@ function CopyPage() {
 }
 
 function Crumbs({ item, fw }) {
-  const trail = [['Features', '/animations'], [item.title, `/animations/${item.slug}`], [fw.label]]
+  const trail = [['Features', '/products'], [item.title, `/products/${item.slug}`], [fw.label]]
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex flex-wrap items-center gap-x-10 gap-y-4 text-mono-sm text-foreground-muted">
@@ -73,7 +73,7 @@ function Guide({ item, fw }) {
   const t = item.title
   const g = GUIDES[fw.id](t)
   const heading = `${t} for ${fw.label.toLowerCase()}.`
-  const back = `/animations/${item.slug}`
+  const back = `/products/${item.slug}`
   useEffect(() => {
     document.title = `${t} for ${fw.label.toLowerCase()} | KareerGrowth`
   }, [t, fw])
@@ -166,7 +166,7 @@ function Guide({ item, fw }) {
         actions={
           <>
             <Button href={back}>Open {t}</Button>
-            <Button href="/animations" theme="surface">Browse the platform</Button>
+            <Button href="/products" theme="surface">Browse the platform</Button>
           </>
         }
       />

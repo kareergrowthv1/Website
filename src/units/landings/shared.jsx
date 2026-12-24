@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { ArrowRightIcon, CheckIcon } from '@phosphor-icons/react'
-import { Button, FadeUp, HeadingWipe, IsoFigure, LineReveal, Section } from '../../components'
+import { Button, FadeUp, HeadingWipe, IsoFigure, LineReveal, Section, PageHeader } from '../../components'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { reducedMotion } from '../../lib/motion'
 import { getItem } from '../../data/items'
@@ -40,18 +40,8 @@ export function GroundHero({ tone, title, body, actions, fixed, children }) {
   })
   return (
     <section ref={ref} data-theme="dark" className="relative overflow-hidden">
-      <div className="wrap flex flex-col gap-32 pt-112 pb-32 lg:gap-64 lg:pt-200 lg:pb-96">
-        <div className="grid gap-24 lg:grid-cols-12 lg:items-end lg:gap-x-24">
-          <HeadingWipe as="h1" mode="enter" text={title} className="text-h1 lg:col-span-7" />
-          <div className="flex flex-col items-start gap-24 lg:col-span-4 lg:col-start-9">
-            <LineReveal mode="enter" delay={0.2} className="text-body-lg text-foreground-muted">{body}</LineReveal>
-            {actions && (
-              <FadeUp mode="enter" delay={0.35}>
-                <div className="flex flex-wrap items-center gap-12">{actions}</div>
-              </FadeUp>
-            )}
-          </div>
-        </div>
+      <div className="wrap flex flex-col gap-32 pt-128 pb-32 lg:gap-64 lg:pt-160 lg:pb-96">
+        <PageHeader title={title} actions={actions}>{body}</PageHeader>
         <div ref={stage} className={clsx('relative', fixed ? 'h-[clamp(520px,44vw,680px)]' : 'min-h-520 lg:h-[clamp(520px,44vw,680px)] lg:min-h-0')}>
           <div className="absolute inset-0 [transform:scale(var(--ground-scale,1))]">
             <Ground tone={tone} />

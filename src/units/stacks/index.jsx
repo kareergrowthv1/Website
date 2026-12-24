@@ -10,12 +10,7 @@ import { SitesStack } from './SitesStack'
 export { StackSlider, SitesStack }
 
 // front card first, then to the right; the last ones wrap round to the left
-const SHIPPED = [
-  'dappled-light', 'shape-reveal', 'bubble-tabs', 'card-transition', 'word-stream',
-  'wipe-transition', 'bend-slider', 'preview-menu', 'split-reveal', 'section-stack',
-  'color-shift', 'mask-slider', 'focus-tiles', 'depth-stack', 'image-handoff',
-  'shape-stretch', 'morph-gap', 'horizon-gradient', 'condensation', 'card-expand',
-].map(getItem).filter(Boolean)
+const SHIPPED = ['focus-text', 'scatter-cluster', 'zoom-through-text', 'paragraph-indent', 'project-wheel', 'crossover-text', 'preview-menu', 'text-underline', 'rainbow-button', 'mask-slider', 'bubble-tabs', 'accordion', 'depth-stack', 'card-fan', 'step-wipe', 'circular-slider', 'dappled-light', 'image-fly-in', 'magnetic-button', 'rising-stats'].map(getItem).filter(Boolean)
 
 export function JustShippedSection() {
   return (

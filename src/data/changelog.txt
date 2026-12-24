@@ -28,18 +28,11 @@ Updates.
 
 Every new feature and platform update from KareerGrowth, listed newest first.
 
-58 entries
+165 entries
 Month 2001
 Day 1
 New component
 Mock Interview
-
-4-round AI interview sim covering Communication, Technical, HR, and Aptitude with instant feedback.
-
-View
-Date 1, 2000
-Feature
-Platform update: Mock Interview
 
 4-round AI interview sim covering Communication, Technical, HR, and Aptitude with instant feedback.
 
@@ -418,13 +411,6 @@ Candidates can reply with queries. Responses appear in KareerGrowth as candidate
 
 View
 Date 1, 2000
-Day 4
-Milestone
-Platform update: Instant offer verification
-
-Upload any offer letter and get a fraud risk score within seconds — checked against company HR databases, known fraud patterns, and document authenticity markers.
-
-Date 1, 2000
 Day 5
 New component
 AI-powered writing
@@ -571,12 +557,6 @@ Let KareerGrowth apply to matched roles on your behalf. Auto Apply uses your sav
 
 View
 Date 1, 2000
-Feature
-Platform update: Placement Metrics
-
-Automatically crawl public repositories to analyze commit structure, architectural quality, and design decisions to stamp real skill badges.
-
-Date 1, 2000
 Day 17
 New component
 Real-time job alerts
@@ -683,25 +663,11 @@ Practice HR, technical, and coding rounds with instant AI feedback on answers, t
 
 View
 Date 1, 2000
-Milestone
-Platform update: Real-time analytics
-
-Track your improvement across sessions with round-by-round performance dashboards and progress charts.
-
-View
-Date 1, 2000
 Day 8
 New component
 DPDP compliant
 
 Candidate data from Shine is handled in compliance with India's Digital Personal Data Protection Act 2023.
-
-View
-Date 1, 2000
-Update
-Platform update: Candidate self-scheduling
-
-Share a scheduling link with candidates so they pick from available slots — no admin needed.
 
 View
 Date 1, 2000
@@ -809,26 +775,12 @@ Access mock interviews, resume tools, and placement support tailored to you.
 
 View
 Date 1, 2000
-Feature
-Platform update: Hiring Workflow Automation
-
-Accelerate time-to-hire by automating repetitive administrative steps, background checks, document signing, and offer approvals across your entire organization.
-
-View
-Date 1, 2000
 Day 22
 New component
 Platform update: Competitor tracking
 
 Monitor hiring announcements, layoffs, and company milestones to time your outreach to newly available talent.
 
-Date 1, 2000
-Feature
-Platform update: Profile auto-import
-
-Shine applicants are automatically imported as candidates in KareerGrowth with resume and contact details parsed.
-
-View
 Date 1, 2000
 18 entries
 Month 2004
@@ -932,13 +884,6 @@ Real-time analysis of pace, filler words, eye contact cues, and overall presenta
 
 View
 Date 1, 2000
-Milestone
-Platform update: Multi-workspace
-
-Connect multiple Slack workspaces if you have subsidiaries or regional teams with separate Slack instances.
-
-View
-Date 1, 2000
 Day 14
 New component
 Secure meeting rooms
@@ -964,12 +909,6 @@ Only users with KareerGrowth access can take actions from Slack. All changes are
 View
 Date 1, 2000
 Day 17
-Milestone
-Platform update: Salary Negotiator
-
-Get data-driven salary benchmarks for your role, experience level, and location. The Salary Negotiator gives you the exact numbers and scripted responses you need to negotiate confidently and get what you deserve.
-
-Date 1, 2000
 27 entries
 Month 2005
 Day 1
@@ -1038,32 +977,11 @@ Practice Hub
 Sharpen DSA, coding challenges, and aptitude skills with curated role-based practice sets.
 
 Date 1, 2000
-Feature
-Platform update: Intelligent Skills Assessment
-
-Design and launch customized technical tests, behavioral assessments, and cognitive challenges to objectively evaluate and verify candidate competencies before interviewing.
-
-View
-Date 1, 2000
 Day 10
 New component
 AI-powered matching
 
 Every job listing scored against your verified skills, experience, and salary expectations — only relevant roles surface.
-
-Date 1, 2000
-Feature
-Platform update: One-click join
-
-Interviewers and candidates can join directly from their calendar invite or KareerGrowth interview card.
-
-View
-Date 1, 2000
-Day 11
-Milestone
-Platform update: Salary Negotiator
-
-Get data-driven salary benchmarks for your role, experience level, and location. The Salary Negotiator gives you the exact numbers and scripted responses you need to negotiate confidently and get what you deserve.
 
 Date 1, 2000
 Day 12
@@ -1079,28 +997,6 @@ Salary Negotiator
 
 Get data-driven salary benchmarks for your role, experience level, and location. The Salary Negotiator gives you the exact numbers and scripted responses you need to negotiate confidently and get what you deserve.
 
-Date 1, 2000
-Day 14
-Feature
-Platform update: Smart Job Posting Optimizer
-
-Draft high-converting job descriptions using AI optimizations and syndicate them across top-tier job boards and professional networks with a single click.
-
-View
-Date 1, 2000
-Feature
-Platform update: No app required
-
-Candidates join Google Meet from any browser — no app install needed for a smooth interview experience.
-
-Date 1, 2000
-Day 15
-Feature
-Platform update: AI Mock Interviews
-
-Practice HR, technical, and coding rounds with instant AI feedback on answers, tone, and clarity.
-
-View
 Date 1, 2000
 Day 16
 New component
@@ -1131,13 +1027,6 @@ Questions tailored to your target job pulled directly from your Application Trac
 
 Date 1, 2000
 Day 20
-Feature
-Platform update: Automated sequences
-
-Set trigger-based email sequences (e.g. assessment reminder, follow-up, offer letter) that run automatically.
-
-See plans
-Date 1, 2000
 Feature
 Platform update: Start your prep
 
@@ -1184,21 +1073,6 @@ Real-time analysis of pace, filler words, eye contact cues, and overall presenta
 
 See the team
 Date 1, 2000
-Milestone
-Platform update: One-click scheduling
-
-Pick a slot, add panellists, and book — KareerGrowth creates the Google Calendar event and sends invites automatically.
-
-Explore teams
-Date 1, 2000
-Day 3
-Feature
-Platform update: CAR — Challenge Action Result
-
-Structure your interview answers using the CAR framework — Challenge, Action, Result. The tool guides you through crafting compelling stories from your experience so you're ready for any behavioural question.
-
-Shape the queue
-Date 1, 2000
 Day 4
 Fix
 Platform update: Instant AI scoring
@@ -1207,13 +1081,6 @@ Every answer scored for content, delivery, and relevance the moment you finish.
 
 Date 1, 2000
 Day 5
-Update
-Platform update: Unlimited attempts
-
-Practice as many times as needed and track your improvement across every session.
-
-Explore features
-Date 1, 2000
 Feature
 Platform update: Easy & Hard levels
 
@@ -1256,62 +1123,6 @@ Provide students with premium, ATS-optimized resume templates and real-time AI c
 
 See plans
 Date 1, 2000
-Feature
-Platform update: Bidirectional ATS sync
-
-Candidate records, stages, and notes sync between Zoho Recruit and KareerGrowth in real time.
-
-See the comparisons
-Date 1, 2000
-Feature
-Platform update: Scorecard sharing
-
-Automatically post formatted assessment scorecards into Slack for team review and async decisions.
-
-Explore features
-Date 1, 2000
-Feature
-Platform update: Growth analytics
-
-Track how your skills, profile views, and application success rate change over time with visual dashboards that show real progress.
-
-Read the help
-Date 1, 2000
-Feature
-Platform update: AI Mock Interview
-
-Practice with 4 configurable rounds — Communication, Technical, Aptitude, and HR — with real-time AI feedback and detailed scoring after every session.
-
-View roadmap
-Date 1, 2000
-Update
-Platform update: Colleges & TPO teams
-
-Bulk student access, analytics, and proctored assessments for drives.
-
-Explore features
-Date 1, 2000
-Update
-Platform update: Unified Ecosystem
-
-We bring candidates, university partners, and corporate recruiters onto a single intelligent platform to streamline hiring.
-
-Explore features
-Date 1, 2000
-Feature
-Platform update: Disposition sync
-
-Hired, rejected, and withdrawn statuses post back to Indeed automatically to close the loop.
-
-Explore features
-Date 1, 2000
-Milestone
-Platform update: Real-time pipeline alerts
-
-Configurable Slack notifications trigger on every candidate milestone — apply, assess, shortlist, offer.
-
-Explore features
-Date 1, 2000
 14 entries
 Month 2007
 Day 1
@@ -1326,12 +1137,6 @@ New component
 Dynamic Application Tracker
 
 Organize your entire job hunt from one central hub, tracking every application, interview date, salary offer, follow-up status, and upcoming preparation task.
-
-Date 1, 2000
-Update
-Platform update: Document Export Hub
-
-Export your application documents and skill reports in clean, high-fidelity formats like PDF and DOCX, or share dynamic, secure web links with hiring managers.
 
 Date 1, 2000
 New component
@@ -1353,20 +1158,6 @@ Stage mapping
 Map your Zoho pipeline stages to KareerGrowth milestones so reporting stays consistent across tools.
 
 Date 1, 2000
-Update
-Platform update: KareerGrowth Hunt
-
-Search LinkedIn, Indeed, and Naukri jobs from one unified smart job-hunt dashboard.
-
-See plans
-Date 1, 2000
-Feature
-Platform update: One-click job posting
-
-Publish roles directly from KareerGrowth to your LinkedIn company page. No copy-paste, no formatting rework.
-
-View updates
-Date 1, 2000
 Day 4
 Update
 Platform update: In-browser IDE
@@ -1374,32 +1165,11 @@ Platform update: In-browser IDE
 Write, run, and debug code directly in the browser — no setup, no installs required.
 
 Date 1, 2000
-Update
-Platform update: Smart Resume Match & Ranking
-
-Eliminate manual sorting with smart ranking algorithms that evaluate and score applicant resumes against your technical requirements, experience level, and cultural fit metrics.
-
-View home
-Date 1, 2000
-Update
-Platform update: Real-time fraud alerts
-
-Get notified immediately if a job posting or offer letter matches known fraudulent patterns — before you share personal information or pay any fees.
-
-Date 1, 2000
 New component
 Unlimited attempts
 
 Practice as many times as needed and track your improvement across every session.
 
-Date 1, 2000
-Day 5
-Feature
-Platform update: Open rate tracking
-
-See which candidates have opened your emails so you can prioritize follow-ups to engaged applicants.
-
-Read more
 Date 1, 2000
 Day 6
 New component
@@ -1418,50 +1188,14 @@ Evaluate soft skills and situational judgment.
 
 Visit Stories
 Date 1, 2000
-Feature
-Platform update: Real-time alerts
-
-Get notified the moment a candidate applies, withdraws, or is shortlisted — without refreshing a single page.
-
-Browse research
-Date 1, 2000
 Day 2
-Feature
-Platform update: Permission-aware
-
-Only users with KareerGrowth access can take actions from Slack. All changes are logged with the acting user.
-
-Read more
-Date 1, 2000
-Update
-Platform update: Timezone auto-convert
-
-Calendar invites automatically convert to each recipient's local timezone — no manual adjustment needed.
-
-Explore features
-Date 1, 2000
 New component
 Closed
 
 Done — learn and move on. Mark every closed role with an outcome: No response, Rejected, In progress, Offer, or Withdrew.
 
 Date 1, 2000
-Day 3
-Feature
-Platform update: CAR Tool
-
-Structure your interview answers using the CAR (Context, Action, Result) framework with AI guidance.
-
-Read more
-Date 1, 2000
 Day 4
-Update
-Platform update: Gaze Tracking
-
-Eliminate code copying and unauthorized external aid with deep audio-visual anomaly detection and a locked-down browser environment.
-
-Explore features
-Date 1, 2000
 New component
 Smart role matching
 
@@ -1469,13 +1203,6 @@ Our AI scores every job listing against your verified skills, experience, and sa
 
 Date 1, 2000
 Day 5
-Feature
-Platform update: Smart role matching
-
-Our AI scores every job listing against your verified skills, experience, and salary expectations — showing you matches that actually fit.
-
-Read more
-Date 1, 2000
 11 entries
 Month 2009
 Day 1
@@ -1540,19 +1267,5 @@ Platform update: Recruiters Platform
 Deploy custom screening agents, proctor coding sandboxes, rank resumes with ATS semantic parsers, and hire top talent.
 
 Date 1, 2000
-Feature
-Platform update: Career Platform
-
-AI-powered career roadmap, portfolio builder, and growth planning all in one place.
-
-View roadmap
-Date 1, 2000
 Day 5
-Milestone
-Platform update: Roadmap
-
-Your personalised AI career roadmap with milestones, skills to acquire, and realistic timeframes — built from your current role and target destination. Updated automatically as the job market evolves.
-
-Explore features
-Date 1, 2000
 That's every platform update listed here

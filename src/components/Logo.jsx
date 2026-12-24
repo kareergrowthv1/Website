@@ -75,7 +75,7 @@ export function Logo({ className }) {
   return (
     <a href="/" aria-label="KareerGrowth home" className={clsx('group inline-flex items-end gap-6', className)}>
       <FullLogo className="h-32 transition-opacity duration-300 ease-out group-hover:opacity-80 lg:h-40" />
-      <span className="ml-2 hidden pb-2 text-[10px] leading-none whitespace-nowrap text-foreground-muted sm:inline">by SystemMindz</span>
+      <span className="ml-2 hidden pb-2 text-[10px] leading-none whitespace-nowrap text-foreground-muted sm:inline lg:hidden xl:inline">by SystemMindz</span>
     </a>
   )
 }

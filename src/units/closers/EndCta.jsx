@@ -6,11 +6,8 @@ import { reducedMotion, useInView } from '../../lib/motion'
 import { getItem } from '../../data/items'
 
 const words = (s) => s.split(' ')
-const HOME_SLUGS = words('card-fan project-wheel circular-slider scroll-mesh-bend photo-stack-gallery crossover-text step-wipe scatter-cluster stacking-cards torn-paper-transition process-list')
-const PAGE_SLUGS = words(
-  'paragraph-indent shape-reveal bubble-tabs card-transition word-stream crossover-text split-reveal preview-menu jiggly-button wipe-transition bend-slider section-stack color-shift mask-slider focus-tiles ' +
-    'depth-stack image-handoff shape-stretch morph-gap horizon-gradient condensation card-expand pixel-wipe word-split-expand arc-carousel alternating-timeline dappled-light image-tabs hover-image-headline photo-pile',
-)
+const HOME_SLUGS = words('card-fan project-wheel circular-slider scroll-mesh-bend accordion crossover-text step-wipe scatter-cluster preview-menu torn-paper-transition mask-slider')
+const PAGE_SLUGS = words('focus-text scatter-cluster zoom-through-text paragraph-indent project-wheel crossover-text preview-menu text-underline rainbow-button mask-slider bubble-tabs accordion depth-stack card-fan step-wipe circular-slider dappled-light image-fly-in magnetic-button rising-stats scroll-mesh-bend scale-slider random-rotate word-roller hide-header score-columns split-reveal focus-tiles torn-paper-transition word-stream')
 
 // side column width of the 12-col container: every ring size derives from it
 const G = '(max(32px, (100vw - 1920px) / 2) + 3 * (min(1920px, 100vw - 64px) - 264px) / 12 + 16px)'

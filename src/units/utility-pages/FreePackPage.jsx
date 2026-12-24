@@ -9,8 +9,8 @@ import { EndCta, TileWall } from '../closers'
 
 const PACK = (
   'gooey-preloader hover-index diagonal-gallery floating-navbar stacking-cards echo-headline rotating-words magnetic-tag-cloud elastic-divider process-rail split-flap-board ' +
-  'pricing ascii-overlay feature-dialog curtain-slider scale-slider image-fly-in multi-level-drawer-menu dual-scramble accordion text-reveal'
-).split(' ')
+  'focus-text scatter-cluster zoom-through-text paragraph-indent project-wheel crossover-text preview-menu text-underline rainbow-button mask-slider bubble-tabs accordion depth-stack card-fan step-wipe circular-slider dappled-light image-fly-in magnetic-button rising-stats scroll-mesh-bend'
+).split(' ').filter(getItem)
 
 function PackForm({ id }) {
   return (
@@ -106,14 +106,6 @@ export function FreePackPage() {
                 <PackForm id="pack-form" />
               </div>
               <p className="mt-12 text-left text-body-sm text-foreground-muted sm:text-right">-- people on the list</p>
-            </FadeUp>
-            <FadeUp mode="enter" delay={0.45} className="mt-24 flex w-full flex-col items-center gap-12 border-t border-foreground/15 pt-24">
-              <blockquote className="max-w-[44ch] text-body-sm text-foreground-muted">
-                “Customer quote goes here. Replace with an approved quote from a real customer.”
-              </blockquote>
-              <p className="text-body-sm text-foreground-muted">
-                <span className="text-foreground">Customer name 1</span>, Role, Company name
-              </p>
             </FadeUp>
           </div>
         </div>

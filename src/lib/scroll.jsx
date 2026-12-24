@@ -35,7 +35,7 @@ export function lockScroll() {
   }
 }
 
-const APP = /^\/(animations|learn|patterns|compare|alternatives|tools|docs|developers|changelog|whats-new|roadmap|showcase\/)/
+const APP = /^\/(products|learn|patterns|compare|integrations|docs|developers|changelog|whats-new|showcase\/)/
 
 export function SmoothScroll({ children }) {
   const { pathname } = useLocation()

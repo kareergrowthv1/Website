@@ -1,0 +1,107 @@
+{
+  "id": "frontend-development",
+  "title": "Frontend Development",
+  "description": "Build websites with HTML, CSS, JavaScript and React, then publish them with GitHub and hosting.",
+  "about": "This course takes you from how websites work to React. You start with HTML, CSS and responsive design, move on to JavaScript and React, and publish your work with GitHub, Netlify and Vercel. Along the way you build a portfolio website, a to-do app, a weather app and a shopping website design.",
+  "learn": [
+    "HTML: headings, images, links, tables, forms",
+    "CSS: colors, fonts, Flexbox, Grid, animations, mobile-friendly design",
+    "JavaScript basics: variables, data types, operators, conditions, loops, functions, arrays, objects",
+    "Interactive pages: DOM, events, form validation, live data from APIs",
+    "React.js: components, props, state, hooks, page navigation",
+    "GitHub and hosting: save your code and publish your website"
+  ],
+  "modules": [
+    {
+      "name": "Web basics and HTML",
+      "topics": [
+        "How websites work, VS Code setup",
+        "Headings, paragraphs, lists, links",
+        "Images, audio, video, tables",
+        "Forms, input types, validation",
+        "Semantic tags, basic SEO"
+      ]
+    },
+    {
+      "name": "CSS",
+      "topics": [
+        "Selectors, colors, fonts, units",
+        "Margin, padding, border, box model",
+        "Display, position, z-index",
+        "Flexbox and Grid",
+        "Transitions, transforms, animations"
+      ]
+    },
+    {
+      "name": "Responsive design",
+      "topics": [
+        "Media queries, mobile-first design"
+      ]
+    },
+    {
+      "name": "JavaScript basics",
+      "topics": [
+        "Variables, data types, type conversion",
+        "Operators, if-else, switch",
+        "For, while and do-while loops",
+        "Functions, arrow functions, scope",
+        "Strings, arrays, objects"
+      ]
+    },
+    {
+      "name": "Interactive websites",
+      "topics": [
+        "Selecting and changing page elements",
+        "Click, keyboard and form events",
+        "Form validation",
+        "Local storage"
+      ]
+    },
+    {
+      "name": "Modern JavaScript",
+      "topics": [
+        "Map, filter, reduce",
+        "Destructuring, spread, rest",
+        "Promises, async/await",
+        "Fetch API, JSON, error handling"
+      ]
+    },
+    {
+      "name": "React.js",
+      "topics": [
+        "JSX, components, props, state",
+        "useState, useEffect",
+        "Lists, forms, conditional rendering",
+        "React Router, API calls",
+        "Context API"
+      ]
+    },
+    {
+      "name": "Git, hosting and final project",
+      "topics": [
+        "Git commands, GitHub",
+        "Hosting on Netlify and Vercel",
+        "Final shopping website",
+        "Portfolio setup"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Portfolio website",
+      "summary": "show your work and skills"
+    },
+    {
+      "name": "To-do app",
+      "summary": "add, edit and delete tasks"
+    },
+    {
+      "name": "Weather app",
+      "summary": "show live weather for any city"
+    },
+    {
+      "name": "Shopping website design",
+      "summary": "product pages and cart"
+    }
+  ]
+}

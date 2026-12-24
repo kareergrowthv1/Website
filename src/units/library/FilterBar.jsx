@@ -184,7 +184,7 @@ export function FilterBar({ count, filters = [], toggle, search, sort, view, onR
   const viewIndex = view ? view.options.findIndex((o) => o.value === view.value) : -1
 
   return (
-    <div ref={root} className={clsx('pointer-events-none sticky bottom-24 z-100 flex justify-center px-16', className)}>
+    <div ref={root} data-orb-avoid className={clsx('pointer-events-none sticky bottom-24 z-100 flex justify-center px-16', className)}>
       <div className="pointer-events-auto flex h-44 w-full items-stretch bg-surface text-foreground lg:h-48 lg:w-auto lg:max-w-full">
         {count != null && (
           <div className="hidden items-center gap-6 px-16 text-accent-xs text-foreground-muted lg:flex">

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AvatarRow, BrandLogo, Button, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
+import { Button, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
 import { gsap } from '../../lib/gsap'
 import { whenPageReady } from '../../lib/page'
 import { useReducedMotion, reducedMotion } from '../../lib/motion'
@@ -8,14 +8,16 @@ import { getItem } from '../../data/items'
 import { createWall } from './wall'
 import './hero.css'
 
-const WALL = ['card-fan', 'project-wheel', 'circular-slider', 'scroll-mesh-bend', 'photo-stack-gallery', 'crossover-text', 'step-wipe', 'scatter-cluster', 'stacking-cards', 'torn-paper-transition', 'process-list'].map(getItem)
+const WALL = ['card-fan', 'project-wheel', 'circular-slider', 'scroll-mesh-bend', 'accordion', 'crossover-text', 'step-wipe', 'scatter-cluster', 'preview-menu', 'torn-paper-transition', 'mask-slider'].map(getItem)
 
+// Company logos, in order. To swap a placeholder, save the file in public/media/logos
+// and replace its `null` with { src, name, width, height } (the file's pixel size).
 const LOGOS = [
-  ['customer-1', 'Customer logo 1', 'h-24'],
-  ['customer-2', 'Customer logo 2', 'h-14'],
-  ['customer-4', 'Customer logo 3', 'h-12'],
-  ['customer-3', 'Customer logo 4', 'h-28'],
-  ['customer-5', 'Customer logo 5', 'h-40'],
+  { src: '/media/logos/wakinsoftwares.png', name: 'Wakinsoftwares Bharat Pvt. Ltd.', width: 1024, height: 286 },
+  { src: '/media/logos/interviews-mitra.png', name: 'Interviews Mitra', width: 1024, height: 346 },
+  null,
+  null,
+  null,
 ]
 
 // the original hero buttons stay 14px at every width (shared md goes to 16px on desktop)
@@ -33,7 +35,7 @@ export function HomeHero() {
 
   useEffect(() => {
     if (noGl) return
-    wall.current = createWall(wallRoot.current, { items: WALL, copy: block.current, still, onOpen: (item) => transitionTo(`/animations/${item.slug}`) })
+    wall.current = createWall(wallRoot.current, { items: WALL, copy: block.current, still, onOpen: (item) => transitionTo(`/products/${item.slug}`) })
     if (!wall.current) setNoGl(true)
     return () => {
       wall.current?.destroy()
@@ -45,7 +47,7 @@ export function HomeHero() {
     const outer = section.current.getBoundingClientRect()
     const inner = group.current.getBoundingClientRect()
     const y = Number(gsap.getProperty(block.current, 'y')) || 0
-    // measured on the original: it centres in a full viewport height below the banner, not in the shorter section
+    // measured on the original: it centres in a full viewport height, even if the section is shorter
     gsap.set(block.current, { y: outer.top + Math.max(outer.height, window.innerHeight) / 2 - (inner.top - y + inner.height / 2) })
   }
 
@@ -77,13 +79,13 @@ export function HomeHero() {
   }, [])
 
   return (
-    <Section ref={section} className="flex h-[calc(100svh-var(--banner-h))] min-h-680 flex-col overflow-hidden pt-112 lg:pt-136">
+    <Section ref={section} className="flex h-svh min-h-680 flex-col overflow-hidden pt-112 lg:pt-136">
       <div ref={wallBox} className="invisible absolute inset-0">
         {noGl ? (
           <>
             <div className="absolute inset-0 grid grid-cols-2 content-center gap-px overflow-hidden lg:grid-cols-4">
               {WALL.map((i) => (
-                <a key={i.slug} href={`/animations/${i.slug}`} tabIndex={-1} aria-hidden="true">
+                <a key={i.slug} href={`/products/${i.slug}`} tabIndex={-1} aria-hidden="true">
                   <img src={i.cover} alt="" className="block aspect-[1280/804] w-full object-cover" />
                 </a>
               ))}
@@ -107,17 +109,20 @@ export function HomeHero() {
               Get started
             </Button>
           </FadeUp>
-          <AvatarRow mode="enter" delay={0.65} className="mt-24 justify-center text-foreground-reading" />
         </div>
         <div className="mt-32 flex flex-wrap items-center justify-center gap-x-24 gap-y-12 lg:mt-40">
-          <FadeUp as="p" mode="enter" delay={0.7} className="text-body-sm text-foreground-reading">
-            Customer logos here
-          </FadeUp>
           <ul ref={logos} className="flex flex-wrap items-center justify-center gap-24">
-            {LOGOS.map(([name, title, height]) => (
-              <li key={name} className="overflow-hidden text-foreground-reading opacity-90">
+            {LOGOS.map((logo, i) => (
+              <li key={logo?.src ?? i} className="overflow-hidden text-foreground-reading opacity-90">
                 <span data-slide className="flex">
-                  <BrandLogo name={name} title={title} className={height} />
+                  {logo ? (
+                    // full-colour artwork on its own white background
+                    <span className="flex rounded-4 bg-white px-8 py-4">
+                      <img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} className="h-44 w-auto lg:h-52" />
+                    </span>
+                  ) : (
+                    <span className="border border-dashed border-foreground/30 px-10 py-6 text-mono-sm">Your logo here</span>
+                  )}
                 </span>
               </li>
             ))}
@@ -128,7 +133,7 @@ export function HomeHero() {
       <ul className="sr-only">
         {WALL.map((i) => (
           <li key={i.slug}>
-            <a href={`/animations/${i.slug}`}>{i.title}</a>
+            <a href={`/products/${i.slug}`}>{i.title}</a>
           </li>
         ))}
       </ul>

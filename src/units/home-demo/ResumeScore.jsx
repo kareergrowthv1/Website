@@ -341,7 +341,7 @@ function Result({ data, onAgain, canAgain }) {
         )}
         <div className="flex flex-wrap gap-8">
           {canAgain && <button type="button" onClick={onAgain} className={BTN2}>Check another resume</button>}
-          <a href="/pricing" className={clsx(BTN, 'no-underline')}>Sign up free</a>
+          <a href="https://candidate.kareergrowth.com/login" className={clsx(BTN, 'no-underline')}>Get started</a>
         </div>
       </div>
     </div>

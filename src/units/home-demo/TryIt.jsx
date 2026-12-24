@@ -75,7 +75,7 @@ export function TryItSection() {
   if (LAYOUT === 'paths') {
     return (
       <Section className="overflow-x-clip px-0 py-64 lg:flex lg:h-svh lg:items-stretch lg:py-0">
-        <Container className="flex flex-col justify-center lg:h-full lg:pt-[calc(var(--header-h)+var(--banner-h)+16px)] lg:pb-24">
+        <Container className="flex flex-col justify-center lg:h-full lg:pt-[calc(var(--header-h)+16px)] lg:pb-24">
           <PathChooser />
         </Container>
       </Section>
@@ -85,7 +85,7 @@ export function TryItSection() {
   if (LAYOUT === 'centered') {
     return (
       <Section className="overflow-x-clip px-0 py-64 lg:flex lg:h-svh lg:items-stretch lg:py-0">
-        <Container className="flex flex-col items-center lg:h-full lg:pt-[calc(var(--header-h)+var(--banner-h)+16px)] lg:pb-24">
+        <Container className="flex flex-col items-center lg:h-full lg:pt-[calc(var(--header-h)+16px)] lg:pb-24">
           <CenteredAts />
         </Container>
       </Section>
@@ -102,7 +102,7 @@ export function TryItSection() {
         <div className="col-span-12 flex flex-col items-start gap-12 lg:col-span-4 lg:p-32">
           <HeadingWipe text="See it before you sign up." className="text-h3" />
           <LineReveal className="text-body text-foreground-muted">A preview of KareerGrowth features. Drag the cards, then change how they move around.</LineReveal>
-          <ArrowLink inline href="/animations/circular-slider" className="text-body-sm">Open the feature</ArrowLink>
+          <ArrowLink inline href="/products/circular-slider" className="text-body-sm">Open the feature</ArrowLink>
         </div>
 
         {SHOW_CONTROLS && <div className="col-span-12 flex flex-col gap-12 lg:col-span-4 lg:p-32">
@@ -128,7 +128,7 @@ export function TryItSection() {
               ))}
             </span>
           </div>
-          <Button href="/animations" size="sm">See all features</Button>
+          <Button href="/products" size="sm">See all features</Button>
         </div>
       </Container>
     </Section>

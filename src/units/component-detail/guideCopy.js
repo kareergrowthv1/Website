@@ -18,7 +18,6 @@ export const GUIDES = {
       [`How do I start using ${t}?`, 'Sign in at the candidate login, open your workspace and select the feature. If you are new, create an account first.'],
       [`Is ${t} suitable for freshers?`, 'KareerGrowth is built for students, freshers and experienced professionals preparing for their next role.'],
       [`Can I use ${t} with my resume?`, 'Yes. Add or upload your resume in your profile and use it as the starting point.'],
-      ['What does it cost?', 'Pricing to be confirmed. Contact the team at `support@kareergrowth.com` and we will help you choose the right option for your goals.'],
     ],
   }),
   vue: (t) => ({

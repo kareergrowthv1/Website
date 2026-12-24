@@ -397,24 +397,8 @@
      "a": "This is to be confirmed. Partner Program terms are not published yet, so please write to hello@kareergrowth.co and our team will share the current details."
     },
     {
-     "q": "What is the commission rate?",
-     "a": "The Partner Program commission rate is to be confirmed. No rate is published yet, and nothing on this page should be read as an offer until our team shares the terms in writing."
-    },
-    {
      "q": "How long after a click do I get credit?",
      "a": "The referral window is to be confirmed. How a referral is attributed, what counts as a qualifying sign-up and what happens when two partners refer the same person will be set out in the partner terms."
-    },
-    {
-     "q": "What if the buyer pays a different price?",
-     "a": "Commission rules for discounted or custom pricing are to be confirmed. KareerGrowth prices are not published yet."
-    },
-    {
-     "q": "When is a commission confirmed?",
-     "a": "Confirmation timing is to be confirmed. It will be described in the partner terms along with how refunds and cancellations are handled."
-    },
-    {
-     "q": "How and when am I paid?",
-     "a": "Payout method and schedule are to be confirmed. Please ask our team before you rely on any timing."
     },
     {
      "q": "Which page should I link to, and can I use your media?",
@@ -429,19 +413,7 @@
   "endCta": {
    "headline": "A recommendation you'd make anyway.",
    "subtext": "Partner Program terms are to be confirmed. Ask our team in Bangalore for the details.",
-   "primary": "Talk to us",
-   "secondary": "See plans"
-  },
-  "earnings": {
-   "headline": "See how your link works.",
-   "big": "Your first year, at {referrals} referrals a month",
-   "referrals": "Referrals per month",
-   "soloYearly": "Candidates",
-   "soloQuarterly": "Recruiters",
-   "studio": "Colleges",
-   "kit": "Integrations",
-   "then": "Then {recurring} a year. Rates to be confirmed.",
-   "once": "One-time terms are to be confirmed."
+   "primary": "Talk to us"
   }
  },
  "students": {
@@ -504,10 +476,6 @@
   },
   "faq": [
    {
-    "q": "Is there a student price?",
-    "a": "Student pricing is to be confirmed. No student discount is published, so please write to hello@kareergrowth.co if you have a question about it."
-   },
-   {
     "q": "Is the Practice Hub suitable for campus placements?",
     "a": "Yes. The content is curated for campus hiring at product companies and service firms, with coding, aptitude and reasoning practice."
    },
@@ -562,47 +530,6 @@
     "line": "Track how your skills, profile views and application success rate change over time."
    }
   },
-  "packOrLibrary": {
-   "headline": "Career, or the whole platform.",
-   "sub": "Career Platform brings seven connected sections together. The wider KareerGrowth platform also covers hiring, assessments and campus placements.",
-   "pack": {
-    "title": "Career Platform",
-    "line": "Your end-to-end career launchpad, with everything in one connected place.",
-    "facts": [
-     {
-      "label": "Sections",
-      "value": "7, from roadmap to apply"
-     },
-     {
-      "label": "Price",
-      "value": "-- to be confirmed"
-     },
-     {
-      "label": "Built for",
-      "value": "Candidates"
-     }
-    ]
-   },
-   "library": {
-    "title": "The platform",
-    "line": "Hiring, placements and careers, Career Platform included.",
-    "facts": [
-     {
-      "label": "Workspaces",
-      "value": "Three, connected"
-     },
-     {
-      "label": "Price",
-      "value": "-- to be confirmed"
-     },
-     {
-      "label": "Built for",
-      "value": "All three roles"
-     }
-    ],
-    "cta": "See plan details"
-   }
-  },
   "faq": {
    "headline": "Questions.",
    "subtext": "What people ask before they start.",
@@ -613,7 +540,7 @@
     },
     {
      "q": "Can I use the portfolio as my personal website?",
-     "a": "Yes. Every portfolio gets a custom KareerGrowth URL for your resume or email signature. Custom domains are on paid plans."
+     "a": "Yes. Every portfolio gets a custom KareerGrowth URL for your resume or email signature."
     },
     {
      "q": "Does it suggest certifications and courses?",
@@ -630,16 +557,12 @@
     {
      "q": "Is it useful for freshers or only experienced people?",
      "a": "It is built for both. Freshers use it to find which entry paths to target; experienced professionals use it to plan transitions and negotiate raises."
-    },
-    {
-     "q": "How much does it cost?",
-     "a": "Price to be confirmed. Please book a demo or write to hello@kareergrowth.co and our team will share the details."
     }
    ]
   },
   "endCta": {
    "headline": "Your career, mapped and accelerated.",
-   "subtext": "Seven connected sections. Price to be confirmed.",
+   "subtext": "Seven connected sections.",
    "primary": "Book a demo",
    "secondary": "Explore the features"
   }

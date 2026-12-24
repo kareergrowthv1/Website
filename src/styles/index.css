@@ -15,7 +15,6 @@
   --fluid-slope: calc((100vw - 375px) / 1225);
   --header-h: 72px;
   --sticky-top: 104px;
-  --banner-h: 0px; /* set by the header unit on the home page */
 }
 html.header-hidden { --sticky-top: 24px; }
 

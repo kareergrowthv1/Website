@@ -3,7 +3,7 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { gsap } from '../../lib/gsap'
 import { reducedMotion } from '../../lib/motion'
 
-/** rows with a cover that follows the mouse (library's ListView is fixed to /animations links) */
+/** rows with a cover that follows the mouse (library's ListView is fixed to /products links) */
 export function ListView({ sites, tile }) {
   const list = useRef(null)
   const box = useRef(null)

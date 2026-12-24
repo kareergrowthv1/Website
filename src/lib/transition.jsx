@@ -20,8 +20,9 @@ let go = null
 /** programmatic navigation with the same transition as links */
 export const transitionTo = (to) => go?.(to)
 
-const APP = /^\/(animations|roadmap|changelog)(\/|$)/
-const LIGHT = /^\/(pricing|kits|roadmap)(\/|$)/
+const APP = /^\/(products|changelog)(\/|$)/
+// article pages share one shell: only the column changes, so no cover and no remount
+const ARTICLE = /^\/(docs|developers|learn|patterns|compare|integrations|terms|privacy|cookies|legal-notice)(\/|$)/
 const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
 const routeMounted = () =>
   new Promise((r) => {
@@ -43,7 +44,7 @@ export function PageTransition() {
   here.current = pathname
 
   useEffect(() => {
-    go = async (to) => {
+    go = async (to, keepScroll) => {
       const url = new URL(to, window.location.href)
       const next = url.pathname + url.search + url.hash
       if (url.pathname === here.current) {
@@ -53,6 +54,11 @@ export function PageTransition() {
         return
       }
       if (busy.current) return
+      if (ARTICLE.test(here.current) && ARTICLE.test(url.pathname)) {
+        navigate(next)
+        if (!keepScroll && !url.hash) scrollToTarget(0, { immediate: true })
+        return
+      }
       if (reducedMotion()) {
         scrollToTarget(0, { immediate: true })
         const ready = routeMounted()
@@ -68,7 +74,7 @@ export function PageTransition() {
       const app = APP.test(here.current) && APP.test(url.pathname)
       let el = cover.current
       if (app) el = document.querySelector('[data-transition-content]')
-      else el.style.background = LIGHT.test(url.pathname) ? '#eeeeee' : '#141314'
+      else el.style.background = '#141314'
       await tween(el, { autoAlpha: app ? 0 : 1, duration: 0.3, ease: app ? 'power4.out' : 'expo.out' })
       setPageReady(false)
       scrollToTarget(0, { immediate: true })
@@ -90,7 +96,7 @@ export function PageTransition() {
       const url = new URL(a.href, window.location.href)
       if (url.origin !== window.location.origin || url.pathname.startsWith('/media/')) return
       e.preventDefault()
-      go(a.href)
+      go(a.href, !!a.closest('[data-keep-scroll]'))
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)

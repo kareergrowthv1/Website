@@ -5,6 +5,8 @@ import { Button, CodeBlock, Segmented, inert } from '../../components'
 import { getItem } from '../../data/items'
 import { Inline } from './Inline'
 import { Figure } from './Figure'
+import { FlowFigure } from '../flow-figures'
+import { CARD_FIGURES } from './cardFigures'
 import { Demo } from './Demos'
 
 /* ---- framework choice, remembered across docs ---- */
@@ -47,16 +49,22 @@ function Img({ src, className }) {
   return <img src={src} alt="" loading="lazy" decoding="async" className={className} />
 }
 
+/** the card's own topic animation, or the generic box when its title has none */
+function CardArt({ title, href }) {
+  const spec = CARD_FIGURES[title]
+  return spec ? <FlowFigure slug={title} spec={spec} /> : <Figure name={href} />
+}
+
 function Grid({ b }) {
   if (b.six)
     return (
       <ol className="grid grid-cols-2 gap-px border border-foreground/10 bg-foreground/10 md:grid-cols-3">
         {b.items.map((c) => (
-          <li key={c.href} className="min-w-0 bg-background">
-            <a href={c.href} data-iso-host className="group flex h-full flex-col gap-12 p-16">
+          <li key={c.title + c.href} className="min-w-0 bg-background">
+            <a href={c.href} data-iso-host data-flow-host className="group flex h-full flex-col gap-12 p-16">
               <span className="flex size-24 items-center justify-center border border-foreground/20 text-accent-xs text-foreground-muted transition-colors duration-200 group-hover:border-brand group-hover:text-brand">{c.num}</span>
-              <span className="flex h-96 items-center justify-center">
-                <Figure name={c.href} />
+              <span className="flex items-center justify-center">
+                <CardArt title={c.title} href={c.href} />
               </span>
               <span className="flex flex-col gap-4">
                 <span className="text-body-sm font-medium break-words transition-colors duration-200 group-hover:text-brand">{c.title}</span>
@@ -70,16 +78,16 @@ function Grid({ b }) {
   return (
     <ul className={clsx('grid grid-cols-1 gap-12 sm:grid-cols-2', !b.two && (b.xl ? 'xl:grid-cols-3' : 'lg:grid-cols-3'))}>
       {b.items.map((c) => (
-        <li key={c.href} className="min-w-0">
-          <a href={c.href} data-iso-host className={CARD}>
+        <li key={c.title + c.href} className="min-w-0">
+          <a href={c.href} data-iso-host data-flow-host className={CARD}>
             {c.fig && (
-              <span className="flex h-132 items-center justify-center border-b border-foreground/10 px-20 py-16">
-                <Figure name={c.href} />
+              <span className="block border-b border-foreground/10 p-8">
+                <CardArt title={c.title} href={c.href} />
               </span>
             )}
             {c.img && b.white && (
               <span className="flex h-132 items-center justify-center border-b border-foreground/10 bg-white">
-                <Img src={c.img} className="max-h-56 max-w-56 object-contain opacity-60 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+                <Img src={c.img} className="max-h-64 max-w-[60%] object-contain" />
               </span>
             )}
             {c.img && !b.white && (
@@ -138,10 +146,10 @@ function Pager({ b }) {
   return (
     <nav aria-label="Pagination" className="flex flex-col gap-20">
       {next && (
-        <a href={next.href} data-iso-host className={clsx('group grid border border-foreground/10 transition-colors duration-300 ease-expo-out hover:border-foreground/30', next.fig && 'sm:grid-cols-[240px_1fr]')}>
+        <a href={next.href} data-iso-host data-flow-host className={clsx('group grid border border-foreground/10 transition-colors duration-300 ease-expo-out hover:border-foreground/30', next.fig && 'sm:grid-cols-[240px_1fr]')}>
           {next.fig && (
-            <span className="flex h-150 items-center justify-center border-b border-foreground/10 px-20 py-16 sm:border-r sm:border-b-0">
-              <Figure name={next.href} />
+            <span className="flex items-center justify-center border-b border-foreground/10 p-8 sm:border-r sm:border-b-0">
+              <CardArt title={next.title} href={next.href} />
             </span>
           )}
           <span className="flex min-w-0 flex-col justify-center gap-6 px-20 py-18">
@@ -346,7 +354,7 @@ function Block({ b, pageKey }) {
       return (
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
           {b.items.map((c) => (
-            <a key={c.href} href={c.href} className={clsx(CARD, 'bg-foreground/2')}>
+            <a key={c.title + c.href} href={c.href} className={clsx(CARD, 'bg-foreground/2')}>
               <span className="relative block aspect-[16/10] overflow-hidden bg-foreground/4">
                 <Img src={c.img || getItem(c.href.split('/').pop())?.cover} className="absolute inset-0 size-full object-cover" />
               </span>
@@ -394,7 +402,7 @@ function Block({ b, pageKey }) {
       return (
         <div className="grid gap-12 border-t border-foreground/10 pt-32 sm:grid-cols-2">
           {b.items.map((c) => (
-            <a key={c.href} href={c.href} className={clsx(CARD, 'bg-foreground/2 px-16 py-12')}>
+            <a key={c.title + c.href} href={c.href} className={clsx(CARD, 'bg-foreground/2 px-16 py-12')}>
               <span className="text-accent-xs text-foreground-muted">{c.label}</span>
               <span className={clsx('mt-4 text-body-sm font-medium', TITLE)}>{c.title}</span>
               <span className="mt-6 text-body-sm text-foreground-muted">{c.desc}</span>

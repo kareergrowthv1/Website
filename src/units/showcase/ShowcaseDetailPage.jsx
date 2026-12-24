@@ -4,6 +4,7 @@ import { Button, LazyVideo, RollLabel, Section } from '../../components'
 import { getItem } from '../../data/items'
 import { NotFoundPage } from '../utility-pages'
 import { sites } from './sites'
+import { REDIRECTS } from '../flow-figures/specs'
 
 const LINK = 'text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors duration-300 hover:decoration-foreground'
 
@@ -83,8 +84,8 @@ export function ShowcaseDetailPage({ slug: forced }) {
               <span className="text-accent-xs text-foreground-muted">Features</span>
               <h2 className="mt-12 mb-16 text-h4">KareerGrowth features in it</h2>
               <Cards>
-                {site.components.map(([c, text]) => ({ ...getItem(c), text })).map((c) => (
-                  <LinkCard key={c.slug} href={`/animations/${c.slug}`} image={c.cover} title={c.title} text={c.text} />
+                {[...new Map(site.components.map(([c, text]) => [REDIRECTS[c] ?? c, text]))].filter(([c]) => getItem(c)).map(([c, text]) => ({ ...getItem(c), text })).map((c) => (
+                  <LinkCard key={c.slug} href={`/products/${c.slug}`} image={c.cover} title={c.title} text={c.text} />
                 ))}
               </Cards>
             </section>

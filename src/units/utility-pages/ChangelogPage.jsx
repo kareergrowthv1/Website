@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { ArrowLink, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
 import { scrollToTarget } from '../../lib/scroll'
-import { entries, updated } from './changelogData'
+import { entries } from './changelogData'
 
 const FILTERS = [
   { value: 'all', label: 'All' },
@@ -189,7 +189,6 @@ export function ChangelogPage() {
         <div className="col-span-12 mt-24 min-w-0 lg:col-span-9 lg:col-start-4 lg:mt-0">
           <div className="max-w-[760px]">
             <header className="flex flex-col pb-8">
-              <p className="text-accent-xs text-foreground-muted">Updates · Updated {updated}</p>
               <HeadingWipe as="h1" mode="enter" text="Updates." className="mt-12 text-h2" />
               <LineReveal mode="enter" delay={0.2} className="mt-16 text-body text-foreground-reading">
                 Every new feature and platform update from KareerGrowth, listed newest first.

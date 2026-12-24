@@ -107,7 +107,7 @@ export function ClientReadySection() {
           )}
         </div>
         <FadeUp className="flex justify-center">
-          <Button href="/animations">Explore the product</Button>
+          <Button href="/products">Explore the product</Button>
         </FadeUp>
       </Container>
     </Section>

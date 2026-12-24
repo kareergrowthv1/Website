@@ -1,12 +1,11 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import clsx from 'clsx'
 import { ColumnsIcon, CursorClickIcon, FunnelIcon, GridFourIcon, ListIcon } from '@phosphor-icons/react'
-import { ArrowLink, Button, EmailForm, HeadingWipe, LineReveal, Section } from '../../components'
+import { Button, Section, PageHeader } from '../../components'
 import { categories, interactions, items } from '../../data/items'
 import { whenPageReady } from '../../lib/page'
 import { scrollToTarget } from '../../lib/scroll'
-import { EndCta } from '../closers'
 import { MediaCard } from './MediaCard'
 import { FilterBar } from './FilterBar'
 import { ListView } from './ListView'
@@ -29,7 +28,6 @@ const SORT_BY = {
   saved: (a, b) => b.saves - a.saves,
 }
 const CATEGORY_OPTIONS = categories.map((c) => ({ value: c.slug, label: c.label, count: c.count }))
-const FREE_COUNT = items.filter((i) => i.free).length
 const haystack = new Map(
   items.map((i) => [i.slug, [i.title, i.description, i.category, categories.find((c) => c.slug === i.category)?.label, ...i.keywords].join(' ').toLowerCase()]),
 )
@@ -37,13 +35,6 @@ const matches = (slug, tokens) => {
   const hay = haystack.get(slug)
   return tokens.every((t) => hay.includes(t) || (t.length > 3 && t.endsWith('s') && hay.includes(t.slice(0, -1))))
 }
-
-const FAQ = [
-  ['What is KareerGrowth?', 'KareerGrowth by SystemMindz is an AI-powered hiring, assessment and career growth platform. It brings candidate screening, skill assessments, mock interviews, resume tools, application tracking and campus placement workflows together, so candidates, recruiters and colleges can work in one place.'],
-  ['Who is KareerGrowth for?', 'Candidates, recruiters and colleges. Candidates build resumes, practise interviews and track applications. Recruiters screen, assess and shortlist. Colleges coordinate campus drives, run proctored assessments and follow placement progress.'],
-  ['Does it work with other tools?', 'Yes. There are integrations for LinkedIn, Indeed, Naukri, Shine, Zoho Recruit, Slack, WhatsApp Business, Gmail, Google Calendar and Google Meet.'],
-  ['What does KareerGrowth cost?', "Pricing to be confirmed. Book a demo and the team will walk you through the options for your hiring, assessment or placement workflow."],
-]
 
 /** URL is the source of truth for filters; typed search is local and written back after 300ms */
 function useFilters() {
@@ -71,7 +62,6 @@ function useFilters() {
   return {
     category: params.get('category') ?? '',
     interaction: params.get('interaction') ?? '',
-    free: params.get('free') === '1',
     sort: SORT_BY[params.get('sort')] ? params.get('sort') : '',
     query,
     update,
@@ -87,22 +77,9 @@ function useFilters() {
       clearTimeout(timer.current)
       written.current = ''
       setQuery('')
-      update({ category: '', interaction: '', free: '', search: '', sort: '' })
+      update({ category: '', interaction: '', search: '', sort: '' })
     },
   }
-}
-
-function Band() {
-  return (
-    <div className="col-span-full py-32 lg:py-48">
-      <div className="mx-auto flex max-w-[640px] flex-col gap-16">
-        <h2 className="text-h3">
-          Screening, interviews, tracking.<span className="block">Get started.</span>
-        </h2>
-        <EmailForm button="Send it to me" />
-      </div>
-    </div>
-  )
 }
 
 function Empty({ query, onReset }) {
@@ -112,11 +89,10 @@ function Empty({ query, onReset }) {
         <p className="mb-16 text-mono-sm text-foreground-muted">0 results</p>
         <h2 className="text-h3">{query ? `No matches for "${query}".` : 'No features match those filters.'}</h2>
         <p className="mt-16 text-body text-foreground-muted">
-          Try a shorter search or clear the filters.{query && ' If it should exist, tell us - requests steer what ships next.'}
+          Try a shorter search or clear the filters.
         </p>
         <div className="mt-32 flex flex-wrap items-center justify-center gap-24">
           <Button theme="light" size="sm" onClick={onReset}>Reset filters</Button>
-          {query && <ArrowLink href="/roadmap" className="text-body-lg text-foreground-muted">Suggest it on the roadmap</ArrowLink>}
         </div>
       </div>
     </div>
@@ -139,14 +115,13 @@ export function LibraryPage() {
       (i) =>
         (!f.category || i.category === f.category) &&
         (!f.interaction || i.interaction.includes(f.interaction)) &&
-        (!f.free || i.free) &&
         matches(i.slug, tokens),
     )
     return f.sort ? list.sort(SORT_BY[f.sort]) : list
-  }, [f.category, f.interaction, f.free, f.sort, query])
+  }, [f.category, f.interaction, f.sort, query])
 
   // lazy batches of 12, reset on any filter change
-  const filterKey = [f.category, f.interaction, f.free, f.sort, query].join('|')
+  const filterKey = [f.category, f.interaction, f.sort, query].join('|')
   const [batch, setBatch] = useState({ key: filterKey, n: PAGE })
   const limit = batch.key === filterKey ? batch.n : PAGE
   const sentinel = useRef(null)
@@ -187,19 +162,13 @@ export function LibraryPage() {
     className: ready ? 'animate-[tile-in_0.8s_cubic-bezier(0.16,1,0.3,1)_both]' : 'opacity-0',
     style: { animationDelay: `${(i % PAGE) * 0.04}s` },
   })
-  const bandAt = Math.min(8, shown.length) - 1
 
   return (
     <Section theme="dark">
       <div className="wrap pt-128 pb-32 lg:pt-160 lg:pb-64">
-        <div className="grid grid-cols-12 gap-x-24">
-          <div className="col-span-12 lg:col-span-10 lg:col-start-2 lg:text-center">
-            <HeadingWipe as="h1" mode="enter" text={'Hiring features,\nfor every team.'} className="mx-auto max-w-[9.55em] text-h1" />
-            <LineReveal mode="enter" delay={0.2} className="mx-auto mt-32 max-w-[28.5em] text-body-lg text-foreground-muted">
-              AI hiring, assessment and career growth features in one platform. Tools for candidates, recruiters and colleges - resume building, screening, mock interviews, application tracking. Start where you need.
-            </LineReveal>
-          </div>
-        </div>
+        <PageHeader title={'Hiring features,\nfor every team.'}>
+          AI hiring, assessment and career growth features in one platform. Tools for candidates, recruiters and colleges - resume building, screening, mock interviews, application tracking. Start where you need.
+        </PageHeader>
       </div>
 
       <div>
@@ -211,12 +180,9 @@ export function LibraryPage() {
           ) : (
             <div key={replayKey} className={clsx('mt-24 grid grid-cols-1 sm:grid-cols-2', view === 'grid' ? 'gap-24 lg:grid-cols-4' : 'gap-32')}>
               {shown.map((item, i) => (
-                <Fragment key={item.slug}>
-                  <div {...tile(i)}>
+                <div key={item.slug} {...tile(i)}>
                     <MediaCard item={item} />
                   </div>
-                  {i === bandAt && <Band />}
-                </Fragment>
               ))}
             </div>
           )}
@@ -230,7 +196,6 @@ export function LibraryPage() {
             { key: 'category', label: 'All categories', icon: FunnelIcon, options: CATEGORY_OPTIONS, value: f.category, onChange: (v) => f.update({ category: v }) },
             { key: 'interaction', label: 'Any interaction', icon: CursorClickIcon, options: interactions, value: f.interaction, onChange: (v) => f.update({ interaction: v }) },
           ]}
-          toggle={{ label: 'Core', count: FREE_COUNT, value: f.free, onChange: (v) => f.update({ free: v ? '1' : '' }) }}
           search={{ value: f.query, onChange: f.search, placeholder: 'Search features...' }}
           sort={{ value: f.sort, options: SORTS, onChange: (v) => f.update({ sort: v }) }}
           view={{ value: view, options: VIEWS, onChange: changeView }}
@@ -238,32 +203,6 @@ export function LibraryPage() {
         />
       </div>
 
-      <div className="wrap py-96 lg:py-128">
-        <div className="grid grid-cols-12 gap-x-24">
-          <div className="col-span-12 lg:col-span-8 lg:col-start-3">
-            <h2 className="text-h4">FAQ</h2>
-            <dl className="mt-8">
-              {FAQ.map(([q, a]) => (
-                <div key={q} className="border-t py-20 first:mt-16">
-                  <dt className="text-body font-medium">{q}</dt>
-                  <dd className="mt-8 max-w-[64ch] text-body-sm text-foreground-reading">{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </div>
-
-      <EndCta
-        title={"Find the feature\nyour hiring team needs."}
-        text="Browse the platform, pick a feature, and start with it in your own workspace."
-        actions={
-          <>
-            <Button href="/pricing">Get KareerGrowth</Button>
-            <Button href="/animations" theme="surface">Browse the platform</Button>
-          </>
-        }
-      />
     </Section>
   )
 }

@@ -2,7 +2,7 @@
 // No statistic is published: every figure reads "--" and the bar/dot shapes are placeholders.
 import { useLayoutEffect, useRef } from 'react'
 import clsx from 'clsx'
-import { FadeUp, TextLink, useReveal } from '../../components'
+import { FadeUp, useReveal } from '../../components'
 import { gsap } from '../../lib/gsap'
 import { reducedMotion } from '../../lib/motion'
 import { Btn, Facts, Ground, GroundHero } from './shared'
@@ -220,10 +220,9 @@ export function StateOfWebPage() {
 
             <aside className="flex flex-col items-start gap-12 bg-foreground/4 p-24">
               <p className="text-body font-medium">Hiring and placements, connected.</p>
-              <p className="text-body-sm text-foreground-reading">KareerGrowth is one platform for candidates, recruiters and colleges. Price to be confirmed.</p>
+              <p className="text-body-sm text-foreground-reading">KareerGrowth is one platform for candidates, recruiters and colleges.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-24 gap-y-12">
-                <Btn href="/animations" size="sm">Explore features</Btn>
-                <TextLink href="/pricing" className="text-body-sm">See plans</TextLink>
+                <Btn href="/products" size="sm">Explore features</Btn>
               </div>
             </aside>
           </article>

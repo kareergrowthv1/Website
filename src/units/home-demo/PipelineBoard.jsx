@@ -274,7 +274,7 @@ export function PipelineBoard() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-80 [background-image:linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_45%,#000_30%,transparent_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-120 left-1/2 -z-10 h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]" />
 
-      <Container className="flex w-full flex-col gap-20 lg:gap-14 lg:pt-[calc(var(--header-h)+var(--banner-h)+8px)] lg:pb-16 lg:[@media(min-height:900px)]:gap-24">
+      <Container className="flex w-full flex-col gap-20 lg:gap-14 lg:pt-[calc(var(--header-h)+8px)] lg:pb-16 lg:[@media(min-height:900px)]:gap-24">
         <div className="flex flex-col gap-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex max-w-[640px] flex-col gap-8">
             <p className="flex items-center gap-8 text-[12px] font-medium tracking-[0.14em] text-brand uppercase"><Sparkle size={14} weight="fill" aria-hidden="true" />Try the pipeline</p>
@@ -391,7 +391,6 @@ export function PipelineBoard() {
           </div>
           <div className="flex flex-wrap items-center gap-12">
             <Button href="/contact">Book a demo</Button>
-            <Button href="/pricing" theme="surface">See pricing</Button>
           </div>
         </div>
         <p role="status" aria-live="polite" className="sr-only">{live}</p>

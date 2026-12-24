@@ -1,20 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { CaretRight } from '@phosphor-icons/react'
 import clsx from 'clsx'
-import { BrandLogo, Button, FadeUp, HeadingWipe, Section, Segmented } from '../../components'
+import { BrandLogo, HeadingWipe, Section, Segmented } from '../../components'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { reducedMotion, useInView } from '../../lib/motion'
-import { agentQuote } from '../../data/testimonials'
-import { Orb } from './Orb'
 
 const AGENTS = [
-  { value: 'claude', label: 'LinkedIn', logo: 'claude-code', action: 'View LinkedIn', text: 'Publish roles directly from KareerGrowth to your LinkedIn company page. No copy-paste, no formatting rework.' },
-  { value: 'cursor', label: 'Slack', logo: 'cursor', action: 'Add to Slack', text: 'Configurable Slack notifications trigger on every candidate milestone: apply, assess, shortlist, offer.' },
-  { value: 'vscode', label: 'Calendar', logo: 'vscode', action: 'Add calendar', text: 'Interview dates can be synced directly to Google Calendar or Outlook with one click, including joining links if the interview is virtual.' },
+  { value: 'claude', label: 'LinkedIn', logo: 'claude-code', text: 'Publish roles directly from KareerGrowth to your LinkedIn company page. No copy-paste, no formatting rework.' },
+  { value: 'cursor', label: 'Slack', logo: 'cursor', text: 'Configurable Slack notifications trigger on every candidate milestone: apply, assess, shortlist, offer.' },
+  { value: 'vscode', label: 'Calendar', logo: 'vscode', text: 'Interview dates can be synced directly to Google Calendar or Outlook with one click, including joining links if the interview is virtual.' },
 ]
-// no real setup command exists for these tabs
-const PLACEHOLDER = '# Placeholder, not a real setup command'
-
 const OPTIONS = AGENTS.map((a) => ({ value: a.value, label: a.label, icon: <BrandLogo name={a.logo} title="" className="size-14" /> }))
 
 export function AgenticSection() {
@@ -27,7 +22,6 @@ export function AgenticSection() {
   const timer = useRef(null)
   // turn counts net steps so the orbit always takes the short way round
   const [{ active, turn }, setState] = useState({ active: 0, turn: 0 })
-  const [copied, setCopied] = useState(false)
   const inView = useInView(root, '0px')
 
   const select = (next) =>
@@ -64,7 +58,6 @@ export function AgenticSection() {
         else gsap.to(el, { autoAlpha: 0, y: -8, duration: instant || !el.dataset.shown ? 0 : 0.25, overwrite: true })
         el.dataset.shown = i === active ? '1' : ''
       })
-      setCopied(false)
     },
     { dependencies: [active, turn] },
   )
@@ -79,8 +72,6 @@ export function AgenticSection() {
   useEffect(() => {
     timer.current?.paused(!inView)
   }, [inView, active])
-
-  const copy = () => navigator.clipboard?.writeText(PLACEHOLDER).then(() => setCopied(true), () => {})
 
   return (
     <Section theme="dark" className="overflow-hidden py-64 lg:py-160">
@@ -119,33 +110,13 @@ export function AgenticSection() {
                   ref={(el) => (panels.current[i] = el)}
                   aria-hidden={i !== active}
                   inert={i !== active}
-                  className={clsx('col-start-1 row-start-1 flex flex-col items-start gap-24', i !== 0 && 'invisible opacity-0')}
+                  className={clsx('col-start-1 row-start-1 flex flex-col items-start', i !== 0 && 'invisible opacity-0')}
                 >
                   <p className="text-body-lg text-foreground-muted">{a.text}</p>
-                  <Button
-                    theme="surface"
-                    size="sm"
-                    onClick={i === 0 ? copy : undefined}
-                    title={i === 0 ? 'Local replica: copies a placeholder, not a real command' : 'Local replica: this button does nothing'}
-                  >
-                    {i === 0 && copied ? 'Copied placeholder' : a.action}
-                  </Button>
                 </div>
               ))}
             </div>
 
-            <FadeUp as="figure" className="mt-64 flex w-full max-w-[544px] flex-col gap-24 lg:mt-80">
-              <blockquote className="text-body-lg text-foreground-reading">{agentQuote.quote}</blockquote>
-              <figcaption className="flex items-center gap-16">
-                <a href={agentQuote.href} target="_blank" rel="noreferrer" aria-label="Customer company" className="flex size-40 shrink-0 items-center justify-center transition-opacity duration-300 ease-expo-out hover:opacity-70">
-                  <BrandLogo name={agentQuote.logo} title="" className="h-32" />
-                </a>
-                <div className="flex flex-col gap-2">
-                  <span className="text-body-sm font-medium">{agentQuote.name}</span>
-                  <span className="text-body-sm text-foreground-muted">{agentQuote.role}</span>
-                </div>
-              </figcaption>
-            </FadeUp>
           </div>
         </div>
 
@@ -154,7 +125,7 @@ export function AgenticSection() {
             <circle cx="50" cy="50" r="50" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           </svg>
           <span aria-hidden="true" className="absolute top-0 left-1/2 size-8 -translate-1/2 bg-brand" />
-          <Orb tab={active} />
+          <div data-orb-slot data-tab={active} className="absolute inset-[12%] rounded-full" />
           <div className="absolute top-1/2 left-1/2">
             {AGENTS.map((a, i) => (
               <button

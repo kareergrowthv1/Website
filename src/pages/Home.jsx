@@ -10,13 +10,10 @@ const closers = () => import('../units/closers')
 
 const SECTIONS = [
   ['HomeHero', pick(() => import('../units/home-hero'), 'HomeHero')],
-  ['TryItSection', pick(demo, 'TryItSection')],
   ['ClientReadySection', pick(demo, 'ClientReadySection')],
   ['AgenticSection', pick(agentic, 'AgenticSection')],
   ['JustShippedSection', pick(stacks, 'JustShippedSection')],
-  ['SitesSection', pick(stacks, 'SitesSection')],
   ['TestimonialsSection', pick(agentic, 'TestimonialsSection')],
-  ['PricingSection', pick(() => import('../units/pricing'), 'PricingSection')],
   ['FreePackSection', pick(closers, 'FreePackSection')],
   ['FaqSection', pick(closers, 'FaqSection')],
   ['EndCta', pick(closers, 'EndCta')],

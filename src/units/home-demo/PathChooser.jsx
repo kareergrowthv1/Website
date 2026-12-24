@@ -20,7 +20,6 @@ const PATHS = [
     ],
     benefits: ['Follow a milestone roadmap towards your target role', 'Generate a cover letter for the role you want', 'Share your profile through your own public link'],
     cta: { label: 'Explore candidate tools', href: '/nextjs' },
-    link: { label: 'See pricing', href: '/pricing' },
   },
   {
     id: 'hire',

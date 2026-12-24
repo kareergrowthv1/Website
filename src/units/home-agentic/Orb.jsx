@@ -1,5 +1,6 @@
 // Domain-warped paint sphere, with a CSS gradient underneath when WebGL is unavailable.
-// There is one ball: it waits bottom-right as a chat button and flies into its slot on scroll.
+// There is one ball, mounted once by the app: it waits bottom-right as a chat button on every page
+// and, where a page has a [data-orb-slot], flies into it on scroll.
 import { useEffect, useRef } from 'react'
 import { gsap } from '../../lib/gsap'
 import { reducedMotion } from '../../lib/motion'
@@ -95,12 +96,12 @@ function setup(gl) {
   return Object.fromEntries(['time', 'stir', 'px', 'pan', 'ripples'].map((n) => [n, gl.getUniformLocation(program, n)]))
 }
 
-export function Orb({ tab }) {
-  const host = useRef(null)
+export function Orb({ path }) {
   const api = useRef(null)
 
   useEffect(() => {
-    const slot = host.current
+    let slot = null // the current page's [data-orb-slot], if it has one
+    let tab = null
     // built by hand, not by React: it moves between the slot and <body>
     const ball = document.createElement('button')
     ball.type = 'button'
@@ -173,6 +174,7 @@ export function Orb({ tab }) {
       state.ripples = [...state.ripples, { x, y, at: state.now }].slice(-3)
     }
     api.current = {
+      hangUp: () => call?.stop(),
       tab(i, first) {
         state.target = [i * 3.1, i * 1.7]
         if (still || first) {
@@ -183,13 +185,12 @@ export function Orb({ tab }) {
         state.stirAt = state.now
         ripple(0, 0)
       },
-      ripple,
     }
 
     // full resolution in flight and docked, a tiny buffer while parked
     const resize = () => {
       if (!u) return
-      const size = Math.round(mode === 'parked' ? ball.offsetWidth * Math.min(window.devicePixelRatio, 2) : slot.offsetWidth * Math.min(window.devicePixelRatio, 1.5))
+      const size = Math.round(mode === 'parked' ? ball.offsetWidth * Math.min(window.devicePixelRatio, 2) : (slot?.offsetWidth ?? ball.offsetWidth) * Math.min(window.devicePixelRatio, 1.5))
       if (canvas.width !== size) {
         canvas.width = canvas.height = size
         gl.viewport(0, 0, size, size)
@@ -202,7 +203,7 @@ export function Orb({ tab }) {
       if (next === mode) return
       mode = next
       const docked = next === 'docked'
-      ball.className = `group cursor-pointer rounded-full ${docked ? 'absolute inset-0 size-full' : 'fixed top-0 left-0 z-[280] transition-opacity duration-300'}`
+      ball.className = `group cursor-pointer rounded-full ${docked ? 'absolute inset-0 size-full' : 'fixed top-0 left-0 z-[150] transition-opacity duration-300'}`
       ball.style.cssText = ''
       ball.tabIndex = next === 'parked' ? 0 : -1
       if (next === 'parked') ball.setAttribute('aria-label', 'Voice assistant')
@@ -214,10 +215,22 @@ export function Orb({ tab }) {
 
     // how docked the ball is follows the slot's height on screen: in from below, out over the top
     const place = () => {
-      const box = slot.getBoundingClientRect()
+      const found = document.querySelector('[data-orb-slot]')
+      if (found !== slot) {
+        ro.disconnect()
+        slot = found
+        tab = null
+        if (slot) ro.observe(slot)
+      }
+      if (slot && slot.dataset.tab !== tab) {
+        const first = tab === null
+        tab = slot.dataset.tab
+        api.current.tab(Number(tab), first)
+      }
+      const box = slot?.getBoundingClientRect()
       const vh = window.innerHeight
-      const c = (box.top + box.height / 2) / vh
-      const p = still ? 1 : gsap.utils.clamp(0, 1, Math.min((1.05 - c) / 0.45, (c + 0.05) / 0.45))
+      const c = box ? (box.top + box.height / 2) / vh : 0
+      const p = !box?.height ? 0 : still ? 1 : gsap.utils.clamp(0, 1, Math.min((1.05 - c) / 0.45, (c + 0.05) / 0.45))
       const was = mode
       setMode(p === 0 ? 'parked' : p === 1 ? 'docked' : 'flying')
       if (mode !== 'docked') {
@@ -225,11 +238,14 @@ export function Orb({ tab }) {
         const small = wide ? 60 : 52
         const gap = wide ? 20 : 16
         const x = document.documentElement.clientWidth - gap - small
-        const y = vh - gap - small
+        let y = vh - gap - small
+        // sit above a page's bottom toolbar instead of covering its buttons
+        const bar = document.querySelector('[data-orb-avoid]')?.firstElementChild?.getBoundingClientRect()
+        if (bar && bar.right > x && bar.top < y + small && bar.bottom > y) y = bar.top - 12 - small
         const e = p * p * (3 - 2 * p)
         const mix = gsap.utils.interpolate
-        ball.style.width = ball.style.height = `${mix(small, box.width, e)}px`
-        ball.style.transform = `translate3d(${mix(x, box.left, e)}px, ${mix(y, box.top, e)}px, 0)`
+        ball.style.width = ball.style.height = `${mix(small, box?.width ?? small, e)}px`
+        ball.style.transform = `translate3d(${mix(x, box?.left ?? x, e)}px, ${mix(y, box?.top ?? y, e)}px, 0)`
         ball.style.boxShadow = `0 8px 24px rgb(0 0 0 / ${0.35 * (1 - e)})`
         // phones: step aside for the footer's links
         const footer = !wide && mode === 'parked' && document.querySelector('[data-transition-content] > footer')
@@ -254,11 +270,11 @@ export function Orb({ tab }) {
       paint.append(canvas)
       ball.dataset.gl = 'true'
     }
-    place()
-    if (!still) gsap.ticker.add(place) // reduced motion: no flying, it just stays in the slot
-    run(true)
     const ro = new ResizeObserver(resize)
-    ro.observe(slot)
+    place()
+    gsap.ticker.add(place) // reduced motion: no flying, it just sits in the slot or the corner
+    window.addEventListener('resize', resize)
+    run(true)
     const lost = () => {
       run(false)
       canvas.hidden = true
@@ -267,7 +283,8 @@ export function Orb({ tab }) {
     canvas.addEventListener('webglcontextlost', lost)
 
     return () => {
-      call?.stop() // leaving the page releases the microphone
+      call?.stop()
+      window.removeEventListener('resize', resize)
       run(false)
       gsap.ticker.remove(place)
       ro.disconnect()
@@ -278,11 +295,8 @@ export function Orb({ tab }) {
     }
   }, [])
 
-  const mounted = useRef(null)
-  useEffect(() => {
-    api.current?.tab(tab, mounted.current === null || mounted.current === tab)
-    mounted.current = tab
-  }, [tab])
+  // leaving a page releases the microphone
+  useEffect(() => () => api.current?.hangUp(), [path])
 
-  return <div ref={host} className="absolute inset-[12%] rounded-full" />
+  return null
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import clsx from 'clsx'
-import { Button, FadeUp, HeadingWipe, LineReveal, Section, Segmented } from '../../components'
+import { Button, FadeUp, Section, Segmented, PageHeader } from '../../components'
 import { scrollToTarget } from '../../lib/scroll'
 import { FaqAccordion } from './FaqAccordion'
 import { EndCta } from './EndCta'
@@ -30,12 +30,11 @@ export function FaqPage() {
   const active = useActiveGroup()
   return (
     <>
-      <Section className="pt-144 pb-64 lg:pt-200 lg:pb-96">
-        <div className="wrap flex flex-col items-start gap-24">
-          <HeadingWipe as="h1" mode="enter" text="Questions and answers." className="text-h1" />
-          <LineReveal mode="enter" delay={0.2} className="max-w-[466px] text-body-lg text-foreground-muted">
+      <Section className="pt-128 pb-64 lg:pt-160 lg:pb-96">
+        <div className="wrap">
+          <PageHeader title="Questions and answers.">
             Answers about KareerGrowth: mock interviews, resumes, job search and integrations. If your question is not here, write to us.
-          </LineReveal>
+          </PageHeader>
         </div>
       </Section>
 

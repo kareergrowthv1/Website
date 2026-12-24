@@ -1,5 +1,6 @@
 export { FreePackPage } from './FreePackPage'
 export { ContactPage } from './ContactPage'
+export { CoursePage, CoursesPage } from './CoursesPage'
 export { ChangelogPage } from './ChangelogPage'
-export { RoadmapPage } from './RoadmapPage'
 export { NotFoundPage } from './NotFoundPage'
+export { TeamsPage } from './TeamsPage'

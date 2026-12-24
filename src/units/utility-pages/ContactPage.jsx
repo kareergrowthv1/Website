@@ -5,7 +5,6 @@ import { EndCta } from '../closers'
 const LINKS = [
   ['FAQ', 'Common questions are answered here.', '/faq'],
   ['Help', 'Guides, walkthroughs, requirements.', '/docs'],
-  ['Roadmap', 'Want a feature added? Request it and vote.', '/roadmap'],
 ]
 
 const FIELD =
@@ -66,8 +65,7 @@ export function ContactPage() {
         text="Hiring, assessments, placements and career tools live in one connected platform. Take a look around, or book a live demo."
         actions={
           <>
-            <Button href="/pricing">See the plans</Button>
-            <Button href="/animations" theme="surface">Explore features</Button>
+            <Button href="/products">Explore features</Button>
           </>
         }
       />

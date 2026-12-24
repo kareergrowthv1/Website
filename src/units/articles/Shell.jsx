@@ -8,7 +8,7 @@ import { nav } from './data'
 import { Search } from './Search'
 import { EmailBox } from './Blocks'
 
-const HEADINGS = { patterns: 'Use cases index', compare: 'Integrations', alternatives: 'More tools' }
+const HEADINGS = { patterns: 'Use cases index', compare: 'Integrations', integrations: 'More tools' }
 const LEGAL = 'legal'
 
 /** docs / legal rows: 2px brand bar grows on the active one */
@@ -137,7 +137,7 @@ export function Shell({ kind, current, toc, email, wide, children }) {
     <Section theme="dark" className="min-h-svh pt-88">
       <div className="wrap py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-x-24">
-          <aside className="col-span-12 min-w-0 lg:col-span-2 lg:row-start-1">
+          <aside data-keep-scroll className="col-span-12 min-w-0 lg:col-span-2 lg:row-start-1">
             <div className="lg:hidden">
               <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)} className="flex w-full items-center justify-between border border-foreground/10 bg-surface px-16 py-12 text-body-sm">
                 <span className="truncate text-mono-sm text-foreground-muted">{currentLabel(kind, current)}</span>

@@ -197,9 +197,10 @@ export function FaqAccordion({ items = homeFaq, lock = false }) {
   )
 }
 
-const lines = (text) => text.split('\n').flatMap((line, i) => (i ? [<br key={i} />, line] : [line]))
+// some callers' copy still carries line breaks; the column is wide enough to run it on one line
+const oneLine = (text) => text.replace(/\s*\n\s*/g, ' ')
 
-export function FaqSection({ items = homeFaq, title = 'Questions,\nanswered.', lead = 'The ones people ask before they start.\nThe full list lives on the FAQ page.', button = true }) {
+export function FaqSection({ items = homeFaq, title = 'Questions, answered.', lead = 'The ones people ask before they start. The full list lives on the FAQ page.', button = true }) {
   const more = button && (
     <Button href="/faq" size="sm">
       See all questions
@@ -208,16 +209,16 @@ export function FaqSection({ items = homeFaq, title = 'Questions,\nanswered.', l
   return (
     <Section className="py-64 lg:py-128">
       <div className="wrap grid grid-cols-12 gap-y-64">
-        <div className="col-span-12 lg:col-span-4">
+        <div className="col-span-12 lg:col-span-7 xl:col-span-6">
           <div data-sticky className="flex flex-col items-start gap-24 lg:sticky lg:top-[var(--sticky-top)]">
-            <HeadingWipe text={title} className="text-h2" />
-            <LineReveal key={lead} className="max-w-[360px] text-body text-foreground-muted">
-              {lines(lead)}
+            <HeadingWipe text={oneLine(title)} className="text-h2" />
+            <LineReveal key={lead} className="text-body text-foreground-muted">
+              {oneLine(lead)}
             </LineReveal>
             {more && <div className="mt-8 hidden lg:block">{more}</div>}
           </div>
         </div>
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8">
           <FaqAccordion items={items} lock />
           {more && <div className="mt-32 lg:hidden">{more}</div>}
         </div>

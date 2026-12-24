@@ -163,7 +163,7 @@ export function StackSlider({ items = [] }) {
         <a
           key={`${item.slug}-${i}`}
           ref={(el) => (cards.current[i] = el)}
-          href={item.href || `/animations/${item.slug}`}
+          href={item.href || `/products/${item.slug}`}
           aria-label={item.title}
           draggable={false}
           onClick={(e) => onCardClick(e, i)}

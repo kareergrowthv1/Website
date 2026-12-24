@@ -72,10 +72,6 @@ export function Aside({ item, page }) {
             <MailBox button="Get started" />
             <div className="mt-16 flex w-full flex-col items-center gap-10 border-t border-foreground/10 pt-32">
               <Unlock className="items-center" />
-              <blockquote className="flex flex-col gap-6">
-                <p className="text-body-sm text-foreground-muted">“Customer quote goes here. Replace with an approved quote from a real customer. Replace with an approved quote.”</p>
-                <footer className="text-accent-xs text-foreground-muted">Customer name 1 · Role, Company name</footer>
-              </blockquote>
             </div>
           </div>
         </div>

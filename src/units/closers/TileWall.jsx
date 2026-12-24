@@ -5,10 +5,7 @@ import { gsap } from '../../lib/gsap'
 import { reducedMotion, useInView } from '../../lib/motion'
 import { getItem } from '../../data/items'
 
-const POOL = (
-  'dappled-light hover-index diagonal-gallery preview-menu stacking-cards echo-headline paragraph-indent magnetic-tag-cloud focus-tiles crossover-text split-flap-board ' +
-  'pricing ascii-overlay feature-dialog curtain-slider scale-slider image-fly-in multi-level-drawer-menu dual-scramble accordion text-reveal'
-).split(' ')
+const POOL = 'focus-text scatter-cluster zoom-through-text paragraph-indent project-wheel crossover-text preview-menu text-underline rainbow-button mask-slider bubble-tabs accordion depth-stack card-fan step-wipe circular-slider dappled-light image-fly-in magnetic-button rising-stats scroll-mesh-bend'.split(' ')
 const SPEED = [25, 18, 26, 14, 30, 20, 24, 16, 28, 22, 17] // px per second
 const FACTOR = [0.18, 0.12, 0.22, 0.08, 0.3, 0.16, 0.26, 0.1, 0.2, 0.14, 0.24] // of scrollY
 const PERIOD = 6 * ((260 * 804) / 1280 + 16)

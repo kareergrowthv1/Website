@@ -389,7 +389,7 @@ function Result({ data, onAgain, canAgain }) {
       </div>
       <div className="flex flex-col gap-8 border-t border-foreground/10 pt-16 sm:flex-row sm:justify-end">
         {canAgain && <button type="button" onClick={onAgain} className={clsx(GHOST, 'h-44')}>Check another resume</button>}
-        <a href="/pricing" className={clsx(BTN, 'h-44')}>Sign up free<ArrowRight size={16} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-2 motion-reduce:transition-none" /></a>
+        <a href="https://candidate.kareergrowth.com/login" className={clsx(BTN, 'h-44')}>Get started<ArrowRight size={16} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-2 motion-reduce:transition-none" /></a>
       </div>
     </div>
   )

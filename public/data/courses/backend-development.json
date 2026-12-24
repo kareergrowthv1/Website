@@ -1,0 +1,106 @@
+{
+  "id": "backend-development",
+  "title": "Backend Development",
+  "description": "Build APIs with Node.js and Express, work with MongoDB and SQL basics, and add login, security and hosting.",
+  "about": "This course covers the server side of a web application. You start with JavaScript and Git, use Node.js and Express to build REST APIs, store data in MongoDB with some SQL basics, and add login and security. You build a notes app API, a login system, a blog backend and an online store backend.",
+  "learn": [
+    "JavaScript: functions, arrays, objects, async/await and error handling",
+    "Git and GitHub: save your code and keep track of changes",
+    "Node.js and Express: servers, routes, middleware and MVC folder structure",
+    "REST APIs: GET, POST, PUT, PATCH, DELETE, data validation, pagination and testing with Postman",
+    "Databases: MongoDB with Mongoose, and SQL basics",
+    "Login and security: signup, login, password hashing with bcrypt, JWT and user roles",
+    "Real features and hosting: image upload, emails, Razorpay in test mode, API documentation and hosting"
+  ],
+  "modules": [
+    {
+      "name": "JavaScript basics",
+      "topics": [
+        "Variables, data types, operators",
+        "Conditions, loops, functions",
+        "Strings, arrays, objects"
+      ]
+    },
+    {
+      "name": "Modern JavaScript and Git",
+      "topics": [
+        "Arrow functions, destructuring, modules",
+        "Promises, async/await, error handling",
+        "Git commands, GitHub"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "topics": [
+        "How servers and HTTP work",
+        "npm, packages, file system",
+        "Events, environment variables",
+        "Creating your first server"
+      ]
+    },
+    {
+      "name": "Express.js",
+      "topics": [
+        "Routes, requests, responses",
+        "Middleware, error handling",
+        "MVC folder structure"
+      ]
+    },
+    {
+      "name": "REST APIs",
+      "topics": [
+        "GET, POST, PUT, PATCH, DELETE",
+        "Status codes, data validation",
+        "Search, filter, sorting, pagination",
+        "Testing with Postman"
+      ]
+    },
+    {
+      "name": "Databases",
+      "topics": [
+        "MongoDB, Compass, Atlas",
+        "Add, find, update, delete",
+        "Mongoose schemas and models",
+        "Relationships, indexing, aggregation",
+        "SQL basics"
+      ]
+    },
+    {
+      "name": "Login and security",
+      "topics": [
+        "Signup, login, logout",
+        "Password hashing with bcrypt",
+        "JWT, cookies, protected routes",
+        "User and admin roles",
+        "CORS, rate limiting"
+      ]
+    },
+    {
+      "name": "Real features and hosting",
+      "topics": [
+        "Image upload, sending emails",
+        "Razorpay in test mode",
+        "API documentation",
+        "Hosting and final project"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Notes app API",
+      "summary": "add, edit and delete notes"
+    },
+    {
+      "name": "Login system",
+      "summary": "signup, login and user roles"
+    },
+    {
+      "name": "Blog backend",
+      "summary": "posts, comments and images"
+    },
+    {
+      "name": "Online store backend",
+      "summary": "products, cart, orders and test payments"
+    }
+  ]
+}

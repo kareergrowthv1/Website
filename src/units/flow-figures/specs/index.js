@@ -10,6 +10,7 @@ import placements, { redirects as placementsRedirects } from './placements.js'
 import integrations, { redirects as integrationsRedirects } from './integrations.js'
 import analytics, { redirects as analyticsRedirects } from './analytics.js'
 import aiCalling, { redirects as aiCallingRedirects } from './ai-calling.js'
+import consolidated from './consolidated.js'
 
 export const SPECS = {
   ...screening,
@@ -26,7 +27,7 @@ export const SPECS = {
 }
 
 /** removed duplicate slug -> kept slug, served by ComponentPage / GuidePage as <Navigate replace> */
-export const REDIRECTS = {
+const EARLIER = {
   ...screeningRedirects,
   // ...jobSearchRedirects,
   ...jobSearchRedirects,
@@ -38,6 +39,11 @@ export const REDIRECTS = {
   ...integrationsRedirects,
   ...analyticsRedirects,
   ...aiCallingRedirects,
+}
+// earlier redirects follow their target if it has since been merged
+export const REDIRECTS = {
+  ...Object.fromEntries(Object.entries(EARLIER).map(([from, to]) => [from, consolidated[to] ?? to])),
+  ...consolidated,
 }
 
 export const getSpec = (slug) => SPECS[slug]

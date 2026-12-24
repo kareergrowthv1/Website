@@ -44,4 +44,3 @@ function parse() {
 }
 
 export const entries = parse()
-export const updated = 'date to be confirmed'

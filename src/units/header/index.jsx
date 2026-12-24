@@ -1,35 +1,17 @@
-// Regional banner (home and pricing) + fixed header, mega menu and mobile menu.
+// Fixed header, mega menu and mobile menu.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import clsx from 'clsx'
 import { Button, Logo, NavLink, RollLabel } from '../../components'
-import { lockScroll, scrollToTarget } from '../../lib/scroll'
+import { lockScroll } from '../../lib/scroll'
 import { useMega } from './Mega'
 import { MobileMenu } from './MobileMenu'
 import { NAV } from './data'
 import './header.css'
 
-function Banner({ ref, theme, onClick }) {
-  return (
-    <div ref={ref} data-theme={theme} className="relative z-[301] flex flex-wrap items-center justify-center gap-x-16 gap-y-4 px-16 py-10 text-center">
-      <p className="flex items-center gap-10 text-mono-sm">
-        <img src="/media/img/flagcdn.com_w40_in.png" alt="" width="20" height="15" className="h-15 w-20 border border-foreground/10 object-cover" />
-        Focus on your next hire.
-      </p>
-      <p className="text-body-sm text-foreground-muted">We'll handle the recruitment friction for recruiters, colleges and candidates.</p>
-      <button type="button" onClick={onClick} className="text-mono-sm underline underline-offset-4 transition-colors duration-300 hover:text-brand">
-        Discover our product
-      </button>
-    </div>
-  )
-}
-
 export function Header() {
   const { pathname, search } = useLocation()
-  const strip = { '/': 'light', '/pricing': 'dark' }[pathname] // banner theme, if the route has one
   const logoOnly = pathname === '/free-pack' || pathname === '/starter-pack'
-  const header = useRef(null)
-  const banner = useRef(null)
   const nav = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -76,15 +58,13 @@ export function Header() {
   }
   useEffect(() => cancel, [])
 
-  // --banner-h, header top, state, hide on scroll, theme of the section under the bar
+  // state, hide on scroll, theme of the section under the bar
   useLayoutEffect(() => {
     const root = document.documentElement
     let last = window.scrollY
     let hide = false
     const update = () => {
       const y = window.scrollY
-      const top = Math.max(0, (banner.current?.offsetHeight || 0) - y)
-      header.current.style.top = `${top}px`
       setScrolled(y > 50)
       if (y <= 120 || y < last || mobileRef.current) hide = false
       else if (y > last) hide = true
@@ -92,7 +72,7 @@ export function Header() {
       last = y
       setHidden(hide)
       root.classList.toggle('header-hidden', hide)
-      const mid = top + (y > 50 ? 16 : 0) + 36
+      const mid = (y > 50 ? 16 : 0) + 36
       let next = 'dark'
       for (const el of document.querySelectorAll('main [data-theme]')) {
         const r = el.getBoundingClientRect()
@@ -100,21 +80,15 @@ export function Header() {
       }
       setTheme(next)
     }
-    const measure = () => {
-      root.style.setProperty('--banner-h', `${banner.current?.offsetHeight || 0}px`)
-      update()
-    }
-    // body resizes when lazy pages arrive; the banner when it rewraps
-    const ro = new ResizeObserver(measure)
+    // body resizes when lazy pages arrive
+    const ro = new ResizeObserver(update)
     ro.observe(document.body)
-    if (banner.current) ro.observe(banner.current)
     window.addEventListener('scroll', update, { passive: true })
-    measure()
+    update()
     return () => {
       ro.disconnect()
       window.removeEventListener('scroll', update)
       root.classList.remove('header-hidden')
-      root.style.setProperty('--banner-h', '0px')
     }
   }, [pathname, close])
 
@@ -152,30 +126,17 @@ export function Header() {
 
   return (
     <>
-      {strip && (
-        <Banner
-          ref={banner}
-          theme={strip}
-          onClick={() => {
-            setMobile(false)
-            // a number, so the section's own scroll-margin is not added on top
-            const el = document.getElementById('pricing')
-            if (el) scrollToTarget(el.getBoundingClientRect().top + window.scrollY - 96)
-          }}
-        />
-      )}
       <div aria-hidden="true" onClick={() => setMobile(false)} className={clsx('fixed inset-0 z-[290] bg-black/60 transition-opacity duration-300 ease-expo-out lg:hidden', mobile ? 'opacity-100' : 'pointer-events-none opacity-0')} />
       {mega.scrim}
       <header
-        ref={header}
         data-theme={theme}
         data-pad-state={state}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && close()}
-        className={clsx('hd fixed inset-x-0 z-[300]', hidden && !mobile && 'is-hidden', still && 'no-trans')}
+        className={clsx('hd fixed inset-x-0 top-0 z-[300]', hidden && !mobile && 'is-hidden', still && 'no-trans')}
       >
-        <div className={clsx('hd-bar flex items-center justify-between lg:grid lg:grid-cols-12 lg:gap-x-16', state !== 'top' && 'bg-surface')}>
-          <Logo className="justify-self-start lg:col-span-3" />
-          <nav ref={nav} aria-label="Main" onPointerMove={track} onPointerEnter={cancel} onPointerLeave={leave} className={clsx('relative hidden h-full justify-center lg:col-span-4 lg:col-start-5 lg:flex', logoOnly && 'invisible')}>
+        <div className={clsx('hd-bar flex items-center justify-between gap-16', state !== 'top' && 'bg-surface')}>
+          <Logo className="shrink-0" />
+          <nav ref={nav} aria-label="Main" onPointerMove={track} onPointerEnter={cancel} onPointerLeave={leave} className={clsx('relative hidden h-full justify-center lg:flex', logoOnly && 'invisible')}>
             {NAV.map((item) => (
               <div key={item.label} className="relative h-full">
                 <NavLink
@@ -204,7 +165,7 @@ export function Header() {
               </div>
             ))}
           </nav>
-          <div className={clsx('hidden items-center justify-end gap-20 lg:col-span-3 lg:col-start-10 lg:flex', logoOnly && 'invisible')}>
+          <div className={clsx('hidden items-center justify-end gap-20 lg:flex', logoOnly && 'invisible')}>
             <a href="https://candidate.kareergrowth.com/login" className="roll-host text-mono text-foreground-muted transition-[scale,color] duration-300 ease-back-out hover:text-foreground">
               <span className="nav-chip">
                 <RollLabel>Login</RollLabel>

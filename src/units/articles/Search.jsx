@@ -12,7 +12,7 @@ const INDEX = [
   ['Research', nav.learn.flatMap((g) => g.items)],
   ['Use cases', nav.patterns],
   ['Integrations', nav.compare],
-  ['More tools', nav.alternatives],
+  ['More tools', nav.integrations],
 ].flatMap(([group, items]) => items.map(([title, href]) => ({ group, title, href })))
 
 export function Search({ onClose }) {

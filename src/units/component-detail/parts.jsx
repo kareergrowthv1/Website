@@ -9,7 +9,7 @@ export function Guides({ slug }) {
       <span className="self-start text-accent-2xs text-foreground-muted">Guides</span>
       <div className="flex border border-foreground/10 bg-foreground/4">
         {FRAMEWORKS.map((f) => (
-          <a key={f.id} href={`/animations/${slug}/${f.id}`} aria-label={`${f.label} guide`} title={`${f.label} guide`} className="flex h-28 w-36 items-center justify-center border-l border-foreground/10 text-foreground-muted transition-colors duration-400 ease-expo-out first:border-l-0 hover:bg-foreground/10 hover:text-foreground">
+          <a key={f.id} href={`/products/${slug}/${f.id}`} aria-label={`${f.label} guide`} title={`${f.label} guide`} className="flex h-28 w-36 items-center justify-center border-l border-foreground/10 text-foreground-muted transition-colors duration-400 ease-expo-out first:border-l-0 hover:bg-foreground/10 hover:text-foreground">
             <BrandLogo name={f.logo} title={f.label} className="h-12" />
           </a>
         ))}
@@ -67,7 +67,6 @@ export function Toggle({ label }) {
 
 export const Unlock = ({ className }) => (
   <div className={clsx('flex flex-col gap-10', className)}>
-    <Button theme="surface" size="xs">Unlock everything - --/mo</Button>
-    <p className="text-accent-xs text-foreground-muted">Terms and pricing to be confirmed</p>
+    <Button href="/contact" theme="surface" size="xs">Book a demo</Button>
   </div>
 )

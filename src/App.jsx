@@ -8,6 +8,7 @@ import { routes } from './routes'
 
 const Header = lazy(() => import('./units/header').then((m) => ({ default: m.Header })))
 const Footer = lazy(() => import('./units/footer').then((m) => ({ default: m.Footer })))
+const Orb = lazy(() => import('./units/home-agentic/Orb').then((m) => ({ default: m.Orb })))
 const Preview = lazy(() => import('./preview/Preview'))
 
 let booted = false
@@ -22,7 +23,9 @@ function Boot() {
 
 function Site() {
   const location = useLocation()
-  const bare = matchRoutes(routes, location)?.[0].route.bare
+  const { bare, shell } = matchRoutes(routes, location)?.[0].route ?? {}
+  // pages sharing a shell keep it mounted; every other page remounts on navigation
+  const pageKey = shell ?? location.pathname
   const chrome = (name, node) => (
     <ErrorBoundary name={name}>
       <Suspense fallback={null}>{node}</Suspense>
@@ -32,7 +35,7 @@ function Site() {
     <>
       {!bare && chrome('header', <Header />)}
       <div data-transition-content>
-        <ErrorBoundary key={location.pathname} name={location.pathname}>
+        <ErrorBoundary key={pageKey} name={location.pathname}>
           <Suspense fallback={<div className="min-h-svh" />}>
             <main>
               <Routes>
@@ -47,6 +50,7 @@ function Site() {
         </ErrorBoundary>
         {!bare && chrome('footer', <Footer />)}
       </div>
+      {chrome('assistant', <Orb path={location.pathname} />)}
       <PageTransition />
     </>
   )

@@ -3,13 +3,12 @@ import { useState } from 'react'
 import clsx from 'clsx'
 import {
   BookOpenIcon, BookmarkSimpleIcon, CopyIcon, CubeIcon, DiscordLogoIcon, FileCodeIcon, FilesIcon,
-  GearIcon, GraduationCapIcon, LightbulbIcon, MagnifyingGlassIcon, PlugsIcon, QuestionIcon, RocketLaunchIcon, SlidersHorizontalIcon, SquaresFourIcon, TerminalWindowIcon,
+  GearIcon, GraduationCapIcon, MagnifyingGlassIcon, PlugsIcon, QuestionIcon, RocketLaunchIcon, SlidersHorizontalIcon, SquaresFourIcon, TerminalWindowIcon,
 } from '@phosphor-icons/react'
 import { BrandLogo, CodeBlock, FadeUp, LazyVideo, LineReveal, LogoMark, Section, TextLink } from '../../components'
 import { items } from '../../data/items'
 import { homeFaq } from '../../data/faq'
 import { TryItSection } from '../home-demo'
-import { LibraryVsKit } from '../pricing'
 import { EndCta, FaqSection } from '../closers'
 import { MediaCard } from '../library'
 import copy from './copy.json'
@@ -18,10 +17,10 @@ import { Band, Btn, GroundHero, ProblemRows, SLIM_CODE, SectionHead, SliderBand,
 /* ---------- platform ---------- */
 
 const NAV = [
-  ['Platform', [['Features', SquaresFourIcon, '/animations'], ['Saved', BookmarkSimpleIcon, '/animations'], ['Teams', CubeIcon, '/kits'], ['Roadmap', LightbulbIcon, '/roadmap']]],
+  ['Platform', [['Features', SquaresFourIcon, '/products'], ['Saved', BookmarkSimpleIcon, '/products'], ['Teams', CubeIcon, '/teams']]],
   ['Support', [['Help center', BookOpenIcon, '/docs'], ['Integrations', PlugsIcon, '/docs/guides/mcp'], ['Research', GraduationCapIcon, '/learn'], ['Help & Support', QuestionIcon, '/faq'], ['Settings', GearIcon, '/platform'], ['Contact', DiscordLogoIcon, '/contact']]],
 ]
-const MOCK = ['gooey-preloader', 'shape-reveal', 'bubble-tabs', 'card-transition', 'word-stream', 'wipe-transition', 'bend-slider', 'edge-carousel', 'split-reveal']
+const MOCK = ['dappled-light', 'preview-menu', 'bubble-tabs', 'card-transition', 'word-stream', 'wipe-transition', 'text-underline', 'focus-tiles', 'split-reveal']
 
 function AppMock() {
   return (
@@ -49,13 +48,6 @@ function AppMock() {
                   })}
                 </div>
               ))}
-              <div className="mt-auto flex items-center gap-8 border-t border-foreground/10 px-4 pt-16 pb-4">
-                <span className="flex size-28 items-center justify-center rounded-full bg-foreground/10 text-mono-sm text-foreground-muted">CN</span>
-                <span className="flex flex-col text-[14px] leading-20">
-                  Customer name 1
-                  <span className="text-mono-sm text-foreground-muted">Candidate</span>
-                </span>
-              </div>
             </nav>
           </aside>
           <div className="flex min-w-0 flex-1 flex-col">
@@ -131,7 +123,7 @@ export function PlatformPage() {
         fixed
         title="Screen it. Test it. Hire it."
         body="One connected AI platform for hiring, placements and careers: candidates, recruiters and colleges."
-        actions={<>{access}<Btn href="/animations" theme="surface">Explore features</Btn></>}
+        actions={<>{access}<Btn href="/products" theme="surface">Explore features</Btn></>}
       >
         <AppMock />
       </GroundHero>
@@ -187,7 +179,6 @@ export function PlatformPage() {
         </div>
       </Section>
 
-      <LibraryVsKit />
       <EndCta />
     </>
   )
@@ -228,7 +219,7 @@ export default function Page() {
 }
 
 const STEP_ICONS = [TerminalWindowIcon, FilesIcon, FileCodeIcon, SlidersHorizontalIcon]
-const SHIPPED = ['gooey-preloader', 'shape-reveal', 'bubble-tabs', 'card-transition', 'word-stream', 'wipe-transition', 'bend-slider', 'edge-carousel', 'split-reveal', 'section-stack', 'color-shift', 'mask-slider', 'focus-tiles', 'depth-stack', 'image-handoff', 'shape-stretch', 'morph-gap', 'horizon-gradient', 'condensation', 'card-expand']
+const SHIPPED = ['focus-text', 'scatter-cluster', 'zoom-through-text', 'paragraph-indent', 'project-wheel', 'crossover-text', 'preview-menu', 'text-underline', 'rainbow-button', 'mask-slider', 'bubble-tabs', 'accordion', 'depth-stack', 'card-fan', 'step-wipe', 'circular-slider', 'dappled-light', 'image-fly-in', 'magnetic-button', 'rising-stats']
 const FREE_Q = homeFaq[6] // the "free version" question of the home FAQ
 
 export function FrameworkPage({ framework = 'nextjs' }) {
@@ -239,13 +230,13 @@ export function FrameworkPage({ framework = 'nextjs' }) {
   return (
     // key: the three routes share this component; reveals must start over on each
     <div key={framework}>
-      <GroundHero tone="violet" title={page.title} body={t.hero.body} actions={<>{access}<Btn href="/animations" theme="surface">{common.secondary}</Btn></>}>
+      <GroundHero tone="violet" title={page.title} body={t.hero.body} actions={<>{access}<Btn href="/products" theme="surface">{common.secondary}</Btn></>}>
         <div className="flex w-full items-center justify-center gap-24">
           <FadeUp mode="enter" delay={0.45} className="w-560 max-w-full min-w-0">
             <CodeBlock filename={page.file} code={page.code} className={clsx('bg-background', WRAP_CODE, SLIM_CODE)} />
           </FadeUp>
           <FadeUp mode="enter" delay={0.55} className="hidden w-300 shrink-0 lg:block">
-            <MediaCard item={itemsFor(['circular-slider'])[0]} href={`/animations/circular-slider/${page.guide}`} />
+            <MediaCard item={itemsFor(['circular-slider'])[0]} href={`/products/circular-slider/${page.guide}`} />
           </FadeUp>
         </div>
       </GroundHero>
@@ -284,7 +275,7 @@ export function PageTransitionsPage() {
   const access = <Btn href="/contact">Book a demo</Btn>
   return (
     <>
-      <GroundHero tone="violet" title={'Integrations for jobs,\nchat and calendars.'} body={t.hero.body} actions={<>{access}<Btn href="/animations?category=transition" theme="surface">{t.hero.browse}</Btn></>}>
+      <GroundHero tone="violet" title={'Integrations for jobs,\nchat and calendars.'} body={t.hero.body} actions={<>{access}<Btn href="/products?category=transition" theme="surface">{t.hero.browse}</Btn></>}>
         <div className="flex w-full items-stretch justify-center gap-24">
           <FadeUp mode="enter" delay={0.45} className="w-560 max-w-full min-w-0">
             <CodeBlock filename="app/integrations.js" code={MOUNT} className={clsx('h-full bg-background', WRAP_CODE, SLIM_CODE)} />

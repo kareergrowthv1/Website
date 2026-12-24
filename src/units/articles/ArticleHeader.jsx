@@ -81,13 +81,6 @@ function CopyPage({ data, menu, path }) {
 
 /* ---- integration pages: the tool next to KareerGrowth ---- */
 const LOGOS = nav.logos
-/** text placeholder in place of a partner logo */
-const monogram = (name) => {
-  const [a, b] = name.split(/[ .]+/)
-  const letters = (b && b !== 'com' ? a[0] + b[0] : a.slice(0, 2)).toUpperCase()
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><text x="48" y="62" font-family="sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111">${letters}</text></svg>`)}`
-}
-
 function Versus({ logos, path }) {
   const at = LOGOS.findIndex((l) => l.href === path)
   const around = (offset) => LOGOS[(at + offset + LOGOS.length * 2) % LOGOS.length]
@@ -96,7 +89,7 @@ function Versus({ logos, path }) {
       const l = around(o)
       return (
         <a key={o} href={l.href} aria-label={l.title} className="flex size-56 shrink-0 items-center justify-center bg-white opacity-[var(--fade)] lg:size-64 transition-opacity duration-300 hover:opacity-100" style={{ '--fade': 0.55 - Math.abs(o) * 0.06 }}>
-          <img src={monogram(l.title)} alt="" className="max-h-1/2 max-w-1/2 object-contain grayscale" />
+          <img src={l.img} alt="" className="max-h-3/4 max-w-[80%] object-contain" />
         </a>
       )
     })
@@ -105,8 +98,8 @@ function Versus({ logos, path }) {
       <div className="flex items-center justify-center gap-12 [mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] lg:gap-16">
         {side(-1)}
         <div className="flex items-center gap-16 px-4 lg:gap-24 lg:px-8">
-          <span className="flex size-88 shrink-0 items-center justify-center bg-white opacity-55 lg:size-112">
-            <img src={logos.cur} alt={logos.name} className="max-h-1/2 max-w-1/2 object-contain grayscale" />
+          <span className="flex size-88 shrink-0 items-center justify-center bg-white lg:size-112">
+            <img src={logos.cur} alt={logos.name} className="max-h-3/4 max-w-[80%] object-contain" />
           </span>
           <span className="text-body text-foreground-muted">+</span>
           <span className="flex size-88 shrink-0 items-center justify-center bg-white text-ink lg:size-112">
@@ -143,7 +136,7 @@ function Facts({ facts, grid }) {
 export function ArticleHeader({ data, path }) {
   const h = data.head
   const media = h.picker || h.fig || h.card
-  const listed = nav.alternatives.some((a) => a[1] === path)
+  const listed = nav.integrations.some((a) => a[1] === path)
   return (
     <header className="flex min-w-0 flex-col">
       <div className="flex items-center justify-between gap-16">
@@ -168,8 +161,7 @@ export function ArticleHeader({ data, path }) {
           {h.lead && <p className={clsx('mt-16 text-body break-words text-foreground-reading', !h.logos && 'max-w-[64ch]')}><Inline c={h.lead} /></p>}
           {h.actions && (
             <div className="mt-24 flex flex-wrap items-center gap-x-24 gap-y-12">
-              <Button href="/animations" size="sm">Explore the product</Button>
-              <a href="/pricing" className="text-link text-body-sm">See pricing</a>
+              <Button href="/products" size="sm">Explore the product</Button>
             </div>
           )}
           {h.facts && <Facts facts={h.facts} grid={h.factsGrid} />}

@@ -11,14 +11,14 @@ const COLUMNS = [
   ['Product', [
     ['Product overview', '/platform'], ['Help center', '/docs'], ['Integrations', '/docs/guides/mcp'], ['Research', '/learn'],
     ['Tools', '/tools'], ['Compare', '/compare'], ['Placement Trends', '/state-of-web-animation'],
-    ['Updates', '/changelog'], ['Roadmap', '/roadmap'], ['Pricing', '/pricing'], ['FAQs', '/faq'], ['Partner Program', '/affiliate'],
+    ['Updates', '/changelog'], ['FAQs', '/faq'], ['Partner Program', '/affiliate'],
   ]],
   ['Platform', [
-    ['All features', '/animations'],
+    ['Products', '/products'],
     ...[
       ['Screening', 'button'], ['AI calling', 'ai-calling'], ['Job search', 'scroll'], ['Candidate tools', 'ui-component'], ['Interviews', 'experimental'], ['Trust & safety', 'shader'],
       ['Tracking', 'menu'], ['Placements', 'section'], ['Integrations', 'transition'], ['Analytics', 'section-transition'],
-    ].map(([label, slug]) => [label, `/animations?category=${slug}`]),
+    ].map(([label, slug]) => [label, `/products?category=${slug}`]),
     ['Stories', '/showcase'],
   ]],
   ['Solutions', [['For Recruiters', '/vue'], ['For Colleges', '/nuxt'], ['For Candidates', '/nextjs']]],
@@ -27,8 +27,8 @@ const COLUMNS = [
 // Set to true to render every link in COLUMNS; otherwise only the labels listed in FOOTER_MAIN show.
 const SHOW_ALL_LINKS = false
 const FOOTER_MAIN = {
-  Product: ['Product overview', 'Pricing', 'FAQs', 'Roadmap', 'Help center'],
-  Platform: ['All features', 'Screening', 'Job search', 'Interviews', 'Stories'],
+  Product: ['Product overview', 'FAQs', 'Help center'],
+  Platform: ['Products', 'Screening', 'Job search', 'Interviews', 'Stories'],
   Solutions: ['For Recruiters', 'For Colleges', 'For Candidates'],
 }
 const VISIBLE_COLUMNS = COLUMNS.map(([title, items]) => [title, SHOW_ALL_LINKS ? items : FOOTER_MAIN[title].map((l) => items.find(([label]) => label === l)).filter(Boolean)])
@@ -46,7 +46,7 @@ const SOCIAL = [
   ['Instagram', '#', InstagramLogo],
   ['GitHub', '#', GithubLogo],
 ]
-const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Refund', '/refund']]
+const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies']]
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 const INLINE_LINK = '-mx-12 -my-6 text-mono-sm text-foreground'
@@ -86,7 +86,7 @@ function StatusRow() {
           <span className="relative block size-full bg-brand" />
         </span>
         <span>Just shipped:</span>
-        <NavLink href="/animations/dappled-light" className={INLINE_LINK}>Mock Interview</NavLink>
+        <NavLink href="/products/dappled-light" className={INLINE_LINK}>Mock Interview</NavLink>
         <span className="opacity-40">·</span>
         <span>Date TBC</span>
       </div>

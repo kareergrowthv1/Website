@@ -17,7 +17,7 @@ export function ComponentPage(props) {
   const params = useParams()
   const slug = props.slug ?? params.slug
   const item = getItem(slug)
-  if (!item && REDIRECTS[slug]) return <Navigate to={`/animations/${REDIRECTS[slug]}`} replace />
+  if (!item && REDIRECTS[slug]) return <Navigate to={`/products/${REDIRECTS[slug]}`} replace />
   return item ? <Detail key={slug} item={item} /> : <NotFoundPage />
 }
 
@@ -30,8 +30,7 @@ function OnMobile({ item, pack }) {
   return (
     <div className="flex flex-col items-start border border-foreground/10 p-24 lg:hidden">
       <p className="mb-12 text-accent-xs text-foreground-muted">On mobile</p>
-      {item.free && <span className="mb-16 flex h-24 items-center bg-brand px-8 text-accent-xs font-medium text-ink">Core</span>}
-      <p className="mb-16 text-body font-medium">{item.free ? `${item.title} is part of KareerGrowth.` : 'Get started with the platform.'}</p>
+      <p className="mb-16 text-body font-medium">Get started with the platform.</p>
       {!item.free && <PackStrip pack={pack} />}
       <p className={clsx('mb-16 text-body-sm text-foreground-muted', !item.free && 'mt-16')}>
         Create an account to try it in your workspace.
@@ -117,7 +116,6 @@ function Body({ item, page }) {
             <p className="text-body-sm text-foreground-reading">Book a demo to see the feature in your own hiring workflow.</p>
             <div className="flex items-center gap-24">
               <Button href="/contact" theme="light" size="sm">Book a demo</Button>
-              <span className="text-accent-xs text-foreground-muted">-- · Price to be confirmed</span>
             </div>
           </div>
         </section>
@@ -150,12 +148,12 @@ function Pager({ item }) {
   return (
     <div className="pointer-events-none sticky bottom-24 z-[90] flex justify-center px-16">
       <nav aria-label="Features" data-theme="dark" className="pointer-events-auto flex max-w-full divide-x divide-foreground/10 !bg-surface">
-        <a href={`/animations/${prev.slug}`} aria-label={`Previous: ${prev.title}`} className={link}>
+        <a href={`/products/${prev.slug}`} aria-label={`Previous: ${prev.title}`} className={link}>
           <CaretLeftIcon size={14} weight="fill" />
           <span className="max-w-116 truncate max-md:hidden">{prev.title}</span>
         </a>
-        <a href="/animations" className={clsx(link, 'whitespace-nowrap')}>Browse all {items.length}</a>
-        <a href={`/animations/${next.slug}`} aria-label={`Next: ${next.title}`} className={link}>
+        <a href="/products" className={clsx(link, 'whitespace-nowrap')}>Browse all {items.length}</a>
+        <a href={`/products/${next.slug}`} aria-label={`Next: ${next.title}`} className={link}>
           <span className="max-w-116 truncate max-md:hidden">{next.title}</span>
           <CaretRightIcon size={14} weight="fill" />
         </a>
@@ -182,7 +180,7 @@ function Detail({ item }) {
               <Guides slug={item.slug} />
             </div>
             <p className="text-body-sm text-foreground-muted">
-              One of many <a href="/animations" className="text-link text-foreground">features</a> on the KareerGrowth platform.
+              One of many <a href="/products" className="text-link text-foreground">features</a> on the KareerGrowth platform.
             </p>
           </header>
         </div>
@@ -210,7 +208,7 @@ function Detail({ item }) {
           <ul className="flex flex-wrap gap-8">
             {categories.map((c) => (
               <li key={c.slug}>
-                <a href={`/animations?category=${c.slug}`} className="flex items-center gap-8 bg-foreground/6 px-12 py-8 text-accent-xs transition-colors duration-300 ease-expo-out hover:bg-foreground/12">
+                <a href={`/products?category=${c.slug}`} className="flex items-center gap-8 bg-foreground/6 px-12 py-8 text-accent-xs transition-colors duration-300 ease-expo-out hover:bg-foreground/12">
                   {c.slug === item.category && <span className="size-8 bg-brand" />}
                   {c.label}
                   <span className="text-foreground-muted">{c.count}</span>

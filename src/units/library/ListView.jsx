@@ -93,7 +93,7 @@ export function ListView({ items, tile }) {
         {items.map((item, i) => (
           <div key={item.slug} {...tile(i)}>
             <a
-              href={`/animations/${item.slug}`}
+              href={`/products/${item.slug}`}
               data-cover={item.cover}
               className="group grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-16 border-b px-16 py-20 transition-colors duration-400 ease-expo-out hover:bg-foreground/5 sm:grid-cols-[32px_minmax(0,1fr)_240px_8rem_32px]"
             >

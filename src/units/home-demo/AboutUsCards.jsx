@@ -49,7 +49,7 @@ export function AboutUsCards() {
   return (
     <section ref={ref} aria-labelledby="about-title" className="relative isolate overflow-x-clip py-64 text-white lg:flex lg:min-h-svh lg:items-center lg:py-0">
 
-      <Container className="flex w-full flex-col gap-32 lg:gap-28 lg:pt-[calc(var(--header-h)+var(--banner-h)+16px)] lg:pb-24">
+      <Container className="flex w-full flex-col gap-32 lg:gap-28 lg:pt-[calc(var(--header-h)+16px)] lg:pb-24">
         <div className="flex flex-col gap-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-48">
           <div className="flex flex-col gap-16 lg:col-span-7">
             <p {...rise(shown)} className={`${rise(shown).className} flex items-center gap-8 text-[12px] font-medium tracking-[0.14em] text-brand uppercase`}>
@@ -106,7 +106,6 @@ export function AboutUsCards() {
           </ul>
           <div className="flex flex-col gap-10 sm:flex-row sm:items-center">
             <Button href="/contact" full className="sm:w-auto">Talk to us</Button>
-            <Button href="/pricing" theme="surface" full className="sm:w-auto">See pricing</Button>
           </div>
         </div>
       </Container>

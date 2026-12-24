@@ -37,29 +37,7 @@ const specs = {
     ],
   },
   // Smart Resume Match & Ranking
-  'jiggly-button': {
-    layout: 'rank',
-    alt: 'A job description with weighted criteria is matched against applicant resumes, which are sorted by match score, best first.',
-    input: { icon: 'target', label: 'JD + weights' },
-    rows: [
-      { label: 'Candidate A', score: 91 },
-      { label: 'Candidate B', score: 78 },
-      { label: 'Candidate C', score: 64 },
-      { label: 'Candidate D', score: 42 },
-    ],
-  },
   // Recruiters Platform
-  'background-fill-button': {
-    layout: 'fan-in',
-    alt: 'AI calling agents, proctored coding tests, ATS resume ranking and interviews all feed one hiring decision for top talent.',
-    sources: [
-      { icon: 'mic', label: 'AI calling' },
-      { icon: 'code', label: 'Coding test' },
-      { icon: 'chart', label: 'ATS rank' },
-      { icon: 'video', label: 'Interview' },
-    ],
-    result: { icon: 'trophy', label: 'Top talent', sub: 'hire', accent: true },
-  },
 }
 
 /** removed duplicate slug -> kept slug */

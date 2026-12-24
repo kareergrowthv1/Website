@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import clsx from 'clsx'
 import { ColumnsIcon, FunnelIcon, GridFourIcon, ListIcon } from '@phosphor-icons/react'
-import { Button, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
+import { Button, Section, PageHeader } from '../../components'
 import { getItem } from '../../data/items'
 import { whenPageReady } from '../../lib/page'
 import { EndCta } from '../closers'
@@ -55,17 +55,9 @@ export function ShowcasePage() {
   return (
     <Section theme="dark">
       <div className="wrap pt-128 pb-32 lg:pt-160 lg:pb-64">
-        <div className="grid grid-cols-12 gap-x-24">
-          <div className="col-span-12 lg:col-span-10 lg:col-start-2 lg:text-center">
-            <HeadingWipe as="h1" mode="enter" text="KareerGrowth stories." className="mx-auto w-fit max-w-full text-h1" />
-            <LineReveal mode="enter" delay={0.2} className="mx-auto mt-32 max-w-[508px] text-body-lg text-foreground-muted">
-              Stories from teams on the KareerGrowth platform. Share yours and get it in front of the candidates, recruiters and colleges who use it.
-            </LineReveal>
-            <FadeUp mode="enter" delay={0.3} className="mt-32 flex lg:justify-center">
-              <Button>Share your story</Button>
-            </FadeUp>
-          </div>
-        </div>
+        <PageHeader title="KareerGrowth stories." actions={<Button>Share your story</Button>}>
+          Stories from teams on the KareerGrowth platform. Share yours and get it in front of the candidates, recruiters and colleges who use it.
+        </PageHeader>
       </div>
 
       <div className="pb-32">
@@ -107,7 +99,7 @@ export function ShowcasePage() {
         actions={
           <>
             <Button>Share your story</Button>
-            <Button href="/animations" theme="surface">Browse the platform</Button>
+            <Button href="/products" theme="surface">Browse the platform</Button>
           </>
         }
       />
