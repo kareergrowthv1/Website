@@ -5,6 +5,12 @@
 export const ORIGIN = 'https://kareergrowth.com'
 export const OG_IMAGE = `${ORIGIN}/media/img/icon.png`
 
+// company profiles, shown in the footer and the About section (index.html repeats them in sameAs)
+export const SOCIAL = {
+  LinkedIn: 'https://www.linkedin.com/company/kareergrowth/',
+  Instagram: 'https://www.instagram.com/kareergrowth/',
+}
+
 export const ABOUT = {
   title: 'What is KareerGrowth?',
   intro: 'KareerGrowth is an AI-powered hiring, assessment and career growth platform by SystemMindz, for recruiters, colleges and candidates.',

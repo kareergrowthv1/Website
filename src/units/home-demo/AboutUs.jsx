@@ -1,18 +1,15 @@
 import { useCallback, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, FacebookLogo, InstagramLogo, LinkedinLogo, YoutubeLogo } from '@phosphor-icons/react'
+import { ArrowLeft, ArrowRight, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { Button, Container } from '../../components'
+import { SOCIAL } from '../../data/seo'
 
 // "About us" as an editorial slider (layout borrowed from the "In their words." testimonial pattern).
 // Every sentence is existing KareerGrowth copy; no founders, years, counts or quotes are invented.
 // The previous card layout is kept in AboutUsCards.jsx (switch with LAYOUT = 'about-cards' in TryIt.jsx).
 
-// Real profile URLs go here. No company profile URLs exist anywhere in the repos yet, so an empty
-// url renders the icon as a disabled "coming soon" placeholder (no link). Fill in to enable.
 const SOCIAL_LINKS = [
-  { name: 'Instagram', Icon: InstagramLogo, url: '' },
-  { name: 'LinkedIn', Icon: LinkedinLogo, url: '' },
-  { name: 'Facebook', Icon: FacebookLogo, url: '' },
-  { name: 'YouTube', Icon: YoutubeLogo, url: '' },
+  { name: 'Instagram', Icon: InstagramLogo },
+  { name: 'LinkedIn', Icon: LinkedinLogo },
 ]
 
 const SLIDES = [
@@ -61,17 +58,11 @@ export function AboutUs() {
       <Container className="grid w-full gap-x-48 gap-y-32 lg:grid-cols-[44px_minmax(0,1fr)_minmax(0,2.2fr)] lg:pt-[calc(var(--header-h)+16px)] lg:pb-48">
         {/* socials: stacked squares on desktop, a row on phone (after the slider) */}
         <ul aria-label="KareerGrowth on social media" className="order-3 flex list-none gap-8 lg:order-none lg:flex-col lg:self-start lg:gap-8">
-          {SOCIAL_LINKS.map(({ name, Icon, url }) => (
+          {SOCIAL_LINKS.map(({ name, Icon }) => (
             <li key={name}>
-              {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`KareerGrowth on ${name}`} className={`${SQUARE} hover:border-brand hover:text-brand`}>
-                  <Icon size={20} aria-hidden="true" />
-                </a>
-              ) : (
-                <span role="img" aria-disabled="true" aria-label={`KareerGrowth on ${name} (coming soon)`} title={`${name}: coming soon`} className={`${SQUARE} cursor-not-allowed opacity-40`}>
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-              )}
+              <a href={SOCIAL[name]} target="_blank" rel="noopener noreferrer" aria-label={`KareerGrowth on ${name}`} className={`${SQUARE} hover:border-brand hover:text-brand`}>
+                <Icon size={20} aria-hidden="true" />
+              </a>
             </li>
           ))}
         </ul>

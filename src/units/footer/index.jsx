@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
+import { InstagramLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { Divider, FullLogo, NavLink } from '../../components'
+import { SOCIAL } from '../../data/seo'
 import { AI_ICONS } from './aiIcons'
 import { ArcMark } from './ArcMark'
 import { CookieDialog } from './CookieDialog'
@@ -39,6 +41,7 @@ const ASK = [
   ['Perplexity', 'https://www.perplexity.ai/search?q='],
   ['Grok', 'https://grok.com/?q='],
 ]
+const PROFILES = [['LinkedIn', LinkedinLogo], ['Instagram', InstagramLogo]]
 const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms']]
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
@@ -146,7 +149,14 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-x-12 gap-y-16">
             <NavLink href="/contact" className="text-mono-sm text-foreground">Contact</NavLink>
-        </div>
+            <div className="flex items-center gap-6">
+              {PROFILES.map(([name, Icon]) => (
+                <a key={name} href={SOCIAL[name]} {...EXTERNAL} aria-label={`KareerGrowth on ${name}`} className="inline-flex size-40 items-center justify-center border border-foreground/10 text-foreground-muted transition-colors duration-300 ease-out hover:border-foreground/30 hover:text-foreground lg:size-28">
+                  <Icon size={16} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
         <ArcMark />
       </div>
