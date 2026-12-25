@@ -83,8 +83,7 @@ export function CookieDialog({ returnFocus, onClosed }) {
           <p className="text-mono-sm text-foreground/55">Cookie preferences</p>
           <h2 id="cookie-title" className="text-h3 leading-tight">What you let us store.</h2>
           <p className="text-body text-foreground-muted">
-            Nothing non-essential is stored on your device until you toggle it on here. Read the{' '}
-            <a href="/cookies" onClick={close} className="text-link underline-offset-4">cookie policy</a> for the full breakdown.
+            Nothing non-essential is stored on your device until you toggle it on here.
           </p>
         </div>
         <ul className="mt-24 flex flex-col divide-y divide-foreground/10 border-y border-foreground/10">

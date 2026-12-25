@@ -56,10 +56,10 @@ curl_setopt_array($ch, [
 $response = curl_exec($ch);
 $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
-if ($response !== false && $status < 400 && is_array($grant = json_decode($response, true))) {
+if ($response !== false && $status < 400 && is_array($grant = json_decode($response, true)) && !empty($grant['access_token'])) {
     exit(json_encode($grant));
 }
 
-// Fallback, as on validprofile: keys without grant permission are sent to the browser as they are.
-// That makes the key visible to visitors. With a "Member" role key, delete this line.
-echo json_encode(['key' => $key]);
+// The API key itself never goes to the browser. Granting tokens needs a key with the "Member" role.
+error_log('Deepgram token grant failed with HTTP ' . $status);
+fail('Voice assistant is unavailable');

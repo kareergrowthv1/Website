@@ -10,14 +10,11 @@ import './hero.css'
 
 const WALL = ['card-fan', 'project-wheel', 'circular-slider', 'scroll-mesh-bend', 'accordion', 'crossover-text', 'step-wipe', 'scatter-cluster', 'preview-menu', 'torn-paper-transition', 'mask-slider'].map(getItem)
 
-// Company logos, in order. To swap a placeholder, save the file in public/media/logos
-// and replace its `null` with { src, name, width, height } (the file's pixel size).
+// Company logos, in order. Add one by saving the file in public/media/logos
+// and listing { src, name, width, height } (the file's pixel size).
 const LOGOS = [
   { src: '/media/logos/wakinsoftwares.png', name: 'Wakinsoftwares Bharat Pvt. Ltd.', width: 1024, height: 286 },
   { src: '/media/logos/interviews-mitra.png', name: 'Interviews Mitra', width: 1024, height: 346 },
-  null,
-  null,
-  null,
 ]
 
 // the original hero buttons stay 14px at every width (shared md goes to 16px on desktop)
@@ -112,17 +109,13 @@ export function HomeHero() {
         </div>
         <div className="mt-32 flex flex-wrap items-center justify-center gap-x-24 gap-y-12 lg:mt-40">
           <ul ref={logos} className="flex flex-wrap items-center justify-center gap-24">
-            {LOGOS.map((logo, i) => (
-              <li key={logo?.src ?? i} className="overflow-hidden text-foreground-reading opacity-90">
+            {LOGOS.map((logo) => (
+              <li key={logo.src} className="overflow-hidden text-foreground-reading opacity-90">
                 <span data-slide className="flex">
-                  {logo ? (
-                    // full-colour artwork on its own white background
-                    <span className="flex rounded-4 bg-white px-8 py-4">
-                      <img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} className="h-44 w-auto lg:h-52" />
-                    </span>
-                  ) : (
-                    <span className="border border-dashed border-foreground/30 px-10 py-6 text-mono-sm">Your logo here</span>
-                  )}
+                  {/* full-colour artwork on its own white background */}
+                  <span className="flex rounded-4 bg-white px-8 py-4">
+                    <img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} className="h-44 w-auto lg:h-52" />
+                  </span>
                 </span>
               </li>
             ))}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
-import { GithubLogo, InstagramLogo, LinkedinLogo, XLogo } from '@phosphor-icons/react'
 import { Divider, FullLogo, NavLink } from '../../components'
 import { AI_ICONS } from './aiIcons'
 import { ArcMark } from './ArcMark'
@@ -40,13 +39,7 @@ const ASK = [
   ['Perplexity', 'https://www.perplexity.ai/search?q='],
   ['Grok', 'https://grok.com/?q='],
 ]
-const SOCIAL = [
-  ['X', '#', XLogo],
-  ['LinkedIn', '#', LinkedinLogo],
-  ['Instagram', '#', InstagramLogo],
-  ['GitHub', '#', GithubLogo],
-]
-const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies']]
+const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms']]
 
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
 const INLINE_LINK = '-mx-12 -my-6 text-mono-sm text-foreground'
@@ -152,12 +145,6 @@ export function Footer() {
             <NavLink href="https://systemmindz.com" {...EXTERNAL} className="-mx-12 text-mono-sm text-foreground">SystemMindz</NavLink>
           </div>
           <div className="flex flex-wrap items-center gap-x-12 gap-y-16">
-            {SOCIAL.map(([name, href, Icon]) => (
-              <a key={name} href={href} {...EXTERNAL} aria-label={name} className="kg-icon relative flex size-40 items-center justify-center rounded-full border border-foreground/15 text-foreground">
-                <Icon weight="fill" size={18} aria-hidden="true" />
-                <Icon weight="fill" size={18} aria-hidden="true" className="kg-icon-fill" />
-              </a>
-            ))}
             <NavLink href="/contact" className="text-mono-sm text-foreground">Contact</NavLink>
         </div>
         </div>

@@ -67,10 +67,14 @@ export function seo() {
         meta,
         path === '/' ? about : `<h1>${esc(meta.title.split(' | ')[0])}</h1><p>${esc(meta.description)}</p>`,
       ])
+      const unfinished = []
       for (const name of readdirSync(ARTICLES)) {
         if (name.startsWith('_') || !name.endsWith('.json')) continue
         const source = readFileSync(join(ARTICLES, name), 'utf8')
-        if (UNFINISHED.test(source)) continue
+        if (UNFINISHED.test(source)) {
+          unfinished.push(`/${name.slice(0, -5).replaceAll('__', '/')}`)
+          continue
+        }
         const data = JSON.parse(source)
         const lead = data.head.lead ?? HOME.description
         pages.push([
@@ -86,6 +90,10 @@ export function seo() {
         write(file, render(template, path, meta, body))
         if (path !== '/') rules.push(`RewriteRule ^${path.slice(1)}/?$ ${file} [L]`)
       }
+
+      // still reachable by address, but kept out of search results
+      write('_pages/noindex.html', template.replace(/\s*<link rel="canonical"[^>]*>/, '').replace('</head>', '<meta name="robots" content="noindex" /></head>'))
+      for (const path of unfinished) rules.push(`RewriteRule ^${path.slice(1)}/?$ _pages/noindex.html [L]`)
 
       // every other address: the bare app, with no canonical that would point it at the home page
       write('_pages/app.html', template.replace(/\s*<link rel="canonical"[^>]*>/, ''))

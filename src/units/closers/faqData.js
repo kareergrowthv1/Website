@@ -27,7 +27,7 @@ export const faqGroups = [
     { q: "How does the offer verification work?", a: "You upload the offer letter and our AI checks: company registration status, HR email domain authenticity, salary reasonableness for the role, document metadata, and cross-references against our fraud database." },
     { q: "What are the most common red flags in fake offers?", a: "Requests for payment (registration fees, equipment), unofficial email domains (Gmail instead of company domain), unusually high salaries, pressure to join immediately, and vague job descriptions are the top signals." },
     { q: "Can it verify offers from startups not in major databases?", a: "Yes. We use a multi-signal approach that doesn't rely solely on company registry data, so we can assess legitimacy even for newer companies." },
-    { q: "What should I do if an offer is flagged as fraudulent?", a: "Do not respond to the offerer, do not share any documents or money, and report the offer through our platform. We partner with CBI Cyber Crime division and share verified fraud reports." },
+    { q: "What should I do if an offer is flagged as fraudulent?", a: "Do not respond to the offerer, do not share any documents or money, and report the offer through our platform." },
   ] },
   { id: "pricing", label: "Practice", lead: "Practice sets, mock tests and solutions.", items: [
     { q: "How are problems updated?", a: "Our editorial team reviews and updates the problem bank monthly, adding new questions reported by community members from recent assessments." },

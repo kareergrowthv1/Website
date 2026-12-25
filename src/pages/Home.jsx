@@ -15,7 +15,6 @@ const SECTIONS = [
   ['ClientReadySection', pick(demo, 'ClientReadySection')],
   ['AgenticSection', pick(agentic, 'AgenticSection')],
   ['JustShippedSection', pick(stacks, 'JustShippedSection')],
-  ['TestimonialsSection', pick(agentic, 'TestimonialsSection')],
   ['FreePackSection', pick(closers, 'FreePackSection')],
   ['FaqSection', pick(closers, 'FaqSection')],
   ['EndCta', pick(closers, 'EndCta')],

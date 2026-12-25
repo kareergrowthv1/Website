@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { BriefcaseIcon, BuildingsIcon, CaretRight, GraduationCapIcon } from '@phosphor-icons/react'
 import clsx from 'clsx'
-import { BrandLogo, Button, FadeUp, HeadingWipe, Section, Segmented } from '../../components'
+import { Button, HeadingWipe, Section, Segmented } from '../../components'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { reducedMotion, useInView } from '../../lib/motion'
-import { agentQuote } from '../../data/testimonials'
 
 // one tab per audience; the orbit spaces its labels evenly however many there are
 const AGENTS = [
@@ -122,19 +121,6 @@ export function AgenticSection() {
                 </div>
               ))}
             </div>
-
-            <FadeUp as="figure" className="mt-64 flex w-full max-w-[544px] flex-col gap-24 lg:mt-80">
-              <blockquote className="text-body-lg text-foreground-reading">{agentQuote.quote}</blockquote>
-              <figcaption className="flex items-center gap-16">
-                <a href={agentQuote.href} target="_blank" rel="noreferrer" aria-label="Customer company" className="flex size-40 shrink-0 items-center justify-center transition-opacity duration-300 ease-expo-out hover:opacity-70">
-                  <BrandLogo name={agentQuote.logo} title="" className="h-32" />
-                </a>
-                <div className="flex flex-col gap-2">
-                  <span className="text-body-sm font-medium">{agentQuote.name}</span>
-                  <span className="text-body-sm text-foreground-muted">{agentQuote.role}</span>
-                </div>
-              </figcaption>
-            </FadeUp>
           </div>
         </div>
 

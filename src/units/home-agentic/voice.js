@@ -62,11 +62,22 @@ const SETTINGS = {
 async function getToken() {
   // `npm run dev` has no PHP: the key comes from .env.local. This branch is dropped from the build.
   if (import.meta.env.DEV && import.meta.env.VITE_DEEPGRAM_API_KEY) return import.meta.env.VITE_DEEPGRAM_API_KEY
-  const res = await fetch('/api/authenticate.php', { method: 'POST' })
-  const data = await res.json()
-  const token = data.access_token || data.key
-  if (!res.ok || !token) throw new Error('No Deepgram token')
-  return token
+  const res = await fetch('/api/authenticate.php', { method: 'POST' }).catch(() => null)
+  const data = await res?.json().catch(() => null)
+  if (!res?.ok || !data?.access_token) throw Object.assign(new Error('No Deepgram token'), { unavailable: true })
+  return data.access_token
+}
+
+// said on screen, so a click on the orb is never silently ignored
+function sayUnavailable() {
+  if (document.querySelector('[data-voice-notice]')) return
+  const note = document.createElement('p')
+  note.dataset.voiceNotice = ''
+  note.setAttribute('role', 'status')
+  note.textContent = 'The voice assistant is unavailable right now.'
+  note.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:999px;background:#111;color:#fff;border:1px solid #ffffff33;font-size:14px;text-align:center'
+  document.body.append(note)
+  setTimeout(() => note.remove(), 5000)
 }
 
 // 16-bit PCM at 16 kHz, whatever rate the microphone runs at
@@ -91,7 +102,7 @@ function toPcm16k(samples, rate) {
 export function startVoice(onEnd) {
   // created and resumed inside the click, or iOS keeps the page silent
   const speaker = new AudioContext({ sampleRate: 24000 })
-  speaker.resume()
+  speaker.resume().catch(() => {}) // rejects if the call ends before it starts
   const output = speaker.createAnalyser()
   output.fftSize = 1024
   output.connect(speaker.destination)
@@ -129,6 +140,7 @@ export function startVoice(onEnd) {
   }
   const fail = (e) => {
     console.warn('Voice:', e.message)
+    if (e.unavailable) sayUnavailable()
     stop()
   }
 
