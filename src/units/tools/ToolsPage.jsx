@@ -2,7 +2,7 @@
 import { Button, PageHeader, Section } from '../../components'
 
 // [name, what it does, product slug]
-const GROUPS = [
+export const GROUPS = [
   ['For candidates', [
     ['Resume Studio', 'Build ATS-ready resumes with keyword suggestions and PDF export.', 'text-underline'],
     ['ATS Score Checker', 'See your resume’s ATS compatibility score and suggestions as you write.', 'rainbow-button'],

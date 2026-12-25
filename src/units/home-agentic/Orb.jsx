@@ -96,7 +96,7 @@ function setup(gl) {
   return Object.fromEntries(['time', 'stir', 'px', 'pan', 'ripples'].map((n) => [n, gl.getUniformLocation(program, n)]))
 }
 
-export function Orb({ path }) {
+export function Orb() {
   const api = useRef(null)
 
   useEffect(() => {
@@ -174,7 +174,6 @@ export function Orb({ path }) {
       state.ripples = [...state.ripples, { x, y, at: state.now }].slice(-3)
     }
     api.current = {
-      hangUp: () => call?.stop(),
       tab(i, first) {
         state.target = [i * 3.1, i * 1.7]
         if (still || first) {
@@ -294,9 +293,6 @@ export function Orb({ path }) {
       api.current = null
     }
   }, [])
-
-  // leaving a page releases the microphone
-  useEffect(() => () => api.current?.hangUp(), [path])
 
   return null
 }

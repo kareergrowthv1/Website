@@ -7,7 +7,7 @@ import { scrollToTarget } from '../../lib/scroll'
 
 const art = (name) => `/media/img/kits_${name}_cover.avif_width_960_format_auto.webp`
 
-const TEAMS = [
+export const TEAMS = [
   {
     id: 'recruiters',
     name: 'Recruiters',

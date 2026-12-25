@@ -9,6 +9,7 @@ import { routes } from './routes'
 const Header = lazy(() => import('./units/header').then((m) => ({ default: m.Header })))
 const Footer = lazy(() => import('./units/footer').then((m) => ({ default: m.Footer })))
 const Orb = lazy(() => import('./units/home-agentic/Orb').then((m) => ({ default: m.Orb })))
+const BookingDialog = lazy(() => import('./units/home-agentic/BookingDialog').then((m) => ({ default: m.BookingDialog })))
 const Preview = lazy(() => import('./preview/Preview'))
 
 let booted = false
@@ -50,7 +51,8 @@ function Site() {
         </ErrorBoundary>
         {!bare && chrome('footer', <Footer />)}
       </div>
-      {chrome('assistant', <Orb path={location.pathname} />)}
+      {chrome('assistant', <Orb />)}
+      {chrome('booking', <BookingDialog />)}
       <PageTransition />
     </>
   )

@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
-import { ArrowLink, Button, FadeUp, HeadingWipe, LineReveal, Section, inert } from '../../components'
+import { ArrowLink, Button, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
 import { EndCta } from '../closers'
+import { open, update } from '../home-agentic/booking'
+import { useBooking } from '../home-agentic/BookingDialog'
 
 const LINKS = [
   ['FAQ', 'Common questions are answered here.', '/faq'],
@@ -11,6 +13,14 @@ const FIELD =
   'w-full min-w-0 border-b border-foreground/20 bg-transparent pt-8 pb-16 text-body-sm text-foreground outline-none transition-colors duration-300 ease-expo-out placeholder:text-foreground-muted/60 focus:border-foreground'
 
 export function ContactPage() {
+  // shared with the voice assistant and its popup, so spoken details show up here too
+  const { fields } = useBooking()
+  const bind = (key) => ({ name: key, value: fields[key], onChange: (e) => update({ [key]: e.target.value }) })
+  // the popup is where details are checked and sent, and where we say if they cannot be
+  const review = (e) => {
+    e.preventDefault()
+    open()
+  }
   return (
     <>
       <Section>
@@ -39,13 +49,13 @@ export function ContactPage() {
           </div>
 
           <FadeUp mode="enter" delay={0.35} className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <form onSubmit={inert} className="flex flex-col gap-32 bg-foreground/4 px-16 py-24 lg:gap-40 lg:p-40">
+            <form onSubmit={review} className="flex flex-col gap-32 bg-foreground/4 px-16 py-24 lg:gap-40 lg:p-40">
               <div className="flex flex-col gap-32 sm:flex-row sm:gap-16">
-                <input aria-label="Name" placeholder="Your name" className={FIELD} />
-                <input aria-label="Email" type="email" placeholder="you@company.com" className={FIELD} />
+                <input aria-label="Name" placeholder="Your name" autoComplete="name" required {...bind('name')} className={FIELD} />
+                <input aria-label="Email" type="email" placeholder="you@company.com" autoComplete="email" required {...bind('email')} className={FIELD} />
               </div>
-              <input aria-label="Subject (optional)" placeholder="Subject (optional)" className={FIELD} />
-              <textarea aria-label="Message" rows={4} placeholder="How can we help?" className={`${FIELD} resize-none`} />
+              <input aria-label="Subject (optional)" placeholder="Subject (optional)" {...bind('subject')} className={FIELD} />
+              <textarea aria-label="Message" rows={4} placeholder="How can we help?" {...bind('message')} className={`${FIELD} resize-none`} />
               <p className="text-body-sm text-foreground-muted">
                 By sending this you agree to our <ArrowLink inline href="/privacy">privacy policy</ArrowLink>.
               </p>
