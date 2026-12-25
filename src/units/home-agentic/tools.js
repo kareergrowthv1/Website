@@ -14,16 +14,16 @@ export const FUNCTIONS = [
   }, ['destination']),
   fn('search_site', 'Search the text of this website. Use before answering any question about KareerGrowth.', { query: text }, ['query']),
   fn('read_current_page', 'Read the text of the page the visitor is looking at.'),
-  fn('start_demo_booking', 'Call as soon as the visitor wants to book a demo or contact the team by voice. Opens the contact page and the details popup.'),
-  fn('update_demo_details', 'Put what the visitor said into the form. Call after every detail or correction. Send only the fields they just gave.', {
+  fn('start_demo_booking', 'Call as soon as the visitor wants to book a demo or contact the team by voice. Opens the contact page, whose form you then fill.'),
+  fn('update_demo_details', 'Put what the visitor said into the form on screen. Call after every detail or correction. Send only the fields they just gave.', {
     name: text,
     email: { ...text, description: 'Exactly as said, e.g. "john dot smith at gmail dot com". If spelled, the letters.' },
     subject: text,
     message: text,
   }),
   fn('send_demo_request', 'Send now. Only after the visitor has clearly confirmed the email address is correct.', {}, [], { defer_until_eot: true }),
-  fn('hold_demo_request', 'Pause the countdown: the visitor says wait, or something is wrong and not yet corrected.'),
-  fn('cancel_demo_request', 'Close the popup without sending.'),
+  fn('hold_demo_request', 'Stop the automatic send for now: the visitor says wait, or something is wrong and not yet corrected.'),
+  fn('cancel_demo_request', 'Drop the demo request without sending.'),
 ]
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -85,7 +85,7 @@ function details() {
   const need = missing()
   const instruction = need.length
     ? `Ask for their ${need[0] === 'name' ? 'name' : 'email address'}. One question only.`
-    : `Read the email address back one character at a time and ask them to check it is correct on screen. ${connected() ? 'It sends by itself after 20 seconds unless they correct it or ask you to wait.' : `Online booking is not connected, so nothing is sent automatically: they must press "Email these details" or write to ${SUPPORT_EMAIL}. Never say it is booked.`}`
+    : `Read the email address back one character at a time and ask them to check it in the form on screen. ${connected() ? 'It sends by itself shortly unless they correct it or ask you to wait. Do not mention seconds or a timer.' : `Online booking is not connected, so nothing is sent automatically: they must press "Email these details" or write to ${SUPPORT_EMAIL}. Never say it is booked.`}`
   return { details: fields, email_spelled: fields.email && spellOut(fields.email), missing: need, status, can_send_online: connected(), instruction }
 }
 
@@ -96,9 +96,16 @@ export function outcome(status) {
   return ''
 }
 
+/** bring the field she just filled into view */
+async function reveal(name) {
+  const el = await until(() => document.querySelector(`main form [name="${name}"]`), 4000)
+  if (el) scrollToTarget(Math.max(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3))
+}
+
 async function startBooking() {
   const moved = await go('/contact')
   open()
+  await reveal('name')
   return { opened_contact_page: moved, ...details() }
 }
 
@@ -114,12 +121,15 @@ const HANDLERS = {
     if (!getBooking().open || getBooking().status === 'sent') await startBooking()
     const patch = Object.fromEntries(FIELDS.filter((k) => typeof args[k] === 'string' && args[k].trim()).map((k) => [k, args[k].trim()]))
     if (patch.email) patch.email = spokenEmail(patch.email)
-    update(patch)
+    // the address is what needs checking, so it wins when several arrive together
+    const spoken = patch.email ? 'email' : (Object.keys(patch).at(-1) ?? '')
+    update(patch, spoken)
+    if (spoken) await reveal(spoken)
     return details()
   },
   send_demo_request: async () => {
     if (missing().length) return { sent: false, ...details() }
-    if (!getBooking().open) return { sent: false, error: 'The popup is closed. Call start_demo_booking first.' }
+    if (!getBooking().open) return { sent: false, error: 'No booking is under way. Call start_demo_booking first.' }
     const status = await send()
     return { sent: status === 'sent', status, say: outcome(status) }
   },

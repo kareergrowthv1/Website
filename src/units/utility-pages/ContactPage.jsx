@@ -1,8 +1,8 @@
+import { useEffect, useSyncExternalStore } from 'react'
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import { ArrowLink, Button, FadeUp, HeadingWipe, LineReveal, Section } from '../../components'
 import { EndCta } from '../closers'
-import { open, update } from '../home-agentic/booking'
-import { useBooking } from '../home-agentic/BookingDialog'
+import { close, connected, getBooking, hold, isEmail, mailto, send, subscribe, SUPPORT_EMAIL, update } from '../home-agentic/booking'
 
 const LINKS = [
   ['FAQ', 'Common questions are answered here.', '/faq'],
@@ -10,17 +10,40 @@ const LINKS = [
 ]
 
 const FIELD =
-  'w-full min-w-0 border-b border-foreground/20 bg-transparent pt-8 pb-16 text-body-sm text-foreground outline-none transition-colors duration-300 ease-expo-out placeholder:text-foreground-muted/60 focus:border-foreground'
+  'w-full min-w-0 border-b border-foreground/20 bg-transparent pt-8 pb-16 text-body-sm text-foreground outline-none transition-colors duration-300 ease-expo-out placeholder:text-foreground-muted/60 focus:border-foreground data-[spoken=true]:border-brand data-[spoken=true]:bg-brand/10'
+
+/** what is happening to the request, said beside the form */
+function BookingStatus({ open, fields, status }) {
+  const badEmail = fields.email && !isEmail(fields.email.trim())
+  const ready = fields.name.trim() && fields.email && !badEmail
+  let text = null
+  if (status === 'sending') text = 'Sending...'
+  else if (status === 'sent') text = 'Your request was sent. We will reply by email.'
+  else if (status === 'unsent') text = <><strong>Not sent. No demo is booked.</strong> Online booking is not connected yet. Email your details to {SUPPORT_EMAIL}.</>
+  else if (status === 'failed') text = <><strong>Could not send. No demo is booked.</strong> Try again, or email {SUPPORT_EMAIL}.</>
+  else if (badEmail && (open || status === 'invalid')) text = 'That email address is not complete yet. Please correct it.'
+  else if (open && status === 'review')
+    text = <><strong>Please check your email address is correct.</strong> {connected() ? 'It will be sent automatically unless you change it or stop it.' : 'Online booking is not connected yet, so this form cannot send by itself.'}</>
+  const email = ready && (status === 'unsent' || status === 'failed' || (open && status === 'review' && !connected()))
+  return (
+    <div role="status" data-booking={status} className="flex flex-col items-start gap-8 text-body-sm empty:hidden">
+      {text && <p>{text}</p>}
+      {email && <ArrowLink href={mailto(fields)} className="text-brand">Email these details</ArrowLink>}
+      {open && status === 'review' && connected() && <button type="button" onClick={hold} className="cursor-pointer underline">Do not send yet</button>}
+    </div>
+  )
+}
 
 export function ContactPage() {
-  // shared with the voice assistant and its popup, so spoken details show up here too
-  const { fields } = useBooking()
-  const bind = (key) => ({ name: key, value: fields[key], onChange: (e) => update({ [key]: e.target.value }) })
-  // the popup is where details are checked and sent, and where we say if they cannot be
-  const review = (e) => {
+  // shared with the voice assistant, so spoken details appear in these fields
+  const booking = useSyncExternalStore(subscribe, getBooking)
+  const { fields, spoken } = booking
+  const bind = (key) => ({ name: key, value: fields[key], 'data-spoken': spoken === key, onChange: (e) => update({ [key]: e.target.value }) })
+  const submit = (e) => {
     e.preventDefault()
-    open()
+    send()
   }
+  useEffect(() => close, []) // nothing is sent from a form that is no longer on screen
   return (
     <>
       <Section>
@@ -49,7 +72,7 @@ export function ContactPage() {
           </div>
 
           <FadeUp mode="enter" delay={0.35} className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <form onSubmit={review} className="flex flex-col gap-32 bg-foreground/4 px-16 py-24 lg:gap-40 lg:p-40">
+            <form onSubmit={submit} className="flex flex-col gap-32 bg-foreground/4 py-24 pr-72 pl-16 lg:gap-40 lg:py-40 lg:pr-88 lg:pl-40">
               <div className="flex flex-col gap-32 sm:flex-row sm:gap-16">
                 <input aria-label="Name" placeholder="Your name" autoComplete="name" required {...bind('name')} className={FIELD} />
                 <input aria-label="Email" type="email" placeholder="you@company.com" autoComplete="email" required {...bind('email')} className={FIELD} />
@@ -65,6 +88,7 @@ export function ContactPage() {
                 </p>
                 <Button type="submit" size="sm">Send message</Button>
               </div>
+              <BookingStatus {...booking} />
             </form>
           </FadeUp>
         </div>

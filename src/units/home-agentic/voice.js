@@ -1,5 +1,5 @@
 // Deepgram Voice Agent session behind the orb: one websocket for listening, thinking and speaking.
-import { getBooking, restartCountdown, subscribe } from './booking'
+import { getBooking, restartWait, setSpeaking, subscribe } from './booking'
 
 const AGENT_URL = 'wss://agent.deepgram.com/v1/agent/converse'
 const SILENCE_MS = 5000 // nobody talking: hang up so no credits are burned
@@ -116,6 +116,7 @@ export function startVoice(onEnd) {
     clearTimeout(timer)
     clearTimeout(retry)
     unsubscribe()
+    setSpeaking(false)
     document.removeEventListener('visibilitychange', onHide)
     if (socket) {
       socket.onmessage = socket.onclose = socket.onopen = null
@@ -157,7 +158,7 @@ export function startVoice(onEnd) {
   const play = (data) => {
     const pcm = new Int16Array(data)
     if (!pcm.length) return
-    restartCountdown() // the 20 seconds to read start once she has finished talking
+    setSpeaking(true)
     const buffer = speaker.createBuffer(1, pcm.length, 24000)
     buffer.getChannelData(0).set(Float32Array.from(pcm, (v) => v / 32768))
     const source = speaker.createBufferSource()
@@ -165,6 +166,7 @@ export function startVoice(onEnd) {
     source.connect(output)
     source.onended = () => {
       playing.delete(source)
+      if (!playing.size) setSpeaking(false)
       if (!playing.size && !done) endIn(replied && !pending ? idle() : STUCK_MS)
     }
     playAt = Math.max(playAt, speaker.currentTime)
@@ -181,6 +183,7 @@ export function startVoice(onEnd) {
       s.stop()
     })
     playing.clear()
+    setSpeaking(false)
     playAt = 0
   }
 
@@ -244,7 +247,7 @@ export function startVoice(onEnd) {
         capture.resume()
       } else if (message.type === 'UserStartedSpeaking') {
         interrupt()
-        restartCountdown()
+        restartWait() // someone is talking: the full time again
         replying = replied = false
         retries = 0 // reconnects are only renewed by someone actually talking
         endIn(STUCK_MS)
