@@ -7,9 +7,14 @@
   Require all denied
 </Files>
 RewriteEngine On
+# One address for search engines: www goes to the bare domain
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 # A missing file must be a 404, not index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule \.(js|css|woff2?|png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|json|php)$ - [R=404,L]
+# Built pages for single addresses (filled in by the build, see seo-plugin.js)
+# PAGES
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^ _pages/app.html [L]

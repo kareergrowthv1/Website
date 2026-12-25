@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { seo } from './seo-plugin.js'
 
 // PORT: dev port (4100 shared; parallel builders use their own, see SPEC.md).
 // CHECK=<unit>: throwaway build into .build/<unit> without copying public/.
@@ -8,7 +9,7 @@ const port = Number(process.env.PORT || 4100)
 const check = process.env.CHECK
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), seo()],
   cacheDir: `node_modules/.vite-${port}`,
   // _reference holds hundreds of saved HTML files: never crawl or watch them.
   optimizeDeps: {

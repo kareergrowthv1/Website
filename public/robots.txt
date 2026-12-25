@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__preview
+
+Sitemap: https://kareergrowth.com/sitemap.xml

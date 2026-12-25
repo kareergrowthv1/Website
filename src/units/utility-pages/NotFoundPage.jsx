@@ -42,6 +42,7 @@ export function NotFoundPage() {
 
   return (
     <Section className="flex min-h-svh flex-col items-center justify-center gap-24 px-24 text-center lg:gap-32">
+      <meta name="robots" content="noindex" />
       <a href="/" aria-label="KareerGrowth home" className="absolute top-24 left-24 lg:top-32 lg:left-32">
         <LogoMark className="h-20 w-40" />
       </a>

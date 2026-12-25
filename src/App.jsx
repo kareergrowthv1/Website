@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, matchRoutes, useLocation } from 'react-ro
 import { SmoothScroll } from './lib/scroll'
 import { PageTransition, RouteReady } from './lib/transition'
 import { setPageReady } from './lib/page'
+import { useSeo } from './lib/seo'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { routes } from './routes'
 
@@ -23,6 +24,7 @@ function Boot() {
 
 function Site() {
   const location = useLocation()
+  useSeo()
   const { bare, shell } = matchRoutes(routes, location)?.[0].route ?? {}
   // pages sharing a shell keep it mounted; every other page remounts on navigation
   const pageKey = shell ?? location.pathname

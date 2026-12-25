@@ -10,6 +10,7 @@ const closers = () => import('../units/closers')
 
 const SECTIONS = [
   ['HomeHero', pick(() => import('../units/home-hero'), 'HomeHero')],
+  ['AboutSection', pick(() => import('../units/home-about'), 'AboutSection')],
   ['TryItSection', pick(demo, 'TryItSection')],
   ['ClientReadySection', pick(demo, 'ClientReadySection')],
   ['AgenticSection', pick(agentic, 'AgenticSection')],
